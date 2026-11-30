@@ -25,6 +25,7 @@ from typing import Any
 
 from htext import source_gate
 from htext.linepairs import book as B
+from htext.linepairs import pby_rights
 from htext.linepairs import rivok_align as A
 from htext.linepairs import wikisource as W
 
@@ -135,6 +136,7 @@ def main() -> int:
     model_sha256 = hashlib.sha256((a.tessdata / f"{a.lang}.traineddata").read_bytes()).hexdigest()
     ok_chars = sorted(W.L.allowed_chars(a.unicharset)) if a.unicharset else None
     source_gate.check([a.manifest, a.local_copies])  # addresses, before anything is fetched
+    pby_rights.check([p for p in man["pairs"] if not any(p["id"].startswith(x) for x in a.skip_prefix)])
     out = a.work / "pilot"
     report: dict[str, Any] = {}
     jobs_all: list[dict[str, Any]] = []
