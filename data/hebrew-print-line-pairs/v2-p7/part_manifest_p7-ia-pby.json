@@ -1,0 +1,81 @@
+{
+ "version": "v2",
+ "part": "p7-ia-pby",
+ "rows": {
+  "public": 30738
+ },
+ "shard_part": "public",
+ "basis": "pd_il",
+ "stats": {
+  "lines_in": 31360,
+  "dropped:overlap_with_reserved_evaluation_material": 329,
+  "dropped:marked_rows_held": 116,
+  "dropped:label_word_not_found_on_line": 177
+ },
+ "shards": {
+  "public/train-00000.parquet": {
+   "rows": 20000,
+   "sha256": "7668109ebb551e5e76809f2dfac379771ed84317824c2b5684c7bbd49e02cef7"
+  },
+  "public/train-00001.parquet": {
+   "rows": 10738,
+   "sha256": "18cc5e27b9873de8ca6564c1f1d9a32bef9ca19020760a24eab476b0605b3d86"
+  }
+ },
+ "inputs": [
+  {
+   "manifest": "batch_p7_c01.json",
+   "manifest_sha256": "5a71e0d0189a94dbd1d02683d723bc829e7015e09823588d4243dd5ce1f61dca"
+  },
+  {
+   "manifest": "batch_p7_c02.json",
+   "manifest_sha256": "3ffdd6e95293c9884cb84f46d31e8f869a621fc7872fd69755f4a5d94fbc88ee"
+  },
+  {
+   "manifest": "batch_p7_c03.json",
+   "manifest_sha256": "271c0f6939dd7415cc18f42988baf3ed30f165a82593694a54d4c82f44f888c7"
+  },
+  {
+   "manifest": "batch_p7_c04.json",
+   "manifest_sha256": "82c2f9924f7f960b2038b7c79cbe3f36aa65b8143f8e364e998874864e2d70a8"
+  },
+  {
+   "manifest": "batch_p7_c05.json",
+   "manifest_sha256": "1e11fe063e7d56680ba4ea7df133c78c72a8fd01a08352b9149a56cbda32171d"
+  }
+ ],
+ "clean": {
+  "records": [
+   "HeOCR/heocr-restricted-eval#2271",
+   "HeOCR/heocr-restricted-eval#2483"
+  ],
+  "verdict": "TRAIN CLEAN; rows CLEAN excluded are not in this release; not a publication review"
+ },
+ "by_licence_basis": {
+  "public:pd_il": 30738
+ },
+ "by_text_licence": {
+  "PD": 30738
+ },
+ "builder": {
+  "htext_commit": "9293586",
+  "driver": "htext.linepairs.editions (+ page-direction, HeOCR/htext#79)",
+  "packager": "htext.linepairs.release_editions + overlapping-box dedupe (in-batch and prior-batch)",
+  "model_sha256": "09ef1830f3393c590791abf9c18deca14450c8e5d3b556249d63b0183cf7a426"
+ },
+ "sources": {
+  "pairs": 225,
+  "works": 225,
+  "ia_items": 16,
+  "pages": 1494,
+  "printing_years": [
+   1894,
+   1925
+  ],
+  "per_work_list": "sources.tsv",
+  "per_work_list_sha256": "7fbe4a36dbb3ece8c2091dd2143244184801d9578e6922513330dc5a2f9d4644",
+  "texts": "Project Ben-Yehuda public_domain_dump @5e4277fead7b565f32cc4b352abd3565023a77d8 (txt_stripped)"
+ },
+ "source_check": "The source check was run on the batch manifests at publish time. The sha256 values of the fetched files were not checked, and the renders and scans had already been deleted.",
+ "label_rule": "Rows whose label has a word that our OCR did not find on the line are removed; this also removes some correctly labelled lines that are hard to read. Rows whose label has any niqqud or cantillation mark are left out until the marks are checked against the print."
+}

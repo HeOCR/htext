@@ -1,0 +1,166 @@
+{
+ "version": "v2",
+ "part": "p5-ia-pby",
+ "rows": {
+  "public": 292610
+ },
+ "shard_part": "public",
+ "basis": "pd_il",
+ "stats": {
+  "lines_in": 298698,
+  "dropped:overlap_with_reserved_evaluation_material": 3325,
+  "dropped:marked_rows_held": 1320,
+  "dropped:label_word_not_found_on_line": 1443
+ },
+ "shards": {
+  "public/train-00000.parquet": {
+   "rows": 20000,
+   "sha256": "66ae29234b88a711a6bdae686a748a63bda16cfd477548e9ca5f06a7711faced"
+  },
+  "public/train-00001.parquet": {
+   "rows": 20000,
+   "sha256": "3598f92fa2f0808a43db637e11acce92443927690ac2d3b05692c208d4ecabd0"
+  },
+  "public/train-00002.parquet": {
+   "rows": 20000,
+   "sha256": "48e899920fb4d6cedf9cf60de34cbc2de9117b4bd0ea8eb380bfd76e4e794832"
+  },
+  "public/train-00003.parquet": {
+   "rows": 20000,
+   "sha256": "0ecc31c26cb9f46e3551bf82a226f279d5d2f30fc7685bd64a64f9186b4b349e"
+  },
+  "public/train-00004.parquet": {
+   "rows": 20000,
+   "sha256": "561cabc25527651a23d2165a643ce2ba85e41c17adfa0bd0663a04af5781bb6a"
+  },
+  "public/train-00005.parquet": {
+   "rows": 20000,
+   "sha256": "b45bf9208616919793eab53e21378f976cb489024801ed03476ea7e42d0abb5f"
+  },
+  "public/train-00006.parquet": {
+   "rows": 20000,
+   "sha256": "5e6fb94c3b0203558ab7c9c816846d0fe5bf91571ed3b093dfef2fafe23255fb"
+  },
+  "public/train-00007.parquet": {
+   "rows": 20000,
+   "sha256": "4e1498acbe6c07b08b2fa1dc27a23f4ee72e0dba794f2ca0601facbb53f4867a"
+  },
+  "public/train-00008.parquet": {
+   "rows": 20000,
+   "sha256": "8f7477a2d683c79dc3aaed00b56af39db3c50f002d4a3e7dd1000b838a478897"
+  },
+  "public/train-00009.parquet": {
+   "rows": 20000,
+   "sha256": "4fa6035507153d6598c1a87b4c607acc88c4f77bf48cc8ed3635b4e291aca67f"
+  },
+  "public/train-00010.parquet": {
+   "rows": 20000,
+   "sha256": "9a1cc80465c5dc6a3c35abd95766429b8cb66ba6103bab1a5593e93f19d1ecad"
+  },
+  "public/train-00011.parquet": {
+   "rows": 20000,
+   "sha256": "d3c4be3efd1b458bb81f2937a5aa10fa603beef58f39df850ca56589b747e319"
+  },
+  "public/train-00012.parquet": {
+   "rows": 20000,
+   "sha256": "1002f5a718c491230891a82f04e57afa3deab5b90a46f17cc6f1e156a8888703"
+  },
+  "public/train-00013.parquet": {
+   "rows": 20000,
+   "sha256": "b87c67cc71725b34003a719d36e98c1864624ae06f3efed837c97cc341557f10"
+  },
+  "public/train-00014.parquet": {
+   "rows": 12610,
+   "sha256": "dffaa305adaeeff688f35d9456dc9f4cbe5cfc8efdbeb21ad087a2724d2dd3e7"
+  }
+ },
+ "inputs": [
+  {
+   "manifest": "batch_p5_c01.json",
+   "manifest_sha256": "58265b9faed59405ebd68b632ed94c6467f43f8793960a6761df5d8775599320"
+  },
+  {
+   "manifest": "batch_p5_c02.json",
+   "manifest_sha256": "89570c44cf80c9676b7c02ef723c7397b2a4939e415a7e76838ff103df6133a2"
+  },
+  {
+   "manifest": "batch_p5_c03.json",
+   "manifest_sha256": "7b84cc12a83b00fb06c2bcf730fbb7396a87ecb4054f3d42a089e3fe88f611a6"
+  },
+  {
+   "manifest": "batch_p5_c04.json",
+   "manifest_sha256": "e5381d1993af7c37075c10f83aed537c0993014f0951a1ee0089f635c0a83ab3"
+  },
+  {
+   "manifest": "batch_p5_c05.json",
+   "manifest_sha256": "c59d3bb099fed36a338e50dbedf296f9a0da4e809a95f584f60d1e26c7946ed6"
+  },
+  {
+   "manifest": "batch_p5_c06.json",
+   "manifest_sha256": "43a1390787cd5ae2f2295d7686def84a687d495875c1f430dbbb0b0c5a3353b1"
+  },
+  {
+   "manifest": "batch_p5_c07.json",
+   "manifest_sha256": "857e2cc82af5e10f2175f3b2d468497bd7bb7c4aff2421737f4404261a34afc7"
+  },
+  {
+   "manifest": "batch_p5_c08.json",
+   "manifest_sha256": "9e3a094298bbcc36b1e943e9e6e88494301f702134431f0aa0c06d533cefee92"
+  },
+  {
+   "manifest": "batch_p5_c09.json",
+   "manifest_sha256": "2503cdf16c596954077b61fa8dbd60ef4546e14fa7d0bafedd1c37b9ab7980ef"
+  },
+  {
+   "manifest": "batch_p5_c10.json",
+   "manifest_sha256": "6abb37d20c845306e481674954e7270fb1b15a19d3f885621a32e7681ede14b1"
+  },
+  {
+   "manifest": "batch_p5_c11.json",
+   "manifest_sha256": "1b6e8c3882545fae88994cca1d6378c0c5ad630972b6c21379d14858b2a2cfc1"
+  },
+  {
+   "manifest": "batch_p5_c12.json",
+   "manifest_sha256": "4e0745179c15b0109dffbaa500e2d308b9fb229364c76536aa2d0d8ab5d00161"
+  }
+ ],
+ "clean": {
+  "records": [
+   "HeOCR/heocr-restricted-eval#1970",
+   "HeOCR/heocr-restricted-eval#2057",
+   "HeOCR/heocr-restricted-eval#2069",
+   "HeOCR/heocr-restricted-eval#2102",
+   "HeOCR/heocr-restricted-eval#2271",
+   "HeOCR/heocr-restricted-eval#2418",
+   "HeOCR/heocr-restricted-eval#2483"
+  ],
+  "verdict": "TRAIN CLEAN; rows CLEAN excluded are not in this release; not a publication review"
+ },
+ "by_licence_basis": {
+  "public:pd_il": 292610
+ },
+ "by_text_licence": {
+  "PD": 292610
+ },
+ "builder": {
+  "htext_commit": "9293586",
+  "driver": "htext.linepairs.editions (+ page-direction, HeOCR/htext#79)",
+  "packager": "htext.linepairs.release_editions + overlapping-box dedupe (in-batch and prior-batch)",
+  "model_sha256": "09ef1830f3393c590791abf9c18deca14450c8e5d3b556249d63b0183cf7a426"
+ },
+ "sources": {
+  "pairs": 408,
+  "works": 408,
+  "ia_items": 129,
+  "pages": 13350,
+  "printing_years": [
+   1880,
+   1929
+  ],
+  "per_work_list": "sources.tsv",
+  "per_work_list_sha256": "ec7e6b177b560db4a5f91a9376174463201537016a822d788d5b0e8fa040caf8",
+  "texts": "Project Ben-Yehuda public_domain_dump @5e4277fead7b565f32cc4b352abd3565023a77d8 (txt_stripped)"
+ },
+ "source_check": "The source check was run on the batch manifests at publish time. The sha256 values of the fetched files were not checked, and the renders and scans had already been deleted.",
+ "label_rule": "Rows whose label has a word that our OCR did not find on the line are removed; this also removes some correctly labelled lines that are hard to read. Rows whose label has any niqqud or cantillation mark are left out until the marks are checked against the print."
+}

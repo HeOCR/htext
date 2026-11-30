@@ -565,6 +565,18 @@
       "huggingface": "HeOCR/hebrew-print-line-pairs",
       "huggingface_revision": "8ee6fde3305705c57d035eccde84d60de866b022",
       "zenodo": {"doi": "10.5281/zenodo.24631463", "concept_doi": "10.5281/zenodo.24571579"}
+    },
+    {
+      "corpus": "hebrew-print-line-pairs",
+      "version": "v2-p7",
+      "card": "data/hebrew-print-line-pairs/v2-p7/corpus_card.json",
+      "release_tag": "hebrew-print-line-pairs-v2-p7",
+      "htext_release": "by-sa",
+      "source_licence": "CC BY-SA 4.0",
+      "text_quality": "transcription",
+      "credit": {"text": "Project Ben-Yehuda volunteers (text); Internet Archive and holding libraries (scans); line-pairing method by Rivok Labs; HeOCR book-level aligner", "url": "https://huggingface.co/datasets/HeOCR/hebrew-print-line-pairs/blob/c4376626813153a2b61ebbec8f60b3f14236a427/README.md"},
+      "huggingface": "HeOCR/hebrew-print-line-pairs",
+      "huggingface_revision": "c4376626813153a2b61ebbec8f60b3f14236a427"
     }
   ]
 }
