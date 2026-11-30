@@ -131,6 +131,10 @@
     "book_level_v2_p5",
     "book_level_v2_p7"
   ],
+  "zenodo": {
+    "doi": "10.5281/zenodo.24695140",
+    "concept_doi": "10.5281/zenodo.24571579"
+  },
   "clean": "TRAIN CLEAN on every batch; rows CLEAN excluded are not in the release; not a publication review",
   "source_check": "The source check was run on the batch manifests at publish time. The sha256 values of the fetched files were not checked, and the renders and scans had already been deleted.",
   "label_rule": "Rows whose label has a word that our OCR did not find on the line are removed; this also removes some correctly labelled lines that are hard to read. Rows whose label has any niqqud or cantillation mark are left out until the marks are checked against the print.",

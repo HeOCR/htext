@@ -576,7 +576,8 @@
       "text_quality": "transcription",
       "credit": {"text": "Project Ben-Yehuda volunteers (text); Internet Archive and holding libraries (scans); line-pairing method by Rivok Labs; HeOCR book-level aligner", "url": "https://huggingface.co/datasets/HeOCR/hebrew-print-line-pairs/blob/c4376626813153a2b61ebbec8f60b3f14236a427/README.md"},
       "huggingface": "HeOCR/hebrew-print-line-pairs",
-      "huggingface_revision": "c4376626813153a2b61ebbec8f60b3f14236a427"
+      "huggingface_revision": "c4376626813153a2b61ebbec8f60b3f14236a427",
+      "zenodo": {"doi": "10.5281/zenodo.24695140", "concept_doi": "10.5281/zenodo.24571579"}
     }
   ]
 }
