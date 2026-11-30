@@ -4,6 +4,7 @@
 Label normalisation for Word-sourced text: two gereshes (׳׳) become a gershayim (״), as printed."""
 import argparse, collections, hashlib, io, json, os
 from pathlib import Path
+from htext import source_gate
 from htext.linepairs.editions import safe_id
 import pyarrow as pa, pyarrow.parquet as pq
 ap = argparse.ArgumentParser()
@@ -16,6 +17,8 @@ ap.add_argument("--text-licence", default=None, help="the transcriptions' licenc
 ap.add_argument("--skip-prefix", action="append", default=[])
 ap.add_argument("--drop-extra-digits", action="store_true", help="drop lines whose label has a digit run the OCR did not read (PBY renumbers footnotes)")
 a = ap.parse_args()
+source_gate.check([a.manifest], receipt=source_gate.receipt_beside(a.out))
+checked = source_gate.inherit(a.work / "report.json")  # the build whose lines are packaged
 def atomic(p, data):
     p.parent.mkdir(parents=True, exist_ok=True); t = p.with_name(f".{p.name}.tmp")
     with open(t, "wb") as f: f.write(data); f.flush(); os.fsync(f.fileno())
@@ -53,7 +56,7 @@ for p in man["pairs"]:
                          "privacy_gate": gid, "public": a.public})
 rows.sort(key=lambda r: r["id"])
 part = "public" if a.public else "internal"
-manifest = {"version": a.version, "part": a.part_id, "rows": {part: len(rows)}, "shard_part": part, "basis": a.basis, "stats": dict(stats), "shards": {},
+manifest = {source_gate.FIELD: checked, "version": a.version, "part": a.part_id, "rows": {part: len(rows)}, "shard_part": part, "basis": a.basis, "stats": dict(stats), "shards": {},
             "inputs": {"manifest": str(a.manifest.name), "manifest_sha256": hashlib.sha256(a.manifest.read_bytes()).hexdigest()}}
 side = "".join(json.dumps({"id": r["id"], "tags": r["tags"]}, ensure_ascii=False) + "\n" for r in rows)
 import gzip as _g; atomic(a.out / "private-tags.jsonl.gz", _g.compress(side.encode(), mtime=0))

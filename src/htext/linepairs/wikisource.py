@@ -30,6 +30,7 @@ from concurrent.futures import ProcessPoolExecutor
 from pathlib import Path
 from typing import Any
 
+from htext import source_gate
 from htext.linepairs import rivok_align as A
 from htext.linepairs import rivok_labels as L
 
@@ -372,6 +373,10 @@ def main() -> int:
         if r.get("ok"):
             scan_sha1[r["index"]] = r["sha1"]
     model_sha256 = hashlib.sha256((a.tessdata / f"{a.lang}.traineddata").read_bytes()).hexdigest()
+    source_gate.check(
+        [a.pages, a.scans, a.scan_ledger], sorted(p for p in a.scan_dir.rglob("*") if p.is_file()),
+        receipt=source_gate.receipt_beside(a.out),
+    )
     def titles(paths: list[Path]) -> set[str]:
         out: set[str] = set()
         for path in paths:
@@ -439,7 +444,7 @@ def main() -> int:
         os.fsync(f.fileno())
         f.close()
         os.replace(a.out / f".{name}.tmp", a.out / name)
-    (a.out / "summary.json").write_text(json.dumps({"skipped": skipped, "totals": totals}, indent=1) + "\n", encoding="utf-8")
+    (a.out / "summary.json").write_text(json.dumps({source_gate.FIELD: source_gate.status(), "skipped": skipped, "totals": totals}, indent=1) + "\n", encoding="utf-8")
     print("DONE", dict(totals))
     return 0
 

@@ -15,6 +15,7 @@ from typing import Any, Callable, Iterable, Sequence
 from htext import __version__
 from htext.hebrew import nfc, strip_marks
 from htext.leakage import Protected, sha256_text
+from htext import source_gate
 from htext.release import Credit, ReleaseGuard, release_fields
 from htext.reservations import Reservations
 from htext.pby import PBY_ATTRIBUTION, PBY_CREDIT, PBY_DUMP_COMMIT, PBY_DUMP_VERSION, PBY_LICENCE, PBY_REPOSITORY, PBY_URL
@@ -383,6 +384,7 @@ def build(config: BuildConfig, *, progress: Callable[[str], None] | None = None)
     (output / "pby_excluded_works.v1.json").write_text(json.dumps(exclusion, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 
     card = _card(config, records, files, stats, corpus_work_ids, guard)
+    card[source_gate.FIELD] = source_gate.status()
     (output / "corpus_card.json").write_text(json.dumps(card, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     (output / "CORPUS_CARD.md").write_text(render_card(card), encoding="utf-8")
 

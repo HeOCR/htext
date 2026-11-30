@@ -50,6 +50,7 @@ from htext.hebrew import MAQAF, NIQQUD_CHARSET, OTHER_MARKS, PLAIN_CHARSET, has_
 from htext.leakage import Protected, sha256_text
 from htext.pby.build import PROFILE_TARGETS, length_profile, profile_passes
 from htext.pby.text import MAX_LINE_CHARS, LengthSampler, word_spans
+from htext import source_gate
 from htext.release import Credit, ReleaseGuard, release_fields
 from htext.reservations import Reservations
 
@@ -339,6 +340,7 @@ def build(config: TanakhConfig, *, progress: Callable[[str], None] | None = None
             record["htext_release"] = None
     _write_jsonl_gz(output / RIGHTS_INDEX_FILE, (records[book] for book, _ in BOOKS))
     card = _card(config, protected, reservations, records, files, stats, guard, sorted(versions))
+    card[source_gate.FIELD] = source_gate.status()
     (output / "corpus_card.json").write_text(json.dumps(card, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     (output / "CORPUS_CARD.md").write_text(render_card(card), encoding="utf-8")
     names = sorted(path.name for path in output.iterdir() if path.is_file() and path.name != "SHA256SUMS")

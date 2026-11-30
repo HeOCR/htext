@@ -19,6 +19,7 @@ from htext import __version__
 from htext.hebrew import strip_marks
 from htext.leakage import Protected, sha256_text
 from htext.pby.text import DEFAULT_NIQQUD_THRESHOLD, MAX_LINE_CHARS, LengthSampler, choose_segment, word_spans
+from htext import source_gate
 from htext.release import Credit, ReleaseGuard, release_fields
 from htext.reservations import Reservations
 from htext.wikisource import dump, open_law
@@ -454,6 +455,7 @@ def _write_card(config, output, pin, guard, files, stats, protected, reservation
         ]
         if "law_sources_sha256" in article_inputs:
             card["eval_reservations"]["reshumot_booklets"] = reservations.count("reshumot")
+    card[source_gate.FIELD] = source_gate.status()
     (output / "corpus_card.json").write_text(json.dumps(card, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     (output / "CORPUS_CARD.md").write_text(render_card(card), encoding="utf-8")
     (output / "NOTICE.md").write_text(

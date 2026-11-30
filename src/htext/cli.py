@@ -6,6 +6,7 @@ import argparse
 import sys
 from pathlib import Path
 
+from htext import source_gate
 from htext.pby.build import DEFAULT_CORPUS_VERSION, DEFAULT_GENRES, DEFAULT_MAX_LINES_PER_WORK, BuildConfig, build
 from htext.pby.text import DEFAULT_NIQQUD_THRESHOLD
 
@@ -33,6 +34,7 @@ def _build(args: argparse.Namespace) -> int:
             "pass eval's reservations with --reserved (heocr-restricted-eval reservations/eval_reservations_v1.json), "
             "or --no-reservations for an experiment that will not be published"
         )
+    source_gate.check([args.creators], receipt=source_gate.receipt_beside(args.output), unmatchable=["PBY dump: works are known by PBY id only"])
     lengths, profile_source = _length_profile(args.length_profile)
     fit = None
     allow_maqaf = False
@@ -112,6 +114,7 @@ def _laws_extract(args: argparse.Namespace) -> int:
 
     from htext.knesset.extract import extract_all
 
+    source_gate.check([args.manifest], receipt=source_gate.receipt_beside(args.output))
     manifest = json.loads(args.manifest.read_text(encoding="utf-8"))
     counts = extract_all(manifest, args.inputs, args.output, progress=lambda message: print(message, file=sys.stderr))
     print(json.dumps(counts))
@@ -125,6 +128,7 @@ def _laws_build(args: argparse.Namespace) -> int:
         raise SystemExit("pass eval's reservations with --reserved, or --no-reservations for an experiment that will not be published")
     if not args.lexicon_corpus:
         raise SystemExit("pass at least one transcription corpus with --lexicon-corpus (for example the pby v2 plain and niqqud files)")
+    source_gate.check([args.manifest], receipt=source_gate.receipt_beside(args.output))
     lengths, profile_source = _length_profile(args.length_profile)
     fit, allow_maqaf, provenance = _fit(args)
     leakage = sorted(args.leakage.glob("*.hashes.json")) if args.leakage.is_dir() else [args.leakage]
@@ -161,6 +165,7 @@ def _plenary_candidates(args: argparse.Namespace) -> int:
 
     from htext.knesset.plenary import CandidatesConfig, candidates
 
+    source_gate.check([args.manifest], receipt=source_gate.receipt_beside(args.work))
     lengths, profile_source = _length_profile(args.length_profile)
     result = candidates(
         CandidatesConfig(
@@ -178,6 +183,7 @@ def _plenary_build(args: argparse.Namespace) -> int:
 
     if not args.reserved:
         raise SystemExit("pass eval's reservations with --reserved; the plenary build has no experiment mode")
+    source_gate.check([args.manifest], receipt=source_gate.receipt_beside(args.output))
     fit, _allow_maqaf, provenance = _fit(args)
     leakage = sorted(args.leakage.glob("*.hashes.json")) if args.leakage.is_dir() else [args.leakage]
     card = build_plenary(
@@ -200,6 +206,7 @@ def _gutenberg_build(args: argparse.Namespace) -> int:
 
     if not args.reserved:
         raise SystemExit("pass eval's reservations with --reserved")
+    source_gate.check([args.sources], receipt=source_gate.receipt_beside(args.output))
     lengths, profile_source = _length_profile(args.length_profile)
     fit, allow_maqaf, provenance = _fit(args)
     leakage = sorted(args.leakage.glob("*.hashes.json")) if args.leakage.is_dir() else [args.leakage]
@@ -217,6 +224,7 @@ def _gutenberg_build(args: argparse.Namespace) -> int:
 def _sefaria_build(args: argparse.Namespace) -> int:
     from htext.sefaria import SefariaConfig, build as build_sefaria
 
+    source_gate.check([args.sources], receipt=source_gate.receipt_beside(args.output))
     lengths, profile_source = _length_profile(args.length_profile)
     fit, allow_maqaf, provenance = _fit(args)
     leakage = sorted(args.leakage.glob("*.hashes.json")) if args.leakage.is_dir() else [args.leakage]
@@ -240,6 +248,7 @@ def _tanakh_build(args: argparse.Namespace) -> int:
         raise SystemExit("pass eval's reservations with --reserved, or --no-reservations for an experiment that will not be published")
     if args.source_commit != WLC_COMMIT:
         raise SystemExit(f"--source-commit {args.source_commit} is not the pinned WLC commit {WLC_COMMIT}; update WLC_COMMIT in a reviewed PR first")
+    source_gate.check(files=sorted(p for p in args.wlc.rglob("*") if p.is_file()), receipt=source_gate.receipt_beside(args.output))
     lengths, profile_source = _length_profile(args.length_profile)
     fit, allow_maqaf, provenance = _fit(args)
     leakage = sorted(args.leakage.glob("*.hashes.json")) if args.leakage.is_dir() else [args.leakage]
@@ -266,6 +275,10 @@ def _tanakh_build(args: argparse.Namespace) -> int:
 def _wikisource_build(args: argparse.Namespace) -> int:
     from htext.wikisource import BuildConfig, build
 
+    source_gate.check(
+        [args.works, args.law_sources], [args.dump], receipt=source_gate.receipt_beside(args.output),
+        unmatchable=["Wikisource dump: pages are known by title only"],
+    )
     lengths, profile_source = _length_profile(args.length_profile)
     fit, allow_maqaf, provenance = _fit(args)
     leakage = sorted(args.leakage.glob("*.hashes.json")) if args.leakage.is_dir() else [args.leakage]
@@ -456,6 +469,7 @@ def main(argv: list[str] | None = None) -> int:
     ws_build.add_argument("--no-fit-check", action="store_true")
     ws_build.set_defaults(handler=_wikisource_build)
     args = parser.parse_args(argv)
+    source_gate.reset()
     return args.handler(args)
 
 

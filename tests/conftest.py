@@ -14,6 +14,7 @@ from pathlib import Path
 
 import pytest
 
+from htext import source_gate
 from htext.hebrew import strip_marks
 
 
@@ -24,6 +25,14 @@ def no_network(monkeypatch: pytest.MonkeyPatch) -> None:
 
     monkeypatch.setattr(socket.socket, "connect", refuse)
     monkeypatch.setattr(socket, "create_connection", refuse)
+
+
+@pytest.fixture(autouse=True)
+def no_source_check_settings(monkeypatch: pytest.MonkeyPatch) -> None:
+    """Builder tests run unchecked whatever the developer's shell has set; test_source_gate.py sets its own."""
+
+    for name in (source_gate.CONFIG_ENV, source_gate.ROOT_ENV, source_gate.OFFICIAL_ENV):
+        monkeypatch.delenv(name, raising=False)
 
 
 FOOTER = "את הטקסט לעיל הפיקו מתנדבי פרויקט בן־יהודה באינטרנט. הכל זמין תמיד בכתובת הבאה:https://benyehuda.org/read/1"

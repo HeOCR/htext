@@ -33,6 +33,7 @@ from htext.hebrew import strip_marks
 from htext.leakage import Protected, sha256_text
 from htext.pby.build import PROFILE_TARGETS, length_profile, profile_passes
 from htext.pby.text import DEFAULT_NIQQUD_THRESHOLD, MAX_LINE_CHARS, LengthSampler, choose_segment, normalise, word_spans
+from htext import source_gate
 from htext.release import Credit, ReleaseGuard, release_fields
 from htext.reservations import Reservations
 
@@ -258,6 +259,7 @@ def build(config: GutenbergConfig) -> dict[str, Any]:
         "files": files, "pipeline": dict(sorted(stats.items())),
         "length_profile_targets": {k: list(v) if isinstance(v, tuple) else v for k, v in PROFILE_TARGETS.items()},
     }
+    card[source_gate.FIELD] = source_gate.status()
     (config.output / "corpus_card.json").write_text(json.dumps(card, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     (config.output / "CORPUS_CARD.md").write_text(render_card(card), encoding="utf-8")
     names = sorted(p.name for p in config.output.iterdir() if p.is_file() and p.name != "SHA256SUMS")

@@ -19,6 +19,10 @@ Checks, per staged file:
    for identifiers that are legitimately public, such as a part's own published
    source scans.
 
+4. **Source check.** A ``.json`` or ``.jsonl`` file marked ``reservation_check`` with anything but ``checked`` is
+   refused. Files published before the mark existed have none; a new build is verified with
+   ``python -m htext.source_gate verify`` (:mod:`htext.source_gate`).
+
 Usage in a release script::
 
     from htext.public_guard import assert_public_safe
@@ -36,6 +40,8 @@ import re
 import sys
 from pathlib import Path
 from typing import Iterable
+
+from htext import source_gate
 
 FORBIDDEN_NAME = re.compile(
     r"exclusion|reservation|roster|custody|denylist|deny_list|hold[-_]?out|dev[-_]?panel|test[-_]?ids|eval[-_]?refs|drop[-_]?ids|row[-_]?ids|dropped[-_]?rows",
@@ -103,6 +109,16 @@ def _json_objects(path: Path, text: str):
         yield json.loads(text)
 
 
+def _unchecked(path: Path, text: str) -> bool:
+    try:
+        return any(
+            isinstance(o, dict) and o.get(source_gate.FIELD, source_gate.CHECKED) != source_gate.CHECKED
+            for o in _json_objects(path, text)
+        )
+    except json.JSONDecodeError:
+        return False  # reported as unparseable above
+
+
 def check_public_files(
     paths: Iterable[str | os.PathLike],
     targets: Iterable[str] | None = None,
@@ -129,6 +145,8 @@ def check_public_files(
             except json.JSONDecodeError:
                 bad = set()
                 findings.append(f"{target}: unparseable JSON, cannot verify")
+            if _unchecked(path, text):
+                findings.append(f"{target}: built without the source check ({source_gate.FIELD} is not '{source_gate.CHECKED}')")
             if bad:
                 findings.append(f"{target}: private-list keys present ({len(bad)})")
         if toks:
