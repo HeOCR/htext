@@ -48,6 +48,7 @@ from htext.knesset.text import UNRESOLVED_BREAK, paragraphs
 from htext.leakage import Protected, sha256_text
 from htext.pby.build import PROFILE_TARGETS, length_profile, profile_passes
 from htext.pby.text import MAX_LINE_CHARS, LengthSampler, choose_segment, word_spans
+from htext import source_gate
 from htext.release import S6_LABEL, Credit, ReleaseGuard, lexicon_eligible, release_fields
 from htext.reservations import Reservations
 
@@ -516,6 +517,7 @@ def build(config: LawsConfig, *, progress: Callable[[str], None] | None = None) 
         else {"ran": False}
     )
     card["lexicon_filter"]["rescued_top"] = rescued_top
+    card[source_gate.FIELD] = source_gate.status()
     (output / "corpus_card.json").write_text(json.dumps(card, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     (output / "CORPUS_CARD.md").write_text(render_card(card), encoding="utf-8")
     names = sorted(path.name for path in output.iterdir() if path.is_file() and path.name != "SHA256SUMS")

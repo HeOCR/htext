@@ -23,6 +23,7 @@ import time
 from pathlib import Path
 from typing import Any
 
+from htext import source_gate
 from htext.linepairs import book as B
 from htext.linepairs import rivok_align as A
 from htext.linepairs import wikisource as W
@@ -133,6 +134,7 @@ def main() -> int:
     local = json.loads(a.local_copies.read_text(encoding="utf-8")) if a.local_copies else {}
     model_sha256 = hashlib.sha256((a.tessdata / f"{a.lang}.traineddata").read_bytes()).hexdigest()
     ok_chars = sorted(W.L.allowed_chars(a.unicharset)) if a.unicharset else None
+    source_gate.check([a.manifest, a.local_copies])  # addresses, before anything is fetched
     out = a.work / "pilot"
     report: dict[str, Any] = {}
     jobs_all: list[dict[str, Any]] = []
@@ -183,6 +185,9 @@ def main() -> int:
                              "wikitext": " ".join(text_words[sl.start:sl.end]),
                              "tessdata": str(a.tessdata), "lang": a.lang, "ok_chars": ok_chars,
                              "scan_sha1": scan_sha1, "model_sha256": model_sha256, "columns": pair.get("columns")})
+    # the fetched bytes, before any labelled line is written
+    fetched = sorted(p for d in ("texts", "scans", "jp2") for p in (a.work / d).rglob("*") if p.is_file())
+    source_gate.check([a.manifest, a.local_copies], fetched, receipt=source_gate.receipt_beside(a.work))
     totals: collections.Counter = collections.Counter()
     per_pair: dict[str, collections.Counter] = collections.defaultdict(collections.Counter)
     with ProcessPoolExecutor(a.jobs) as ex:
@@ -196,6 +201,7 @@ def main() -> int:
         report[pid].update(dict(c))
         totals.update(c)
     report["_totals"] = dict(totals)
+    report[source_gate.FIELD] = source_gate.status()
     W.atomic_write(a.work / "report.json", json.dumps(report, ensure_ascii=False, indent=1))
     print(json.dumps(report, ensure_ascii=False, indent=1))
     return 0

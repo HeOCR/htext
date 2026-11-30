@@ -25,6 +25,8 @@ from collections import Counter
 from pathlib import Path
 from typing import Any
 
+from htext import source_gate
+
 PUBLIC_DEFAULT = ("pd_il", "cc0", "cc_by", "cc_by_sa")
 # Tags that may appear in public rows; eval-derived tags would name private eval sources, so they go to a private
 # sidecar (private-tags.jsonl.gz, never published) instead (lead decision 2026-11-26).
@@ -158,6 +160,8 @@ def main() -> int:
     ap.add_argument("--card-notes", type=Path, default=None, help="extra card paragraphs (markdown)")
     ap.add_argument("--public-index", action="append", default=[], help="INDEX=BASIS: public by an explicit owner decision (e.g. pd_us_not_renewed)")
     a = ap.parse_args()
+    source_gate.check([a.pages, a.scan_ledger], receipt=source_gate.receipt_beside(a.out))
+    checked = source_gate.inherit(a.pilot / "summary.json")
     excluded = set()
     for p in a.exclude:
         excluded |= {r["wikisource_page"].split(":", 1)[-1] for r in json.loads(p.read_text(encoding="utf-8"))["pages"]}
@@ -206,7 +210,7 @@ def main() -> int:
         if r["public"]:
             r["tags"] = [x for x in r["tags"] if x in PUBLIC_TAGS]
     counts: Counter = Counter()
-    manifest: dict[str, Any] = {"version": a.version, "shards": {}, "rows": {}}
+    manifest: dict[str, Any] = {source_gate.FIELD: checked, "version": a.version, "shards": {}, "rows": {}}
     for part in ("public", "internal"):
         sel = [r for r in rows if r["public"] == (part == "public")]
         manifest["rows"][part] = len(sel)

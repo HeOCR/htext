@@ -43,6 +43,7 @@ from htext.hebrew import strip_marks
 from htext.leakage import Protected
 from htext.pby.build import PROFILE_TARGETS, length_profile, profile_passes
 from htext.pby.text import DEFAULT_NIQQUD_THRESHOLD, MAX_LINE_CHARS, LengthSampler, choose_segment, normalise, word_spans
+from htext import source_gate
 from htext.release import RELEASE_LICENCES, RELEASES, Credit, LicenceRefused, ReleaseGuard, release_fields, release_for_licence
 from htext.reservations import Reservations
 
@@ -446,6 +447,7 @@ def _merge(config: SefariaConfig, sources: dict[str, Any], jobs: list[dict[str, 
         "files": files, "pipeline": dict(sorted(stats.items())),
         "length_profile_targets": {k: list(v) if isinstance(v, tuple) else v for k, v in PROFILE_TARGETS.items()},
     }
+    card[source_gate.FIELD] = source_gate.status()
     atomic_write(out / "corpus_card.json", (json.dumps(card, ensure_ascii=False, indent=2) + "\n").encode("utf-8"))
     atomic_write(out / "CORPUS_CARD.md", render_card(card).encode("utf-8"))
     sums = sorted(p.name for p in out.iterdir() if p.is_file() and p.name != "SHA256SUMS" and not p.name.startswith("."))
