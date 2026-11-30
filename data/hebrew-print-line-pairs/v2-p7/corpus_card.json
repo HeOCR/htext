@@ -1,0 +1,139 @@
+{
+  "schema": "hebrew_print_line_pairs_card.v1",
+  "name": "Hebrew print line pairs",
+  "corpus": "hebrew-print-line-pairs",
+  "corpus_version": "v2-p7",
+  "htext_release": "by-sa",
+  "source_licence": "CC BY-SA 4.0",
+  "credit": {
+    "text": "Project Ben-Yehuda volunteers (text); Internet Archive and holding libraries (scans); line-pairing method by Rivok Labs; HeOCR book-level aligner",
+    "url": "https://huggingface.co/datasets/HeOCR/hebrew-print-line-pairs/blob/c4376626813153a2b61ebbec8f60b3f14236a427/README.md"
+  },
+  "text_quality": "transcription",
+  "kind": "image_text_line_pairs",
+  "parts": {
+    "p5-ia-pby": {
+      "rows": 292610,
+      "works": 408,
+      "ia_items": 129,
+      "pages": 13350,
+      "printing_years": [
+        1880,
+        1929
+      ],
+      "stats": {
+        "lines_in": 298698,
+        "dropped:overlap_with_reserved_evaluation_material": 3325,
+        "dropped:marked_rows_held": 1320,
+        "dropped:label_word_not_found_on_line": 1443
+      }
+    },
+    "p7-ia-pby": {
+      "rows": 30738,
+      "works": 225,
+      "ia_items": 16,
+      "pages": 1494,
+      "printing_years": [
+        1894,
+        1925
+      ],
+      "stats": {
+        "lines_in": 31360,
+        "dropped:overlap_with_reserved_evaluation_material": 329,
+        "dropped:marked_rows_held": 116,
+        "dropped:label_word_not_found_on_line": 177
+      }
+    }
+  },
+  "rows": {
+    "public": 323348
+  },
+  "image_licence_basis": {
+    "public:pd_il": 323348
+  },
+  "text_licence": {
+    "PD": 323348
+  },
+  "files": {
+    "v2/p5-ia-pby/public/train-00000.parquet": {
+      "rows": 20000,
+      "sha256": "66ae29234b88a711a6bdae686a748a63bda16cfd477548e9ca5f06a7711faced"
+    },
+    "v2/p5-ia-pby/public/train-00001.parquet": {
+      "rows": 20000,
+      "sha256": "3598f92fa2f0808a43db637e11acce92443927690ac2d3b05692c208d4ecabd0"
+    },
+    "v2/p5-ia-pby/public/train-00002.parquet": {
+      "rows": 20000,
+      "sha256": "48e899920fb4d6cedf9cf60de34cbc2de9117b4bd0ea8eb380bfd76e4e794832"
+    },
+    "v2/p5-ia-pby/public/train-00003.parquet": {
+      "rows": 20000,
+      "sha256": "0ecc31c26cb9f46e3551bf82a226f279d5d2f30fc7685bd64a64f9186b4b349e"
+    },
+    "v2/p5-ia-pby/public/train-00004.parquet": {
+      "rows": 20000,
+      "sha256": "561cabc25527651a23d2165a643ce2ba85e41c17adfa0bd0663a04af5781bb6a"
+    },
+    "v2/p5-ia-pby/public/train-00005.parquet": {
+      "rows": 20000,
+      "sha256": "b45bf9208616919793eab53e21378f976cb489024801ed03476ea7e42d0abb5f"
+    },
+    "v2/p5-ia-pby/public/train-00006.parquet": {
+      "rows": 20000,
+      "sha256": "5e6fb94c3b0203558ab7c9c816846d0fe5bf91571ed3b093dfef2fafe23255fb"
+    },
+    "v2/p5-ia-pby/public/train-00007.parquet": {
+      "rows": 20000,
+      "sha256": "4e1498acbe6c07b08b2fa1dc27a23f4ee72e0dba794f2ca0601facbb53f4867a"
+    },
+    "v2/p5-ia-pby/public/train-00008.parquet": {
+      "rows": 20000,
+      "sha256": "8f7477a2d683c79dc3aaed00b56af39db3c50f002d4a3e7dd1000b838a478897"
+    },
+    "v2/p5-ia-pby/public/train-00009.parquet": {
+      "rows": 20000,
+      "sha256": "4fa6035507153d6598c1a87b4c607acc88c4f77bf48cc8ed3635b4e291aca67f"
+    },
+    "v2/p5-ia-pby/public/train-00010.parquet": {
+      "rows": 20000,
+      "sha256": "9a1cc80465c5dc6a3c35abd95766429b8cb66ba6103bab1a5593e93f19d1ecad"
+    },
+    "v2/p5-ia-pby/public/train-00011.parquet": {
+      "rows": 20000,
+      "sha256": "d3c4be3efd1b458bb81f2937a5aa10fa603beef58f39df850ca56589b747e319"
+    },
+    "v2/p5-ia-pby/public/train-00012.parquet": {
+      "rows": 20000,
+      "sha256": "1002f5a718c491230891a82f04e57afa3deab5b90a46f17cc6f1e156a8888703"
+    },
+    "v2/p5-ia-pby/public/train-00013.parquet": {
+      "rows": 20000,
+      "sha256": "b87c67cc71725b34003a719d36e98c1864624ae06f3efed837c97cc341557f10"
+    },
+    "v2/p5-ia-pby/public/train-00014.parquet": {
+      "rows": 12610,
+      "sha256": "dffaa305adaeeff688f35d9456dc9f4cbe5cfc8efdbeb21ad087a2724d2dd3e7"
+    },
+    "v2/p7-ia-pby/public/train-00000.parquet": {
+      "rows": 20000,
+      "sha256": "7668109ebb551e5e76809f2dfac379771ed84317824c2b5684c7bbd49e02cef7"
+    },
+    "v2/p7-ia-pby/public/train-00001.parquet": {
+      "rows": 10738,
+      "sha256": "18cc5e27b9873de8ca6564c1f1d9a32bef9ca19020760a24eab476b0605b3d86"
+    }
+  },
+  "huggingface": "HeOCR/hebrew-print-line-pairs",
+  "huggingface_revision": "c4376626813153a2b61ebbec8f60b3f14236a427",
+  "huggingface_tag": "v2-p7",
+  "huggingface_config": [
+    "book_level_v2_p5",
+    "book_level_v2_p7"
+  ],
+  "clean": "TRAIN CLEAN on every batch; rows CLEAN excluded are not in the release; not a publication review",
+  "source_check": "The source check was run on the batch manifests at publish time. The sha256 values of the fetched files were not checked, and the renders and scans had already been deleted.",
+  "label_rule": "Rows whose label has a word that our OCR did not find on the line are removed; this also removes some correctly labelled lines that are hard to read. Rows whose label has any niqqud or cantillation mark are left out until the marks are checked against the print.",
+  "layout": "docs/linepairs_release_v2.md",
+  "labels": "unpointed (rows with any niqqud or cantillation mark are left out)"
+}
