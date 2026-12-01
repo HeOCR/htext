@@ -6,6 +6,7 @@ import argparse, collections, hashlib, io, json, os
 from pathlib import Path
 from htext import source_gate
 from htext.linepairs.editions import safe_id
+from htext.linepairs import pby_rights
 import pyarrow as pa, pyarrow.parquet as pq
 ap = argparse.ArgumentParser()
 ap.add_argument("--manifest", type=Path, required=True); ap.add_argument("--work", type=Path, required=True)
@@ -24,6 +25,7 @@ def atomic(p, data):
     with open(t, "wb") as f: f.write(data); f.flush(); os.fsync(f.fileno())
     os.replace(t, p)
 man = json.loads(a.manifest.read_text(encoding="utf-8"))
+pby_rights.check([p for p in man["pairs"] if not any(p["id"].startswith(x) for x in a.skip_prefix)])  # built lines may predate the rule
 gate = {}
 if a.gate:
     for l in open(a.gate, encoding="utf-8"):
