@@ -6,7 +6,7 @@ import argparse, collections, hashlib, io, json, os
 from pathlib import Path
 from htext import source_gate
 from htext.linepairs.editions import safe_id
-from htext.linepairs import pby_rights
+from htext.linepairs import pby_rights, printing_date
 import pyarrow as pa, pyarrow.parquet as pq
 ap = argparse.ArgumentParser()
 ap.add_argument("--manifest", type=Path, required=True); ap.add_argument("--work", type=Path, required=True)
@@ -30,6 +30,7 @@ gate = {}
 if a.gate:
     for l in open(a.gate, encoding="utf-8"):
         g = json.loads(l); gate[(g["book"], g["n"])] = (set(g["keep_lines"]), g["gate"])
+printed = {p["id"]: printing_date.status(p) for p in man["pairs"]}  # raises on a record date offered as evidence
 rows, stats = [], collections.Counter()
 for p in man["pairs"]:
     if any(p["id"].startswith(x) for x in a.skip_prefix): continue
@@ -58,7 +59,8 @@ for p in man["pairs"]:
                          "privacy_gate": gid, "public": a.public})
 rows.sort(key=lambda r: r["id"])
 part = "public" if a.public else "internal"
-manifest = {source_gate.FIELD: checked, "version": a.version, "part": a.part_id, "rows": {part: len(rows)}, "shard_part": part, "basis": a.basis, "stats": dict(stats), "shards": {},
+us_rows = collections.Counter(printed[r["source_id"]] for r in rows)
+manifest = {source_gate.FIELD: checked, "us_printing_status_rows": dict(sorted(us_rows.items())), "version": a.version, "part": a.part_id, "rows": {part: len(rows)}, "shard_part": part, "basis": a.basis, "stats": dict(stats), "shards": {},
             "inputs": {"manifest": str(a.manifest.name), "manifest_sha256": hashlib.sha256(a.manifest.read_bytes()).hexdigest()}}
 side = "".join(json.dumps({"id": r["id"], "tags": r["tags"]}, ensure_ascii=False) + "\n" for r in rows)
 import gzip as _g; atomic(a.out / "private-tags.jsonl.gz", _g.compress(side.encode(), mtime=0))
