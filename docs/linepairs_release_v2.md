@@ -64,3 +64,13 @@ tags.
 Niqqud in these labels follows the Project Ben-Yehuda text; it has not been verified mark by mark against the printed scan.
 
 Before any pointed Ben-Yehuda rows enter training or a release, run `data/hebrew-print-line-pairs/niqqud-caveat/pointed_print_check.py` on them. It finds pointed labels on unpointed or half-pointed print; it does not check individual marks. Counts for part 4b: `p4b_pointed_print_check.json`, beside the script.
+
+## Printing dates and United States status
+
+A batch pair's `year` and any archive or catalogue record date say nothing reliable about when the scanned copy was
+printed: for a serial the record date is often the year the series began, and reprints keep it. A scan counts as
+printed before the United States cutoff (95 years before the build year) only when the pair carries
+`"printing": {"year": N, "evidence": E}` read off the printed volume (`title_page`, `copyright_page`, `colophon` or
+`dated_issue_leaf`; `N` is the latest year the evidence allows). `release_editions` refuses any other evidence value and
+writes `us_printing_status_rows` into each part manifest. Rows counted `unverified` must not be described as printed
+before the cutoff. This is about the printed copy only; the rights in the text are checked separately.
