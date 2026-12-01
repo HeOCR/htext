@@ -18,6 +18,7 @@ Pages with fewer than ``min_anchors`` anchors get no slice (front matter, plates
 from __future__ import annotations
 
 import bisect
+import statistics
 from collections import Counter, defaultdict
 from dataclasses import dataclass
 from typing import Sequence
@@ -91,6 +92,26 @@ def page_direction(ocr_words: Sequence[str], page_of_ocr_word: Sequence[int], te
     mx, my = (n - 1) / 2, sum(ys) / n
     cov = sum((x - mx) * (y - my) for x, y in zip(xs, ys))
     return -1 if cov < 0 else 1
+
+def order_by_own_matches(pages: Sequence[int], words_of: dict[int, Sequence[str]], text_words: Sequence[str],
+                         min_hits: int = 3) -> list[int]:
+    """The pages sorted by where each one's own text falls in the transcription.
+
+    Some scans store neighbouring pages swapped. The anchor chain must rise with both page order and text position,
+    so it then keeps one page of each pair and the other gets no lines. A page's position is the median text index of
+    the 4-grams it shares with the transcription that occur once on the page and once in the text. A page with fewer
+    than ``min_hits`` of them stays behind the page before it in the given order.
+    """
+    gt = _grams([key(w) for w in text_words])
+    placed, last = [], -1.0
+    for i, page in enumerate(pages):
+        go = _grams([key(w) for w in words_of[page]])
+        hits = [gt[g][0] for g in go.keys() & gt.keys() if len(go[g]) == 1 and len(gt[g]) == 1]
+        if len(hits) >= min_hits:
+            last = float(statistics.median(hits))
+        placed.append((last, i, page))
+    return [page for _, _, page in sorted(placed)]
+
 
 def page_slices(page_of_ocr_word: Sequence[int], text_len: int, chain: Sequence[tuple[int, int]],
                 margin: int = 12, min_anchors: int = 3) -> list[PageSlice]:

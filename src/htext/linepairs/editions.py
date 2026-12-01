@@ -67,6 +67,9 @@ def _ocr(job: tuple[str, str, str, str]) -> str:
     return str(hocr)
 
 
+OWN_ORDER_GAIN = 1.2  # swapped pairs lose about half the anchors; ordinary pages gain next to nothing
+
+
 def pair_pages(pair: dict[str, Any], work: Path, out: Path, local: dict[str, Any]) -> tuple[list[int], dict[int, Path], str | None]:
     """The pair's pages in reading order and their grayscale page images (built and cached).
     Schemas: pilot (scan.sha256 + pilot_pdf_ordinals_in_reading_order); batch (scope.bound_native_pages with per-page
@@ -176,6 +179,14 @@ def main() -> int:
                     page_of += [n] * len(ws)
             report.setdefault(pid, {})["page_order"] = "reversed"
         chain = B.anchors(ocr_words, text_words)
+        # Neighbouring pages stored swapped: take each page's own position, only when that anchors clearly more.
+        own = B.order_by_own_matches(pages, {n: [w for _, ws in hocr[n] for w in ws] for n in pages}, text_words)
+        own_words = [w for n in own for _, ws in hocr[n] for w in ws]
+        own_chain = B.anchors(own_words, text_words)
+        if len(own_chain) > OWN_ORDER_GAIN * len(chain):
+            pages, chain = own, own_chain
+            page_of = [n for n in own for _, ws in hocr[n] for _ in ws]
+            report.setdefault(pid, {})["page_order"] = "by_own_matches"
         slices = {sl.page: sl for sl in B.page_slices(page_of, len(text_words), chain)}
         report[pid] = {**report.get(pid, {}), "pages": len(pages), "pages_sliced": len(slices), "anchors": len(chain), "text_words": len(text_words)}
         for n in pages:
