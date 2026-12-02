@@ -578,6 +578,33 @@
       "huggingface": "HeOCR/hebrew-print-line-pairs",
       "huggingface_revision": "c4376626813153a2b61ebbec8f60b3f14236a427",
       "zenodo": {"doi": "10.5281/zenodo.24695140", "concept_doi": "10.5281/zenodo.24571579"}
+    },
+    {
+      "corpus": "pby",
+      "htext_release": "cc0",
+      "source_licence": "Public Domain",
+      "text_quality": "transcription",
+      "credit": {"text": "Project Ben-Yehuda volunteers", "url": "https://benyehuda.org"},
+      "version": "v3.2",
+      "card": "data/pby/v3.2/corpus_card.json",
+      "release_tag": "pby-v3.2",
+      "supersedes": "pby-v3.1",
+      "huggingface": "HeOCR/htext-pby",
+      "huggingface_revision": "pby-v3.2"
+    },
+    {
+      "corpus": "htext-cc0",
+      "version": "v1.1",
+      "card": "data/htext-cc0/v1.1/corpus_card.json",
+      "release_tag": "htext-cc0-v1.1",
+      "htext_release": "cc0",
+      "source_licences": ["Israel Copyright Act 2007 s.6 (not protected)", "Public Domain"],
+      "source_licence": "Israel Copyright Act 2007 s.6 (not protected)",
+      "text_quality": {"variant:niqqud": "transcription", "variant:ocr": "ocr_layer", "variant:plain": "transcription", "variant:transcription": "transcription"},
+      "credit": {"text": "the htext component releases listed in NOTICE.md (Sefaria and its editions, Project Ben-Yehuda, Hebrew Wikisource contributors, the Knesset, Project Gutenberg, OSHB/WLC)", "url": "https://huggingface.co/datasets/HeOCR/htext-cc0/blob/v1.1/NOTICE.md"},
+      "huggingface": "HeOCR/htext-cc0",
+      "huggingface_revision": "v1.1",
+      "supersedes": "htext-cc0-v1"
     }
   ]
 }
