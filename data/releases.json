@@ -116,7 +116,7 @@
         "text": "Project Ben-Yehuda volunteers",
         "url": "https://benyehuda.org"
       },
-      "withdrawn": {"date": "2026-12-03", "reason": "rights re-check: works that HeOCR may not share, or whose rights could not be shown", "superseded_by": "pby-v3.2", "assets": "private backup kept by HeOCR"},
+      "withdrawn": {"date": "2026-12-03", "reason": "rights re-check: works that HeOCR may not share, or whose rights could not be shown", "superseded_by": "pby-v3.2", "assets": "tags and data files removed from Hugging Face; private backup kept by HeOCR"},
       "version": "v1.1",
       "card": "data/pby/v1.1/corpus_card.json",
       "release_tag": "pby-v1.1",
@@ -133,7 +133,7 @@
         "text": "Project Ben-Yehuda volunteers",
         "url": "https://benyehuda.org"
       },
-      "withdrawn": {"date": "2026-12-03", "reason": "rights re-check: works that HeOCR may not share, or whose rights could not be shown", "superseded_by": "pby-v3.2", "assets": "private backup kept by HeOCR"},
+      "withdrawn": {"date": "2026-12-03", "reason": "rights re-check: works that HeOCR may not share, or whose rights could not be shown", "superseded_by": "pby-v3.2", "assets": "tags and data files removed from Hugging Face; private backup kept by HeOCR"},
       "version": "v2.1",
       "card": "data/pby/v2.1/corpus_card.json",
       "release_tag": "pby-v2.1",
@@ -150,7 +150,7 @@
         "text": "Project Ben-Yehuda volunteers",
         "url": "https://benyehuda.org"
       },
-      "withdrawn": {"date": "2026-12-03", "reason": "rights re-check: works that HeOCR may not share, or whose rights could not be shown", "superseded_by": "pby-v3.2", "assets": "Zenodo record deleted; private backup kept by HeOCR"},
+      "withdrawn": {"date": "2026-12-03", "reason": "rights re-check: works that HeOCR may not share, or whose rights could not be shown", "superseded_by": "pby-v3.2", "assets": "tags and data files removed from Hugging Face; Zenodo record deleted; private backup kept by HeOCR"},
       "version": "v3.1",
       "card": "data/pby/v3.1/corpus_card.json",
       "release_tag": "pby-v3.1",
@@ -325,7 +325,7 @@
       "version": "v2-p1",
       "card": "data/hebrew-print-line-pairs/v2-p1/corpus_card.json",
       "release_tag": "hebrew-print-line-pairs-v2-p1",
-      "withdrawn": {"date": "2026-11-28", "reason": "niqqud labels corrected", "superseded_by": "hebrew-print-line-pairs-v2-p6.1 (corrected labels; heavily marked rows omitted)", "assets": "Zenodo version deleted 2026-12-03 after a rights re-check; private backup kept by HeOCR"},
+      "withdrawn": {"date": "2026-11-28", "reason": "niqqud labels corrected", "superseded_by": "hebrew-print-line-pairs-v2-p6.1 (corrected labels; heavily marked rows omitted)", "assets": "Zenodo version deleted 2026-12-03 after a rights re-check; the data files that held the removed rows no longer download from Hugging Face; private backup kept by HeOCR"},
       "htext_release": "by-sa",
       "source_licence": "CC BY-SA 4.0",
       "text_quality": "transcription",
@@ -336,7 +336,7 @@
     },
     {
       "corpus": "hebrew-print-line-pairs",
-      "withdrawn": {"date": "2026-12-03", "reason": "rights re-check: works that HeOCR may not share, or whose rights could not be shown", "superseded_by": "hebrew-print-line-pairs-v2-p7.1", "assets": "Zenodo version deleted; private backup kept by HeOCR"},
+      "withdrawn": {"date": "2026-12-03", "reason": "rights re-check: works that HeOCR may not share, or whose rights could not be shown", "superseded_by": "hebrew-print-line-pairs-v2-p7.1", "assets": "Zenodo version deleted; the data files that held the removed rows no longer download from Hugging Face; private backup kept by HeOCR"},
       "version": "v2-p2",
       "card": "data/hebrew-print-line-pairs/v2-p2/corpus_card.json",
       "release_tag": "hebrew-print-line-pairs-v2-p2",
@@ -367,7 +367,7 @@
       "version": "v2-p3",
       "card": "data/hebrew-print-line-pairs/v2-p3/corpus_card.json",
       "release_tag": "hebrew-print-line-pairs-v2-p3",
-      "withdrawn": {"date": "2026-11-27", "reason": "rows removed for overlap with reserved evaluation material", "superseded_by": "hebrew-print-line-pairs-v2-p6 (same parts without those rows)", "assets": "Zenodo version deleted 2026-12-03 after a rights re-check; private backup kept by HeOCR"},
+      "withdrawn": {"date": "2026-11-27", "reason": "rows removed for overlap with reserved evaluation material", "superseded_by": "hebrew-print-line-pairs-v2-p6 (same parts without those rows)", "assets": "Zenodo version deleted 2026-12-03 after a rights re-check; the data files that held the removed rows no longer download from Hugging Face; private backup kept by HeOCR"},
       "htext_release": "by-sa",
       "source_licence": "CC BY-SA 4.0",
       "text_quality": "transcription",
@@ -448,7 +448,7 @@
     },
     {
       "corpus": "htext-cc0",
-      "withdrawn": {"date": "2026-12-03", "reason": "rights re-check: works that HeOCR may not share, or whose rights could not be shown", "superseded_by": "htext-cc0-v1.1", "assets": "Zenodo record deleted; private backup kept by HeOCR"},
+      "withdrawn": {"date": "2026-12-03", "reason": "rights re-check: works that HeOCR may not share, or whose rights could not be shown", "superseded_by": "htext-cc0-v1.1", "assets": "tags and data files removed from Hugging Face; Zenodo record deleted; private backup kept by HeOCR"},
       "version": "v1",
       "card": "data/htext-cc0/v1/corpus_card.json",
       "release_tag": "htext-cc0-v1",
@@ -523,7 +523,7 @@
       "version": "v2-p4",
       "card": "data/hebrew-print-line-pairs/v2-p4/corpus_card.json",
       "release_tag": "hebrew-print-line-pairs-v2-p4",
-      "withdrawn": {"date": "2026-11-28", "reason": "niqqud labels corrected", "superseded_by": "hebrew-print-line-pairs-v2-p6.1 (corrected labels; heavily marked rows omitted)", "assets": "Zenodo version deleted 2026-12-03 after a rights re-check; private backup kept by HeOCR"},
+      "withdrawn": {"date": "2026-11-28", "reason": "niqqud labels corrected", "superseded_by": "hebrew-print-line-pairs-v2-p6.1 (corrected labels; heavily marked rows omitted)", "assets": "Zenodo version deleted 2026-12-03 after a rights re-check; the data files that held the removed rows no longer download from Hugging Face; private backup kept by HeOCR"},
       "htext_release": "by-sa",
       "source_licence": "CC BY-SA 4.0",
       "text_quality": "transcription",
@@ -534,7 +534,7 @@
     },
     {
       "corpus": "hebrew-print-line-pairs",
-      "withdrawn": {"date": "2026-12-03", "reason": "rights re-check: works that HeOCR may not share, or whose rights could not be shown", "superseded_by": "hebrew-print-line-pairs-v2-p7.1", "assets": "Zenodo version deleted; private backup kept by HeOCR"},
+      "withdrawn": {"date": "2026-12-03", "reason": "rights re-check: works that HeOCR may not share, or whose rights could not be shown", "superseded_by": "hebrew-print-line-pairs-v2-p7.1", "assets": "Zenodo version deleted; the data files that held the removed rows no longer download from Hugging Face; private backup kept by HeOCR"},
       "version": "v2-p6",
       "card": "data/hebrew-print-line-pairs/v2-p6/corpus_card.json",
       "release_tag": "hebrew-print-line-pairs-v2-p6",
@@ -548,7 +548,7 @@
     },
     {
       "corpus": "hebrew-print-line-pairs",
-      "withdrawn": {"date": "2026-12-03", "reason": "rights re-check: works that HeOCR may not share, or whose rights could not be shown", "superseded_by": "hebrew-print-line-pairs-v2-p7.1", "assets": "Zenodo version deleted; private backup kept by HeOCR"},
+      "withdrawn": {"date": "2026-12-03", "reason": "rights re-check: works that HeOCR may not share, or whose rights could not be shown", "superseded_by": "hebrew-print-line-pairs-v2-p7.1", "assets": "Zenodo version deleted; the data files that held the removed rows no longer download from Hugging Face; private backup kept by HeOCR"},
       "version": "v2-p4b",
       "card": "data/hebrew-print-line-pairs/v2-p4b/corpus_card.json",
       "release_tag": "hebrew-print-line-pairs-v2-p4b",
@@ -562,7 +562,7 @@
     },
     {    
       "corpus": "hebrew-print-line-pairs",
-      "withdrawn": {"date": "2026-12-03", "reason": "rights re-check: works that HeOCR may not share, or whose rights could not be shown", "superseded_by": "hebrew-print-line-pairs-v2-p7.1", "assets": "Zenodo version deleted; private backup kept by HeOCR"},
+      "withdrawn": {"date": "2026-12-03", "reason": "rights re-check: works that HeOCR may not share, or whose rights could not be shown", "superseded_by": "hebrew-print-line-pairs-v2-p7.1", "assets": "Zenodo version deleted; the data files that held the removed rows no longer download from Hugging Face; private backup kept by HeOCR"},
       "version": "v2-p6.1",
       "card": "data/hebrew-print-line-pairs/v2-p6.1/corpus_card.json",
       "release_tag": "hebrew-print-line-pairs-v2-p6.1",
@@ -576,7 +576,7 @@
     },
     {
       "corpus": "hebrew-print-line-pairs",
-      "withdrawn": {"date": "2026-12-03", "reason": "rights re-check: works that HeOCR may not share, or whose rights could not be shown", "superseded_by": "hebrew-print-line-pairs-v2-p7.1", "assets": "Zenodo version deleted; private backup kept by HeOCR"},
+      "withdrawn": {"date": "2026-12-03", "reason": "rights re-check: works that HeOCR may not share, or whose rights could not be shown", "superseded_by": "hebrew-print-line-pairs-v2-p7.1", "assets": "Zenodo version deleted; the data files that held the removed rows no longer download from Hugging Face; private backup kept by HeOCR"},
       "version": "v2-p7",
       "card": "data/hebrew-print-line-pairs/v2-p7/corpus_card.json",
       "release_tag": "hebrew-print-line-pairs-v2-p7",
