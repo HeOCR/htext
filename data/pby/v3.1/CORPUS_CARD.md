@@ -1,5 +1,7 @@
 # htext pby-v3.1
 
+> **Withdrawn on 2026-12-03** after a rights re-check of some works. Use [pby-v3.2](../v3.2/CORPUS_CARD.md).
+
 Public-domain Hebrew literature from Project Ben-Yehuda, cut into plain and pointed lines. This revision ships the Israel variants only.
 
 The text files are filtered derivatives of [the original pby-v3 build](https://github.com/HeOCR/htext/blob/main/data/pby/v3/corpus_card.json).

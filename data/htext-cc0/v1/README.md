@@ -15,6 +15,9 @@ configs:
 
 # htext-cc0: all CC0 1.0 htext text releases in one dataset
 
+> **Withdrawn on 2026-12-03** after a rights re-check of some works. Use [v1.1](../v1.1/README.md).
+
+
 74,347,024 Hebrew (and some Aramaic) text lines for OCR training: every published htext release under
 CC0 1.0, merged and de-duplicated. The per-source repositories stay as they are; this dataset is a convenience union.
 

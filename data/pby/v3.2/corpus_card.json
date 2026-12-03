@@ -1,0 +1,192 @@
+{
+  "schema": "htext_filtered_republication.v1",
+  "corpus": "pby",
+  "version": "v3.2",
+  "title": "htext pby-v3.2",
+  "source_card": "data/pby/v3/corpus_card.json",
+  "htext_release": "cc0",
+  "source_licence": "Public Domain",
+  "text_quality": "transcription",
+  "credit": {
+    "text": "Project Ben-Yehuda volunteers",
+    "url": "https://benyehuda.org"
+  },
+  "huggingface": "https://huggingface.co/datasets/HeOCR/htext-pby/tree/pby-v3.2",
+  "eval_overlap": {
+    "target_pools": 16,
+    "shared_6grams": 0,
+    "checked_release": "pby-v3.1"
+  },
+  "files": {
+    "pby_lines_il_plain_v3.txt": {
+      "bytes": 542611049,
+      "lines": 11921307,
+      "sha256": "e2e84c9fc826acfaaa367aa704dedd6d30a0270dabd1077a6cfd7182139d2caf",
+      "variant": "il",
+      "subset": "plain",
+      "line_index": "pby_lines_il_plain_v3.index.jsonl.gz",
+      "index_sha256": "6ad390eef6058605c4d0b04092a415c6f896fe405e0663d92d92b8678f37c7be"
+    },
+    "pby_lines_il_niqqud_v3.txt": {
+      "bytes": 117638407,
+      "lines": 1651833,
+      "sha256": "69eb1a76e006b861102b2004407ea9df12563548bca8e197679b041825eb752d",
+      "variant": "il",
+      "subset": "niqqud",
+      "line_index": "pby_lines_il_niqqud_v3.index.jsonl.gz",
+      "index_sha256": "a48b394354a9698ff619ffb7da6bae74c95af217bfc06de5faf30b01ffbf8623"
+    }
+  },
+  "filtered_from": {
+    "release": "pby-v3.1 (replaced by this version)",
+    "lines_removed": {
+      "plain": 16191,
+      "niqqud": 20878
+    }
+  },
+  "removed_works": [
+    {
+      "pby_work_id": "3826",
+      "title": "בביתו של הגביר",
+      "url": "https://benyehuda.org/read/3826",
+      "reason": "Ben-Yehuda publishes these works by permission of the rights holders, so they are not public domain and do not belong in a CC0 release."
+    },
+    {
+      "pby_work_id": "4145",
+      "title": "חולשה",
+      "url": "https://benyehuda.org/read/4145",
+      "reason": "Ben-Yehuda publishes these works by permission of the rights holders, so they are not public domain and do not belong in a CC0 release."
+    },
+    {
+      "pby_work_id": "4469",
+      "title": "חמץ",
+      "url": "https://benyehuda.org/read/4469",
+      "reason": "Ben-Yehuda publishes these works by permission of the rights holders, so they are not public domain and do not belong in a CC0 release."
+    },
+    {
+      "pby_work_id": "4793",
+      "title": "הקבצן העיוור",
+      "url": "https://benyehuda.org/read/4793",
+      "reason": "Ben-Yehuda publishes these works by permission of the rights holders, so they are not public domain and do not belong in a CC0 release."
+    },
+    {
+      "pby_work_id": "5169",
+      "title": "עונג שבת",
+      "url": "https://benyehuda.org/read/5169",
+      "reason": "Ben-Yehuda publishes these works by permission of the rights holders, so they are not public domain and do not belong in a CC0 release."
+    },
+    {
+      "pby_work_id": "5489",
+      "title": "ברגע האחרון",
+      "url": "https://benyehuda.org/read/5489",
+      "reason": "Ben-Yehuda publishes these works by permission of the rights holders, so they are not public domain and do not belong in a CC0 release."
+    },
+    {
+      "pby_work_id": "5811",
+      "title": "מבחר מכתבים",
+      "url": "https://benyehuda.org/read/5811",
+      "reason": "Ben-Yehuda publishes these works by permission of the rights holders, so they are not public domain and do not belong in a CC0 release."
+    },
+    {
+      "pby_work_id": "6133",
+      "title": "ר' אייזיק גיחך",
+      "url": "https://benyehuda.org/read/6133",
+      "reason": "Ben-Yehuda publishes these works by permission of the rights holders, so they are not public domain and do not belong in a CC0 release."
+    },
+    {
+      "pby_work_id": "6525",
+      "title": "מְגִלַּת הַגְּדוּד",
+      "url": "https://benyehuda.org/read/6525",
+      "reason": "Ben-Yehuda publishes these works by permission of the rights holders, so they are not public domain and do not belong in a CC0 release."
+    },
+    {
+      "pby_work_id": "61319",
+      "title": "שירים של יעקב שטיינברג מן הארכיון",
+      "url": "https://benyehuda.org/read/61319",
+      "reason": "Ben-Yehuda publishes these works by permission of the rights holders, so they are not public domain and do not belong in a CC0 release."
+    },
+    {
+      "pby_work_id": "61511",
+      "title": "הזכיה הגדולה: פרק ראשון מתוך 'טוביה החלבן'",
+      "url": "https://benyehuda.org/read/61511",
+      "reason": "Ben-Yehuda publishes these works by permission of the rights holders, so they are not public domain and do not belong in a CC0 release."
+    }
+  ],
+  "left_out_unconfirmed_works": [
+    {
+      "pby_work_id": "466",
+      "title": "מחברות עמנואל",
+      "reason": "the Ben-Yehuda page could not be opened; rights status could not be confirmed"
+    },
+    {
+      "pby_work_id": "4823",
+      "title": "ר' משה חיים לוצטו",
+      "reason": "the Ben-Yehuda page could not be opened; rights status could not be confirmed"
+    },
+    {
+      "pby_work_id": "4913",
+      "title": "יוסף קלוזנר",
+      "reason": "the Ben-Yehuda page could not be opened; rights status could not be confirmed"
+    },
+    {
+      "pby_work_id": "23747",
+      "title": "הקדמה לכתבי מנחם מבש\"ן",
+      "reason": "the Ben-Yehuda page could not be opened; rights status could not be confirmed"
+    },
+    {
+      "pby_work_id": "23748",
+      "title": "עַל־חֶזְיוֹנוֹת",
+      "reason": "the Ben-Yehuda page could not be opened; rights status could not be confirmed"
+    },
+    {
+      "pby_work_id": "23749",
+      "title": "יוֹבֵל שְׁנַת הַשִּׁבְעִים",
+      "reason": "the Ben-Yehuda page could not be opened; rights status could not be confirmed"
+    },
+    {
+      "pby_work_id": "23750",
+      "title": "אֲגֻדַּת צִיּוֹן",
+      "reason": "the Ben-Yehuda page could not be opened; rights status could not be confirmed"
+    },
+    {
+      "pby_work_id": "23751",
+      "title": "הַמִּכְלָלָה בְּאֶרֶץ יִשְׂרָאֵל",
+      "reason": "the Ben-Yehuda page could not be opened; rights status could not be confirmed"
+    },
+    {
+      "pby_work_id": "23752",
+      "title": "נִצָּנֵי הַתְּחִיָּה בְּמִזְרַח אֵרָפָּה",
+      "reason": "the Ben-Yehuda page could not be opened; rights status could not be confirmed"
+    },
+    {
+      "pby_work_id": "41704",
+      "title": "[אוֹר הַיְקָר עָטָה נְגִידִי כַּמְּעִיל] (שיר אל נכד הרמב\"ם)",
+      "reason": "the Ben-Yehuda page could not be opened; rights status could not be confirmed"
+    },
+    {
+      "pby_work_id": "42097",
+      "title": "[שִׁמְעִי כְּלִילַת הוֹד וְחֵן בִּמְאֹד]",
+      "reason": "the Ben-Yehuda page could not be opened; rights status could not be confirmed"
+    },
+    {
+      "pby_work_id": "58780",
+      "title": "ספור תולדות המחברת [הקדמה לעוגב רחל]",
+      "reason": "the Ben-Yehuda page could not be opened; rights status could not be confirmed"
+    },
+    {
+      "pby_work_id": "58781",
+      "title": "ספור תולדות המחברת [הקדמה לעוגב רחל]",
+      "reason": "the Ben-Yehuda page could not be opened; rights status could not be confirmed"
+    },
+    {
+      "pby_work_id": "58782",
+      "title": "ספור תולדות המחברת [הקדמה לעוגב רחל]",
+      "reason": "the Ben-Yehuda page could not be opened; rights status could not be confirmed"
+    },
+    {
+      "pby_work_id": "59338",
+      "title": "הַמֶּלֶךְ שְׁלֹמֹה וְהַצִּפּוֹר (משׁל, מאשכנזית)",
+      "reason": "the Ben-Yehuda page could not be opened; rights status could not be confirmed"
+    }
+  ]
+}

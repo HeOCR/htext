@@ -1,0 +1,94 @@
+{
+  "schema": "hebrew_print_line_pairs_card.v1",
+  "name": "Hebrew print line pairs",
+  "corpus": "hebrew-print-line-pairs",
+  "corpus_version": "v2-p7.1",
+  "htext_release": "by-sa",
+  "source_licence": "CC BY-SA 4.0",
+  "credit": {
+    "text": "Project Ben-Yehuda volunteers (text); Internet Archive and holding libraries (scans); line-pairing method by Rivok Labs; HeOCR book-level aligner",
+    "url": "https://huggingface.co/datasets/HeOCR/hebrew-print-line-pairs/blob/70ebb7114c3513e162559a674485cc0a0a0a12b5/README.md"
+  },
+  "text_quality": "transcription",
+  "kind": "image_text_line_pairs",
+  "supersedes": "v2-p7",
+  "rows": {
+    "public": 579533
+  },
+  "rows_removed": {
+    "p1-ops707": 2778,
+    "p5-ia-pby": 13864,
+    "p7-ia-pby": 50,
+    "works": 16,
+    "reason": "HeOCR includes a work only when every author and translator is known to have died by 1955; for these works that is not met or cannot be shown"
+  },
+  "rows_in_changed_parts": {
+    "p1-ops707": 12465,
+    "p5-ia-pby": 278746,
+    "p7-ia-pby": 30688
+  },
+  "printing_dates": "Corrected. Rows from printings dated 1931 or later (17,979 in part 5, 4,092 in part 4b) stay and are marked \"US status unverified\"; see v2/printing_dates.tsv.",
+  "files_changed": {
+    "README.md": {
+      "sha256": "b9af8cdda6b740f68f24ab690b57c29d2eb6dc547c9f23216d6f85046ac10940",
+      "bytes": 19703
+    },
+    "v2/p1-ops707/manifest.json": {
+      "sha256": "c1b30c6a08b4533f00b368f0eb07e699885dc693fd39ea18fd1f3d38e95c2c17",
+      "bytes": 8727
+    },
+    "v2/p1-ops707/public/train-00000.parquet": {
+      "rows": 12465,
+      "sha256": "1c97ebe3df945b8593ef88a561b453cc976417408d5e754080efc7e37ea83bd1",
+      "bytes": 364824562
+    },
+    "v2/p5-ia-pby/manifest.json": {
+      "sha256": "29deeeeb3b84ef0bf93192c1c8c6965aa540f0677f5b75585cb118d37eb1e429",
+      "bytes": 5847
+    },
+    "v2/p5-ia-pby/public/train-00000.parquet": {
+      "rows": 15305,
+      "sha256": "214c5ef952e5051b7ddc44c025f049858d65be0e6fbc7db234e6a111249e4e8d",
+      "bytes": 297948979
+    },
+    "v2/p5-ia-pby/public/train-00001.parquet": {
+      "rows": 18267,
+      "sha256": "0bc20bb25e96702b59d47190ecf33795a1db7b4a309cecb2c87d834923ee1c18",
+      "bytes": 392808692
+    },
+    "v2/p5-ia-pby/public/train-00008.parquet": {
+      "rows": 12564,
+      "sha256": "b2353d5c214d37e94b94f5e1b80936d817cc342ad5ab69ba83371ae1c124f0dc",
+      "bytes": 250015345
+    },
+    "v2/p5-ia-pby/sources.tsv": {
+      "sha256": "9de696581aab6be5a8a8b49731ab4cbbd6047c48cb6320742f394799f4477c9f",
+      "bytes": 179462
+    },
+    "v2/p7-ia-pby/manifest.json": {
+      "sha256": "b50cb32ca1aa3e653d1e86b4b531f5f28f7ad730e56da5db73fa87aaba7ac365",
+      "bytes": 2922
+    },
+    "v2/p7-ia-pby/public/train-00000.parquet": {
+      "rows": 19950,
+      "sha256": "82f977a4e2815fc5daf38511bc7e9f74f82989e62c11ac33932dfec1ed18a11d",
+      "bytes": 452066745
+    },
+    "v2/p7-ia-pby/sources.tsv": {
+      "sha256": "e50cbb48ac4ad5de22216693eb3ff3b8d4d92902dc6940b30e9bd4ac62c1d11e",
+      "bytes": 101558
+    },
+    "v2/printing_dates.tsv": {
+      "sha256": "b84eab4f2459fc497ed9aa167ee02cd660bc4dd4c45c4d71017ab9c01b4cd282",
+      "bytes": 4774
+    }
+  },
+  "other_files": "unchanged since v2-p7",
+  "huggingface": "HeOCR/hebrew-print-line-pairs",
+  "huggingface_revision": "70ebb7114c3513e162559a674485cc0a0a0a12b5",
+  "huggingface_tag": "v2-p7.1",
+  "zenodo": {
+    "doi": "10.5281/zenodo.24770834",
+    "concept_doi": "10.5281/zenodo.24571579"
+  }
+}

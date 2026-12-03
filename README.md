@@ -49,7 +49,9 @@ works, with attribution by page revision. See the [corpus card](data/wikisource/
 | --- | --- | --- | --- |
 | Knesset laws | `knesset-laws-v2` | [`HeOCR/htext-knesset-laws`](https://huggingface.co/datasets/HeOCR/htext-knesset-laws) | [10.5281/zenodo.24384730](https://doi.org/10.5281/zenodo.24384730) |
 | Knesset plenary | [`knesset-plenary-v1`](https://github.com/HeOCR/htext/releases/tag/knesset-plenary-v1) | — | — |
-| Project Ben-Yehuda | historical builds withdrawn | [v3.1](https://huggingface.co/datasets/HeOCR/htext-pby/tree/pby-v3.1), [v2.1](https://huggingface.co/datasets/HeOCR/htext-pby/tree/pby-v2.1), [v1.1](https://huggingface.co/datasets/HeOCR/htext-pby/tree/pby-v1.1) | [10.5281/zenodo.24398596](https://doi.org/10.5281/zenodo.24398596) |
+| Project Ben-Yehuda | older builds withdrawn | [v3.2](https://huggingface.co/datasets/HeOCR/htext-pby/tree/pby-v3.2) | [10.5281/zenodo.24770770](https://doi.org/10.5281/zenodo.24770770) |
+| Merged CC0 releases | — | [v1.1](https://huggingface.co/datasets/HeOCR/htext-cc0/tree/v1.1) | [10.5281/zenodo.24770908](https://doi.org/10.5281/zenodo.24770908) |
+| Hebrew print line pairs (images and text) | — | [v2-p7.1, CC BY-SA 4.0](https://huggingface.co/datasets/HeOCR/hebrew-print-line-pairs/tree/v2-p7.1) | [10.5281/zenodo.24770834](https://doi.org/10.5281/zenodo.24770834) |
 | Tanakh | historical build withdrawn | [v1.1](https://huggingface.co/datasets/HeOCR/htext-tanakh/tree/tanakh-v1.1) | [10.5281/zenodo.24398530](https://doi.org/10.5281/zenodo.24398530) |
 | Hebrew Wikisource | [`wikisource-v1`](https://github.com/HeOCR/htext/releases/tag/wikisource-v1) | — | — |
 | Hebrew Wikisource B v2 | — | [v2, CC BY-SA 4.0](https://huggingface.co/datasets/HeOCR/htext-wikisource/tree/efcf3e55bedd7a17e6eef7db02afd4c5f6447144/releases/wikisource-v2) | [10.5281/zenodo.24516892](https://doi.org/10.5281/zenodo.24516892) |
@@ -61,14 +63,12 @@ works, with attribution by page revision. See the [corpus card](data/wikisource/
 
 The new PBY and Tanakh revisions are filtered derivatives. The corrected
 independent overlap check found zero shared 6-grams across 16 evaluation pools
-for the exact released text files. PBY v3.1 ships the two Israel variants.
-The Israel + US variants remain available in v2.1 and v1.1.
+for the exact released text files. PBY v3.2 is v3.1
+without 26 works, and ships the two Israel variants.
 
 Corpus cards with file counts and SHA-256 sums:
 [Tanakh v1.1](data/tanakh/v1.1/CORPUS_CARD.md),
-[PBY v3.1](data/pby/v3.1/CORPUS_CARD.md),
-[PBY v2.1](data/pby/v2.1/CORPUS_CARD.md), and
-[PBY v1.1](data/pby/v1.1/CORPUS_CARD.md).
+[PBY v3.2](data/pby/v3.2/CORPUS_CARD.md).
 
 **Historical withdrawal, 2026-11-20.** A corrected check found remaining
 overlap in the old PBY and Tanakh files. Their GitHub assets were removed and
@@ -76,6 +76,13 @@ their GitHub release pages, cards and checksums remain as historical records.
 The old Zenodo records [PBY v3](https://doi.org/10.5281/zenodo.24384745) and
 [Tanakh v1](https://doi.org/10.5281/zenodo.24384726) remain tombstones.
 HeOCR keeps a private, checksum-verified backup.
+
+**Withdrawal after a rights re-check, 2026-12-03.** A few works from Project
+Ben-Yehuda did not belong in an open release, or their rights could not be shown.
+PBY v3.2, the merged CC0 release v1.1 and the line pairs v2-p7.1 leave them out.
+PBY v1.1, v2.1 and v3.1, the merged CC0 release v1 and the line pairs v2-p1 to
+v2-p7 are withdrawn, and their Zenodo records are tombstones. Their cards stay
+here as a historical record. Please use the new versions.
 
 ## Plan
 
