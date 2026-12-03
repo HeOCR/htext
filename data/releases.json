@@ -116,6 +116,7 @@
         "text": "Project Ben-Yehuda volunteers",
         "url": "https://benyehuda.org"
       },
+      "withdrawn": {"date": "2026-12-03", "reason": "rights re-check: works that HeOCR may not share, or whose rights could not be shown", "superseded_by": "pby-v3.2", "assets": "private backup kept by HeOCR"},
       "version": "v1.1",
       "card": "data/pby/v1.1/corpus_card.json",
       "release_tag": "pby-v1.1",
@@ -132,6 +133,7 @@
         "text": "Project Ben-Yehuda volunteers",
         "url": "https://benyehuda.org"
       },
+      "withdrawn": {"date": "2026-12-03", "reason": "rights re-check: works that HeOCR may not share, or whose rights could not be shown", "superseded_by": "pby-v3.2", "assets": "private backup kept by HeOCR"},
       "version": "v2.1",
       "card": "data/pby/v2.1/corpus_card.json",
       "release_tag": "pby-v2.1",
@@ -148,13 +150,14 @@
         "text": "Project Ben-Yehuda volunteers",
         "url": "https://benyehuda.org"
       },
+      "withdrawn": {"date": "2026-12-03", "reason": "rights re-check: works that HeOCR may not share, or whose rights could not be shown", "superseded_by": "pby-v3.2", "assets": "Zenodo record deleted; private backup kept by HeOCR"},
       "version": "v3.1",
       "card": "data/pby/v3.1/corpus_card.json",
       "release_tag": "pby-v3.1",
       "supersedes": "pby-v3",
       "huggingface": "HeOCR/htext-pby",
       "huggingface_revision": "pby-v3.1",
-      "zenodo": {"doi": "10.5281/zenodo.24398596"}
+      "zenodo": {"doi": "10.5281/zenodo.24398596", "deleted": "2026-12-03 (tombstone)"}
     },
     {
       "corpus": "wikisource",
@@ -322,17 +325,18 @@
       "version": "v2-p1",
       "card": "data/hebrew-print-line-pairs/v2-p1/corpus_card.json",
       "release_tag": "hebrew-print-line-pairs-v2-p1",
-      "withdrawn": {"date": "2026-11-28", "reason": "niqqud labels corrected", "superseded_by": "hebrew-print-line-pairs-v2-p6.1 (corrected labels; heavily marked rows omitted)", "assets": "older HF revision and Zenodo version stay as history"},
+      "withdrawn": {"date": "2026-11-28", "reason": "niqqud labels corrected", "superseded_by": "hebrew-print-line-pairs-v2-p6.1 (corrected labels; heavily marked rows omitted)", "assets": "Zenodo version deleted 2026-12-03 after a rights re-check; private backup kept by HeOCR"},
       "htext_release": "by-sa",
       "source_licence": "CC BY-SA 4.0",
       "text_quality": "transcription",
       "credit": {"text": "Project Ben-Yehuda volunteers (text); Internet Archive and holding libraries (scans); line-pairing method by Rivok Labs; HeOCR book-level aligner", "url": "https://huggingface.co/datasets/HeOCR/hebrew-print-line-pairs/blob/d50f569bf0d4f030986624c885f5466f69d5b54a/README.md"},
       "huggingface": "HeOCR/hebrew-print-line-pairs",
       "huggingface_revision": "d50f569bf0d4f030986624c885f5466f69d5b54a",
-      "zenodo": {"doi": "10.5281/zenodo.24574729", "concept_doi": "10.5281/zenodo.24571579"}
+      "zenodo": {"doi": "10.5281/zenodo.24574729", "concept_doi": "10.5281/zenodo.24571579", "deleted": "2026-12-03 (tombstone)"}
     },
     {
       "corpus": "hebrew-print-line-pairs",
+      "withdrawn": {"date": "2026-12-03", "reason": "rights re-check: works that HeOCR may not share, or whose rights could not be shown", "superseded_by": "hebrew-print-line-pairs-v2-p7.1", "assets": "Zenodo version deleted; private backup kept by HeOCR"},
       "version": "v2-p2",
       "card": "data/hebrew-print-line-pairs/v2-p2/corpus_card.json",
       "release_tag": "hebrew-print-line-pairs-v2-p2",
@@ -342,7 +346,7 @@
       "credit": {"text": "Sefaria (Vilna Edition, PD); Hebrew Wikisource contributors (Talmud Bavli, CC BY-SA); Duke University Libraries and Internet Archive (scans); Rivok Labs (method); HeOCR opensrc (region route)", "url": "https://huggingface.co/datasets/HeOCR/hebrew-print-line-pairs/blob/96edb570944dcbebc54cbf70f94476e0b2384cb8/README.md"},
       "huggingface": "HeOCR/hebrew-print-line-pairs",
       "huggingface_revision": "96edb570944dcbebc54cbf70f94476e0b2384cb8",
-      "zenodo": {"doi": "10.5281/zenodo.24575597", "concept_doi": "10.5281/zenodo.24571579"}
+      "zenodo": {"doi": "10.5281/zenodo.24575597", "concept_doi": "10.5281/zenodo.24571579", "deleted": "2026-12-03 (tombstone)"}
     },
     {
       "corpus": "wikisource",
@@ -363,14 +367,14 @@
       "version": "v2-p3",
       "card": "data/hebrew-print-line-pairs/v2-p3/corpus_card.json",
       "release_tag": "hebrew-print-line-pairs-v2-p3",
-      "withdrawn": {"date": "2026-11-27", "reason": "rows removed for overlap with reserved evaluation material", "superseded_by": "hebrew-print-line-pairs-v2-p6 (same parts without those rows)", "assets": "older HF revision and Zenodo version stay as history"},
+      "withdrawn": {"date": "2026-11-27", "reason": "rows removed for overlap with reserved evaluation material", "superseded_by": "hebrew-print-line-pairs-v2-p6 (same parts without those rows)", "assets": "Zenodo version deleted 2026-12-03 after a rights re-check; private backup kept by HeOCR"},
       "htext_release": "by-sa",
       "source_licence": "CC BY-SA 4.0",
       "text_quality": "transcription",
       "credit": {"text": "Project Ben-Yehuda volunteers (text); Internet Archive and holding libraries (scans); line-pairing method by Rivok Labs; HeOCR book-level aligner", "url": "https://huggingface.co/datasets/HeOCR/hebrew-print-line-pairs/blob/481edf6e9b0d82897ec28b4b25d8fcea2efccce7/README.md"},
       "huggingface": "HeOCR/hebrew-print-line-pairs",
       "huggingface_revision": "481edf6e9b0d82897ec28b4b25d8fcea2efccce7",
-      "zenodo": {"doi": "10.5281/zenodo.24580468", "concept_doi": "10.5281/zenodo.24571579"}
+      "zenodo": {"doi": "10.5281/zenodo.24580468", "concept_doi": "10.5281/zenodo.24571579", "deleted": "2026-12-03 (tombstone)"}
     },
     {
       "corpus": "sefaria",
@@ -444,6 +448,7 @@
     },
     {
       "corpus": "htext-cc0",
+      "withdrawn": {"date": "2026-12-03", "reason": "rights re-check: works that HeOCR may not share, or whose rights could not be shown", "superseded_by": "htext-cc0-v1.1", "assets": "Zenodo record deleted; private backup kept by HeOCR"},
       "version": "v1",
       "card": "data/htext-cc0/v1/corpus_card.json",
       "release_tag": "htext-cc0-v1",
@@ -454,7 +459,7 @@
       "credit": {"text": "the htext component releases listed in NOTICE.md (Sefaria and its editions, Project Ben-Yehuda, Hebrew Wikisource contributors, the Knesset, Project Gutenberg, OSHB/WLC)", "url": "https://huggingface.co/datasets/HeOCR/htext-cc0/blob/f74bcfcb2eca39194c3962ec5e82a0c45f11ed69/NOTICE.md"},
       "huggingface": "HeOCR/htext-cc0",
       "huggingface_revision": "f74bcfcb2eca39194c3962ec5e82a0c45f11ed69",
-      "zenodo": {"doi": "10.5281/zenodo.24583809"}
+      "zenodo": {"doi": "10.5281/zenodo.24583809", "deleted": "2026-12-03 (tombstone)"}
     },
     {
       "corpus": "htext-by",
@@ -518,17 +523,18 @@
       "version": "v2-p4",
       "card": "data/hebrew-print-line-pairs/v2-p4/corpus_card.json",
       "release_tag": "hebrew-print-line-pairs-v2-p4",
-      "withdrawn": {"date": "2026-11-28", "reason": "niqqud labels corrected", "superseded_by": "hebrew-print-line-pairs-v2-p6.1 (corrected labels; heavily marked rows omitted)", "assets": "older HF revision and Zenodo version stay as history"},
+      "withdrawn": {"date": "2026-11-28", "reason": "niqqud labels corrected", "superseded_by": "hebrew-print-line-pairs-v2-p6.1 (corrected labels; heavily marked rows omitted)", "assets": "Zenodo version deleted 2026-12-03 after a rights re-check; private backup kept by HeOCR"},
       "htext_release": "by-sa",
       "source_licence": "CC BY-SA 4.0",
       "text_quality": "transcription",
       "credit": {"text": "Project Ben-Yehuda volunteers (text); Internet Archive and holding libraries (scans); line-pairing method by Rivok Labs; HeOCR book-level aligner", "url": "https://huggingface.co/datasets/HeOCR/hebrew-print-line-pairs/blob/be8f68ef74e0f79e4896e5887ee1d2455528811e/README.md"},
       "huggingface": "HeOCR/hebrew-print-line-pairs",
       "huggingface_revision": "be8f68ef74e0f79e4896e5887ee1d2455528811e",
-      "zenodo": {"doi": "10.5281/zenodo.24600092", "concept_doi": "10.5281/zenodo.24571579"}
+      "zenodo": {"doi": "10.5281/zenodo.24600092", "concept_doi": "10.5281/zenodo.24571579", "deleted": "2026-12-03 (tombstone)"}
     },
     {
       "corpus": "hebrew-print-line-pairs",
+      "withdrawn": {"date": "2026-12-03", "reason": "rights re-check: works that HeOCR may not share, or whose rights could not be shown", "superseded_by": "hebrew-print-line-pairs-v2-p7.1", "assets": "Zenodo version deleted; private backup kept by HeOCR"},
       "version": "v2-p6",
       "card": "data/hebrew-print-line-pairs/v2-p6/corpus_card.json",
       "release_tag": "hebrew-print-line-pairs-v2-p6",
@@ -538,10 +544,11 @@
       "credit": {"text": "Sefaria (Vilna Edition, PD); Hebrew Wikisource contributors (Talmud Bavli Gemara labels, CC BY-SA 4.0); Duke University Libraries and Internet Archive (scans); Rivok Labs (method); HeOCR opensrc (region runner)", "url": "https://huggingface.co/datasets/HeOCR/hebrew-print-line-pairs/blob/1fdb6dd534e3632fd118189d122affe141222923/README.md"},
       "huggingface": "HeOCR/hebrew-print-line-pairs",
       "huggingface_revision": "1fdb6dd534e3632fd118189d122affe141222923",
-      "zenodo": {"doi": "10.5281/zenodo.24615586", "concept_doi": "10.5281/zenodo.24571579"}
+      "zenodo": {"doi": "10.5281/zenodo.24615586", "concept_doi": "10.5281/zenodo.24571579", "deleted": "2026-12-03 (tombstone)"}
     },
     {
       "corpus": "hebrew-print-line-pairs",
+      "withdrawn": {"date": "2026-12-03", "reason": "rights re-check: works that HeOCR may not share, or whose rights could not be shown", "superseded_by": "hebrew-print-line-pairs-v2-p7.1", "assets": "Zenodo version deleted; private backup kept by HeOCR"},
       "version": "v2-p4b",
       "card": "data/hebrew-print-line-pairs/v2-p4b/corpus_card.json",
       "release_tag": "hebrew-print-line-pairs-v2-p4b",
@@ -551,10 +558,11 @@
       "credit": {"text": "Project Ben-Yehuda volunteers (pointed text); Internet Archive and holding libraries (scans); line-pairing method by Rivok Labs; HeOCR book-level aligner", "url": "https://huggingface.co/datasets/HeOCR/hebrew-print-line-pairs/blob/dca089016e6cc389997b533cbf5cee4fcc3df2a3/README.md"},
       "huggingface": "HeOCR/hebrew-print-line-pairs",
       "huggingface_revision": "dca089016e6cc389997b533cbf5cee4fcc3df2a3",
-      "zenodo": {"doi": "10.5281/zenodo.24615586", "concept_doi": "10.5281/zenodo.24571579"}
+      "zenodo": {"doi": "10.5281/zenodo.24615586", "concept_doi": "10.5281/zenodo.24571579", "deleted": "2026-12-03 (tombstone)"}
     },
     {    
       "corpus": "hebrew-print-line-pairs",
+      "withdrawn": {"date": "2026-12-03", "reason": "rights re-check: works that HeOCR may not share, or whose rights could not be shown", "superseded_by": "hebrew-print-line-pairs-v2-p7.1", "assets": "Zenodo version deleted; private backup kept by HeOCR"},
       "version": "v2-p6.1",
       "card": "data/hebrew-print-line-pairs/v2-p6.1/corpus_card.json",
       "release_tag": "hebrew-print-line-pairs-v2-p6.1",
@@ -564,10 +572,11 @@
       "credit": {"text": "Project Ben-Yehuda volunteers (text); Internet Archive and holding libraries (scans); line-pairing method by Rivok Labs; HeOCR book-level aligner", "url": "https://huggingface.co/datasets/HeOCR/hebrew-print-line-pairs/blob/8ee6fde3305705c57d035eccde84d60de866b022/README.md"},
       "huggingface": "HeOCR/hebrew-print-line-pairs",
       "huggingface_revision": "8ee6fde3305705c57d035eccde84d60de866b022",
-      "zenodo": {"doi": "10.5281/zenodo.24631463", "concept_doi": "10.5281/zenodo.24571579"}
+      "zenodo": {"doi": "10.5281/zenodo.24631463", "concept_doi": "10.5281/zenodo.24571579", "deleted": "2026-12-03 (tombstone)"}
     },
     {
       "corpus": "hebrew-print-line-pairs",
+      "withdrawn": {"date": "2026-12-03", "reason": "rights re-check: works that HeOCR may not share, or whose rights could not be shown", "superseded_by": "hebrew-print-line-pairs-v2-p7.1", "assets": "Zenodo version deleted; private backup kept by HeOCR"},
       "version": "v2-p7",
       "card": "data/hebrew-print-line-pairs/v2-p7/corpus_card.json",
       "release_tag": "hebrew-print-line-pairs-v2-p7",
@@ -577,7 +586,21 @@
       "credit": {"text": "Project Ben-Yehuda volunteers (text); Internet Archive and holding libraries (scans); line-pairing method by Rivok Labs; HeOCR book-level aligner", "url": "https://huggingface.co/datasets/HeOCR/hebrew-print-line-pairs/blob/c4376626813153a2b61ebbec8f60b3f14236a427/README.md"},
       "huggingface": "HeOCR/hebrew-print-line-pairs",
       "huggingface_revision": "c4376626813153a2b61ebbec8f60b3f14236a427",
-      "zenodo": {"doi": "10.5281/zenodo.24695140", "concept_doi": "10.5281/zenodo.24571579"}
+      "zenodo": {"doi": "10.5281/zenodo.24695140", "concept_doi": "10.5281/zenodo.24571579", "deleted": "2026-12-03 (tombstone)"}
+    },
+    {
+      "corpus": "hebrew-print-line-pairs",
+      "version": "v2-p7.1",
+      "card": "data/hebrew-print-line-pairs/v2-p7.1/corpus_card.json",
+      "release_tag": "hebrew-print-line-pairs-v2-p7.1",
+      "supersedes": "hebrew-print-line-pairs-v2-p7",
+      "htext_release": "by-sa",
+      "source_licence": "CC BY-SA 4.0",
+      "text_quality": "transcription",
+      "credit": {"text": "Project Ben-Yehuda volunteers (text); Internet Archive and holding libraries (scans); line-pairing method by Rivok Labs; HeOCR book-level aligner", "url": "https://huggingface.co/datasets/HeOCR/hebrew-print-line-pairs/blob/70ebb7114c3513e162559a674485cc0a0a0a12b5/README.md"},
+      "huggingface": "HeOCR/hebrew-print-line-pairs",
+      "huggingface_revision": "70ebb7114c3513e162559a674485cc0a0a0a12b5",
+      "zenodo": {"doi": "10.5281/zenodo.24770834", "concept_doi": "10.5281/zenodo.24571579"}
     },
     {
       "corpus": "pby",
@@ -590,7 +613,8 @@
       "release_tag": "pby-v3.2",
       "supersedes": "pby-v3.1",
       "huggingface": "HeOCR/htext-pby",
-      "huggingface_revision": "pby-v3.2"
+      "huggingface_revision": "pby-v3.2",
+      "zenodo": {"doi": "10.5281/zenodo.24770770"}
     },
     {
       "corpus": "htext-cc0",
@@ -604,7 +628,8 @@
       "credit": {"text": "the htext component releases listed in NOTICE.md (Sefaria and its editions, Project Ben-Yehuda, Hebrew Wikisource contributors, the Knesset, Project Gutenberg, OSHB/WLC)", "url": "https://huggingface.co/datasets/HeOCR/htext-cc0/blob/v1.1/NOTICE.md"},
       "huggingface": "HeOCR/htext-cc0",
       "huggingface_revision": "v1.1",
-      "supersedes": "htext-cc0-v1"
+      "supersedes": "htext-cc0-v1",
+      "zenodo": {"doi": "10.5281/zenodo.24770908"}
     }
   ]
 }
