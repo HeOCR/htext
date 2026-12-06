@@ -50,7 +50,7 @@ works, with attribution by page revision. See the [corpus card](data/wikisource/
 | Knesset laws | `knesset-laws-v2` | [`HeOCR/htext-knesset-laws`](https://huggingface.co/datasets/HeOCR/htext-knesset-laws) | [10.5281/zenodo.24384730](https://doi.org/10.5281/zenodo.24384730) |
 | Knesset plenary | [`knesset-plenary-v1`](https://github.com/HeOCR/htext/releases/tag/knesset-plenary-v1) | — | — |
 | Project Ben-Yehuda | older builds withdrawn | [v3.2](https://huggingface.co/datasets/HeOCR/htext-pby/tree/pby-v3.2) | [10.5281/zenodo.24770770](https://doi.org/10.5281/zenodo.24770770) |
-| Merged CC0 releases | — | [v1.1](https://huggingface.co/datasets/HeOCR/htext-cc0/tree/v1.1) | [10.5281/zenodo.24770908](https://doi.org/10.5281/zenodo.24770908) |
+| Merged CC0 releases | — | [v1.2](https://huggingface.co/datasets/HeOCR/htext-cc0/tree/v1.2) | [10.5281/zenodo.24888533](https://doi.org/10.5281/zenodo.24888533) |
 | Hebrew print line pairs (images and text) | — | [v2-p7.1, CC BY-SA 4.0](https://huggingface.co/datasets/HeOCR/hebrew-print-line-pairs/tree/v2-p7.1) | [10.5281/zenodo.24770834](https://doi.org/10.5281/zenodo.24770834) |
 | Tanakh | historical build withdrawn | [v1.1](https://huggingface.co/datasets/HeOCR/htext-tanakh/tree/tanakh-v1.1) | [10.5281/zenodo.24398530](https://doi.org/10.5281/zenodo.24398530) |
 | Hebrew Wikisource | [`wikisource-v1`](https://github.com/HeOCR/htext/releases/tag/wikisource-v1) | — | — |
