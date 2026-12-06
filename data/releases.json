@@ -618,6 +618,7 @@
     },
     {
       "corpus": "htext-cc0",
+      "withdrawn": {"date": "2026-12-06", "reason": "rights re-check: 1,718 further lines removed", "superseded_by": "htext-cc0-v1.2", "assets": "tag and changed data file removed from Hugging Face (history squashed); Zenodo record to be deleted; private backup kept by HeOCR"},
       "version": "v1.1",
       "card": "data/htext-cc0/v1.1/corpus_card.json",
       "release_tag": "htext-cc0-v1.1",
@@ -630,6 +631,21 @@
       "huggingface_revision": "v1.1",
       "supersedes": "htext-cc0-v1",
       "zenodo": {"doi": "10.5281/zenodo.24770908"}
+    },
+    {
+      "corpus": "htext-cc0",
+      "version": "v1.2",
+      "card": "data/htext-cc0/v1.2/corpus_card.json",
+      "release_tag": "htext-cc0-v1.2",
+      "htext_release": "cc0",
+      "source_licences": ["Israel Copyright Act 2007 s.6 (not protected)", "Public Domain"],
+      "source_licence": "Israel Copyright Act 2007 s.6 (not protected)",
+      "text_quality": {"variant:niqqud": "transcription", "variant:ocr": "ocr_layer", "variant:plain": "transcription", "variant:transcription": "transcription"},
+      "credit": {"text": "the htext component releases listed in NOTICE.md (Sefaria and its editions, Project Ben-Yehuda, Hebrew Wikisource contributors, the Knesset, Project Gutenberg, OSHB/WLC)", "url": "https://huggingface.co/datasets/HeOCR/htext-cc0/blob/v1.2/NOTICE.md"},
+      "huggingface": "HeOCR/htext-cc0",
+      "huggingface_revision": "v1.2",
+      "supersedes": "htext-cc0-v1.1",
+      "zenodo": {"doi": "10.5281/zenodo.24888533"}
     }
   ]
 }
