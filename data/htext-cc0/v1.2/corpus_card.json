@@ -5,7 +5,7 @@
  "htext_release": "cc0",
  "credit": {
   "text": "the htext component releases listed in NOTICE.md (Sefaria and its editions, Project Ben-Yehuda, Hebrew Wikisource contributors, the Knesset, Project Gutenberg, OSHB/WLC)",
-  "url": "https://huggingface.co/datasets/HeOCR/htext-cc0/blob/v1.1/NOTICE.md"
+  "url": "https://huggingface.co/datasets/HeOCR/htext-cc0/blob/v1.2/NOTICE.md"
  },
  "source_licences": [
   "Israel Copyright Act 2007 s.6 (not protected)",
