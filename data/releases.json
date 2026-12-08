@@ -646,6 +646,44 @@
       "huggingface_revision": "v1.2",
       "supersedes": "htext-cc0-v1.1",
       "zenodo": {"doi": "10.5281/zenodo.24888533"}
+    },
+    {
+      "corpus": "hebrew-print-line-pairs",
+      "version": "v2-p7.2",
+      "card": "data/hebrew-print-line-pairs/v2-p7.2/corpus_card.json",
+      "release_tag": "hebrew-print-line-pairs-v2-p7.2",
+      "supersedes": "hebrew-print-line-pairs-v2-p7.1",
+      "htext_release": "by-sa",
+      "source_licence": "CC BY-SA 4.0",
+      "text_quality": "transcription",
+      "credit": {
+        "text": "Project Ben-Yehuda volunteers, Hebrew Wikisource contributors, Internet Archive and holding libraries; line-pairing method by Rivok Labs",
+        "url": "https://huggingface.co/datasets/HeOCR/hebrew-print-line-pairs/blob/ecf72c55ccfb71ce755c1aa4f7eca526abba5782/README.md"
+      },
+      "huggingface": "HeOCR/hebrew-print-line-pairs",
+      "huggingface_revision": "ecf72c55ccfb71ce755c1aa4f7eca526abba5782",
+      "zenodo": {
+        "doi": "10.5281/zenodo.24981992"
+      }
+    },
+    {
+      "corpus": "pby",
+      "version": "v3.3",
+      "card": "data/pby/v3.3/corpus_card.json",
+      "release_tag": "pby-v3.3",
+      "supersedes": "pby-v3.2",
+      "htext_release": "cc0",
+      "source_licence": "Public Domain",
+      "text_quality": "transcription",
+      "credit": {
+        "text": "Project Ben-Yehuda volunteers",
+        "url": "https://benyehuda.org"
+      },
+      "huggingface": "HeOCR/htext-pby",
+      "huggingface_revision": "dd2b84061c50dba037ac33739385487b52e31e2e",
+      "zenodo": {
+        "doi": "10.5281/zenodo.24981932"
+      }
     }
   ]
 }

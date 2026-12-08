@@ -49,9 +49,9 @@ works, with attribution by page revision. See the [corpus card](data/wikisource/
 | --- | --- | --- | --- |
 | Knesset laws | `knesset-laws-v2` | [`HeOCR/htext-knesset-laws`](https://huggingface.co/datasets/HeOCR/htext-knesset-laws) | [10.5281/zenodo.24384730](https://doi.org/10.5281/zenodo.24384730) |
 | Knesset plenary | [`knesset-plenary-v1`](https://github.com/HeOCR/htext/releases/tag/knesset-plenary-v1) | — | — |
-| Project Ben-Yehuda | older builds withdrawn | [v3.2](https://huggingface.co/datasets/HeOCR/htext-pby/tree/pby-v3.2) | [10.5281/zenodo.24770770](https://doi.org/10.5281/zenodo.24770770) |
+| Project Ben-Yehuda | [`pby-v3.3`](https://github.com/HeOCR/htext/releases/tag/pby-v3.3) | [pby-v3.3](https://huggingface.co/datasets/HeOCR/htext-pby/tree/pby-v3.3) | [10.5281/zenodo.24981932](https://doi.org/10.5281/zenodo.24981932) |
 | Merged CC0 releases | — | [v1.2](https://huggingface.co/datasets/HeOCR/htext-cc0/tree/v1.2) | [10.5281/zenodo.24888533](https://doi.org/10.5281/zenodo.24888533) |
-| Hebrew print line pairs (images and text) | — | [v2-p7.1, CC BY-SA 4.0](https://huggingface.co/datasets/HeOCR/hebrew-print-line-pairs/tree/v2-p7.1) | [10.5281/zenodo.24770834](https://doi.org/10.5281/zenodo.24770834) |
+| Hebrew print line pairs (images and text) | [`hebrew-print-line-pairs-v2-p7.2`](https://github.com/HeOCR/htext/releases/tag/hebrew-print-line-pairs-v2-p7.2) | [v2-p7.2, CC BY-SA 4.0](https://huggingface.co/datasets/HeOCR/hebrew-print-line-pairs/tree/v2-p7.2) | [10.5281/zenodo.24981992](https://doi.org/10.5281/zenodo.24981992) |
 | Tanakh | historical build withdrawn | [v1.1](https://huggingface.co/datasets/HeOCR/htext-tanakh/tree/tanakh-v1.1) | [10.5281/zenodo.24398530](https://doi.org/10.5281/zenodo.24398530) |
 | Hebrew Wikisource | [`wikisource-v1`](https://github.com/HeOCR/htext/releases/tag/wikisource-v1) | — | — |
 | Hebrew Wikisource B v2 | — | [v2, CC BY-SA 4.0](https://huggingface.co/datasets/HeOCR/htext-wikisource/tree/efcf3e55bedd7a17e6eef7db02afd4c5f6447144/releases/wikisource-v2) | [10.5281/zenodo.24516892](https://doi.org/10.5281/zenodo.24516892) |
@@ -61,14 +61,15 @@ works, with attribution by page revision. See the [corpus card](data/wikisource/
 | Sefaria v2 CC BY | — | [CC BY 4.0](https://huggingface.co/datasets/HeOCR/htext-sefaria-by/tree/e28fae17d635f72ad6c9a628734252c1ea219e24) | [10.5281/zenodo.24521430](https://doi.org/10.5281/zenodo.24521430) |
 | Tsel HaOlam v1 | — | [Public Domain](https://huggingface.co/datasets/HeOCR/htext-tsel-haolam/tree/c95c9a349a1f9a9d1972489c1b1d25b23fc24dbb) | [10.5281/zenodo.24521432](https://doi.org/10.5281/zenodo.24521432) |
 
-The new PBY and Tanakh revisions are filtered derivatives. The corrected
-independent overlap check found zero shared 6-grams across 16 evaluation pools
-for the exact released text files. PBY v3.2 is v3.1
-without 26 works, and ships the two Israel variants.
+PBY v3.3 ships 12,358,292 plain and 1,684,351 pointed Israel rows, plus
+the corresponding Israel–United States subsets. The training gate kept
+26,427 works. Line pairs v2-p7.2 has 578,674 rows across 34 shards.
+Whole-work evaluation reservations are recorded as generic exposure tags.
 
-Corpus cards with file counts and SHA-256 sums:
-[Tanakh v1.1](data/tanakh/v1.1/CORPUS_CARD.md),
-[PBY v3.2](data/pby/v3.2/CORPUS_CARD.md).
+Corpus cards with counts and checksums are available for
+[PBY v3.3](data/pby/v3.3/corpus_card.json),
+[line pairs v2-p7.2](data/hebrew-print-line-pairs/v2-p7.2/corpus_card.json),
+and [Tanakh v1.1](data/tanakh/v1.1/CORPUS_CARD.md).
 
 **Historical withdrawal, 2026-11-20.** A corrected check found remaining
 overlap in the old PBY and Tanakh files. Their GitHub assets were removed and
