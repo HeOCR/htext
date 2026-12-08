@@ -3,6 +3,7 @@ import json
 import os
 import runpy
 import subprocess
+import sys
 from pathlib import Path
 
 import pytest
@@ -11,8 +12,26 @@ from htext.linepairs.rebuild import rebuild_shard, sha
 from htext.linepairs.train_release import row_with_tags, unit
 from htext.pby.build import build
 from htext.public_guard import FORBIDDEN_NAME
-from htext.training_gate import EVAL_COMMIT, GateResult, TrainingGateError, _read_ledgers, current_rights_blob
+from htext import training_gate
+from htext.training_gate import EVAL_COMMIT, GateResult, TrainingGate, TrainingGateError, _read_ledgers, current_rights_blob
 from tests.test_build import _config
+
+
+def _write_receipt(root, files, units_sha, rights_commit, rights_blob):
+    sums = {}
+    for key, rows in files.items():
+        raw = "".join(json.dumps(row) + "\n" for row in rows).encode()
+        (root / (key.replace("_", "-") + ".jsonl")).write_bytes(raw)
+        sums[key] = hashlib.sha256(raw).hexdigest()
+    dropped, retained = len(files["drop"]), len(files["keep"])
+    record = {
+        "schema": "heocr.clean.exact_clean.v1", "split": "train", "mode": "lines", "units_sha256": units_sha,
+        "retained": retained, "dropped": dropped, "units": retained + dropped, "heldout_images_opened": 0,
+        "verdict": "HOLD" if dropped else "TRAIN CLEAN",
+        "rights_hold": {"restricted_eval_commit": rights_commit, "git_blob": rights_blob},
+        "ordered_ledgers": sums,
+    }
+    (root / "clean.json").write_text(json.dumps(record))
 
 
 def _receipt(root: Path):
@@ -25,18 +44,7 @@ def _receipt(root: Path):
             {"id": units[1], "ordinal": 2, "exposure_tags": ["eval_reservation:another-invented-item"]},
         ],
     }
-    sums = {}
-    for key, rows in files.items():
-        raw = "".join(json.dumps(row) + "\n" for row in rows).encode()
-        (root / (key.replace("_", "-") + ".jsonl")).write_bytes(raw)
-        sums[key] = hashlib.sha256(raw).hexdigest()
-    record = {
-        "schema": "heocr.clean.exact_clean.v1", "split": "train", "mode": "lines", "units_sha256": "pin",
-        "retained": 1, "dropped": 1, "units": 2, "heldout_images_opened": 0, "verdict": "HOLD",
-        "rights_hold": {"restricted_eval_commit": "b" * 40, "git_blob": "a" * 40},
-        "ordered_ledgers": sums,
-    }
-    (root / "clean.json").write_text(json.dumps(record))
+    _write_receipt(root, files, "pin", "b" * 40, "a" * 40)
     return units
 
 
@@ -55,28 +63,108 @@ def test_only_verified_keep_ids_and_generic_tags_leave_the_gate(tmp_path):
         _read_ledgers(tmp_path, ids, "pin", "a" * 40)
 
 
-def test_rights_blob_comes_from_the_latest_list_on_main(tmp_path):
+@pytest.fixture
+def eval_repo(tmp_path):
+    repo = tmp_path / "eval"
+    repo.mkdir()
+
     def git(*args):
         return subprocess.check_output(
-            ["git", "-C", str(tmp_path), "-c", "user.name=Test", "-c", "user.email=test@example.org", *args],
+            ["git", "-C", str(repo), "-c", "user.name=Test", "-c", "user.email=test@example.org", *args],
             text=True,
         ).strip()
 
     git("init", "--quiet")
-    directory = tmp_path / "rights_holds"
-    directory.mkdir()
+    (repo / "rights_holds").mkdir()
+    return repo, git
+
+
+def test_rights_blob_comes_from_the_latest_list_on_main(eval_repo, monkeypatch):
+    repo, git = eval_repo
+    directory = repo / "rights_holds"
     (directory / "rights_hold_v2.json").write_text("[]")
     (directory / "rights_hold_v10.json").write_text("[1]")
     git("add", "rights_holds")
     git("commit", "--quiet", "-m", "invented rights lists")
+    monkeypatch.setattr(training_gate, "EVAL_COMMIT", git("rev-parse", "HEAD"))
     git("update-ref", "refs/remotes/origin/main", "HEAD")
     expected = git("rev-parse", "HEAD:rights_holds/rights_hold_v10.json")
     (directory / "rights_hold_v20.json").write_text("[2]")
     git("add", "rights_holds")
     git("commit", "--quiet", "-m", "local list only")
-    assert current_rights_blob(tmp_path) == expected
+    assert current_rights_blob(repo) == expected
     git("update-ref", "refs/remotes/origin/main", "HEAD")
-    assert current_rights_blob(tmp_path) == git("rev-parse", "HEAD:rights_holds/rights_hold_v20.json")
+    assert current_rights_blob(repo) == git("rev-parse", "HEAD:rights_holds/rights_hold_v20.json")
+
+
+def test_descendant_gate_applies_a_new_rights_hold(eval_repo, tmp_path, monkeypatch):
+    repo, git = eval_repo
+    script = repo / "scripts/decontam/train_clean.py"
+    script.parent.mkdir(parents=True)
+    script.write_text("# invented gate revision\n")
+    (repo / "rights_holds/rights_hold_v1.json").write_text('{"pby_work_ids": []}')
+    git("add", ".")
+    git("commit", "--quiet", "-m", "initial fixture")
+    baseline = git("rev-parse", "HEAD")
+    git("commit", "--allow-empty", "--quiet", "-m", "pin the gate")
+    pin = git("rev-parse", "HEAD")
+    monkeypatch.setattr(training_gate, "EVAL_COMMIT", pin)
+    git("update-ref", "refs/remotes/origin/main", pin)
+
+    run = subprocess.run
+    reported_rights = None
+
+    def run_clean(command, **kwargs):
+        if command[:2] != [sys.executable, "-I"]:
+            return run(command, **kwargs)
+        options = dict(zip(command[4::2], command[5::2], strict=True))
+        rights_commit = git("rev-parse", "origin/main")
+        rights_file = git("ls-tree", "--name-only", rights_commit, "rights_holds/").splitlines()[-1]
+        held = json.loads(git("show", f"{rights_commit}:{rights_file}"))["pby_work_ids"]
+        submissions = Path(options["--units"]).read_text().splitlines()
+        files = {"keep": [], "drop": [], "exposure_tags": []}
+        for ordinal, record in enumerate(map(json.loads, submissions), 1):
+            row = {"id": record["id"], "ordinal": ordinal}
+            ledger = "drop" if record["source"]["pby_work_id"] in held else "keep"
+            files[ledger].append(row)
+            files["exposure_tags"].append({**row, "exposure_tags": []})
+        output = Path(options["--out"]) / "train"
+        output.mkdir(parents=True)
+        _write_receipt(output, files, options["--units-sha"], reported_rights or rights_commit,
+                       git("rev-parse", f"{rights_commit}:{rights_file}"))
+        return subprocess.CompletedProcess(command, 0)
+
+    monkeypatch.setattr(subprocess, "run", run_clean)
+    units = [
+        {"id": f"pby:{work}", "source": {"pby_work_id": work}, "lines": []}
+        for work in (2, 8)
+    ]
+    assert set(TrainingGate(repo, tmp_path / "at-pin").run(units).kept) == {"pby:2", "pby:8"}
+
+    (repo / "rights_holds/rights_hold_v2.json").write_text('{"pby_work_ids": [8]}')
+    script.write_text("# invented downstream gate revision\n")
+    git("add", ".")
+    git("commit", "--quiet", "-m", "extend holds and advance gate")
+    newer = git("rev-parse", "HEAD")
+    git("update-ref", "refs/remotes/origin/main", newer)
+    result = TrainingGate(repo, tmp_path / "newer-gate").run(units)
+    assert set(result.kept) == {"pby:2"}
+    assert result.summary["dropped"] == 1
+    assert result.summary["gate_revision"] == newer
+    assert result.summary["commit"] == pin
+
+    git("checkout", "--quiet", pin)
+    result = TrainingGate(repo, tmp_path / "old-code-new-hold").run(units)
+    assert set(result.kept) == {"pby:2"}
+    assert result.summary["rights_hold_git_blob"] == git("rev-parse", f"{newer}:rights_holds/rights_hold_v2.json")
+
+    reported_rights = baseline
+    with pytest.raises(TrainingGateError, match="pinned gate or a descendant"):
+        TrainingGate(repo, tmp_path / "stale-receipt").run(units)
+
+    git("update-ref", "refs/remotes/origin/main", baseline)
+    with pytest.raises(TrainingGateError, match="pinned gate or a descendant"):
+        TrainingGate(repo, tmp_path / "stale-main").run(units)
 
 
 def test_release_guards_refuse_private_ledgers():

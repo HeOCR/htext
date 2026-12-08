@@ -48,10 +48,22 @@ class GateResult:
     summary: dict
 
 
+def _require_gate_ancestor(repo: Path, revision: str | None) -> None:
+    if not isinstance(revision, str) or not re.fullmatch(r"[0-9a-f]{40}", revision):
+        raise TrainingGateError("invalid restricted-eval revision in the training gate")
+    if subprocess.run(
+        ["git", "-C", str(repo), "merge-base", "--is-ancestor", EVAL_COMMIT, revision],
+        capture_output=True,
+    ).returncode:
+        raise TrainingGateError("restricted-eval revision must be the pinned gate or a descendant")
+
+
 def current_rights_blob(repo: Path) -> str:
     """Resolve the same latest version of the rights list that eval reads."""
+    main = subprocess.check_output(["git", "-C", str(repo), "rev-parse", "origin/main"], text=True).strip()
+    _require_gate_ancestor(repo, main)
     entries = subprocess.check_output(
-        ["git", "-C", str(repo), "ls-tree", "-z", "origin/main", "rights_holds/"], text=True,
+        ["git", "-C", str(repo), "ls-tree", "-z", main, "rights_holds/"], text=True,
     )
     versions = []
     for entry in entries.split("\0"):
@@ -67,7 +79,9 @@ def current_rights_blob(repo: Path) -> str:
     return blob
 
 
-def _read_ledgers(root: Path, ids: list[str], units_sha: str, rights_blob: str) -> GateResult:
+def _read_ledgers(
+    root: Path, ids: list[str], units_sha: str, rights_blob: str, *, repo: Path | None = None,
+) -> GateResult:
     """Read the published command's output format. Never return private hit details."""
     receipt = root / "clean.json"
     report = json.loads(receipt.read_bytes())
@@ -76,6 +90,8 @@ def _read_ledgers(root: Path, ids: list[str], units_sha: str, rights_blob: str) 
             or report.get("units") != len(ids) or report.get("heldout_images_opened") != 0
             or report.get("rights_hold", {}).get("git_blob") != rights_blob):
         raise TrainingGateError("invalid train gate receipt or rights hold pin")
+    if repo is not None:
+        _require_gate_ancestor(repo, report["rights_hold"].get("restricted_eval_commit"))
 
     def ledger(key: str, filename: str):
         path = root / filename
@@ -120,12 +136,12 @@ class TrainingGate:
 
     def run(self, units: Iterable[dict]) -> GateResult:
         repo = self.repo.resolve()
-        pin = subprocess.check_output(["git", "-C", str(repo), "rev-parse", "HEAD"], text=True).strip()
-        if pin != EVAL_COMMIT:
-            raise TrainingGateError("use a restricted-eval checkout at the pinned gate revision")
-        unchanged = subprocess.run(["git", "-C", str(repo), "diff", "--quiet", EVAL_COMMIT, "--", "scripts/decontam"])
+        revision = subprocess.check_output(["git", "-C", str(repo), "rev-parse", "HEAD"], text=True).strip()
+        _require_gate_ancestor(repo, revision)
+        unchanged = subprocess.run(["git", "-C", str(repo), "diff", "--quiet", revision, "--", "scripts/decontam"])
         if unchanged.returncode:
             raise TrainingGateError("modified train gate scripts")
+        current_rights_blob(repo)
         work = self.private_dir.resolve()
         work.mkdir(parents=True, mode=0o700)
         path = work / "units.jsonl"
@@ -145,7 +161,10 @@ class TrainingGate:
             run = subprocess.run(command, env={**os.environ, "HEOCR_RESTRICTED_EVAL": str(repo)}, stdout=log, stderr=log)
         if run.returncode:
             raise TrainingGateError("eval's train gate stopped; inspect its private log")
-        return _read_ledgers(results / "train", ids, units_sha, current_rights_blob(repo))
+        result = _read_ledgers(results / "train", ids, units_sha, current_rights_blob(repo), repo=repo)
+        if revision != EVAL_COMMIT:
+            result.summary["gate_revision"] = revision
+        return result
 
 
 def record_source_check(output: Path, summary: dict) -> str:
@@ -161,7 +180,8 @@ def record_source_check(output: Path, summary: dict) -> str:
 
 
 def cli_options(parser) -> None:
-    parser.add_argument("--train-gate-repo", type=Path, help="restricted-eval checkout at the pinned gate with current origin/main")
+    parser.add_argument("--train-gate-repo", type=Path,
+                        help="restricted-eval checkout at the pinned gate or newer, with current origin/main")
     parser.add_argument("--train-gate-private", type=Path, help="new private gate directory outside release output")
 
 
