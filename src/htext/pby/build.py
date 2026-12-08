@@ -285,6 +285,18 @@ def corpus_file_name(variant: str, subset: str, version: str = "v1") -> str:
     return f"pby_lines_{variant}_{subset}_{version}.txt"
 
 
+def training_units(dump: Path, works: Iterable[Work]) -> Iterable[dict]:
+    for work in works:
+        yield {
+            "id": f"pby:{work.work_id}",
+            "lines": [],
+            "source": {"pby_work_id": work.work_id, "source_address": f"{PBY_URL}/read/{work.work_id}"},
+            "pins": {f"{folder}_sha256": _sha256_file(path)
+                     for folder in ("txt", "txt_stripped")
+                     if (path := dump / folder / f"{work.stem}.txt").is_file()},
+        }
+
+
 def build(config: BuildConfig, *, progress: Callable[[str], None] | None = None) -> dict[str, Any]:
     config.output.mkdir(parents=True, exist_ok=True)
     works = read_catalogue(config.dump / "pseudocatalogue.csv")
@@ -304,17 +316,7 @@ def build(config: BuildConfig, *, progress: Callable[[str], None] | None = None)
     seen: set[str] = set()
     corpus: list[CorpusLine] = []
     genres = set(config.genres)
-    gate = config.training_gate.run(
-        {
-            "id": f"pby:{work.work_id}",
-            "lines": [],
-            "source": {"pby_work_id": work.work_id, "source_address": f"{PBY_URL}/read/{work.work_id}"},
-            "pins": {f"{folder}_sha256": _sha256_file(path)
-                     for folder in ("txt", "txt_stripped")
-                     if (path := config.dump / folder / f"{work.stem}.txt").is_file()},
-        }
-        for work in works
-    ) if config.training_gate else None
+    gate = config.training_gate.run(training_units(config.dump, works)) if config.training_gate else None
     tags_by_work: dict[int, tuple[str, ...]] = {}
     for number, work in enumerate(works, 1):
         record = records[work.work_id]

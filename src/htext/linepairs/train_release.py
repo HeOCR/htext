@@ -17,11 +17,16 @@ RELEASE_TAGS = PUBLIC_TAGS | {
     "model:heb", "model:heb_rashi", "model:heb_rashi_fast", "model:heb_rivok",
 }
 
-# Narrow source fields: never forward images or OCR output as provenance.
-SOURCE_FIELDS = (
-    "source_id", "source_pdf_sha256", "scan_file", "scan_url", "scan_digest", "scan_sha1",
-    "scan_page", "leaf_1based", "physical_page_id", "parent_page_id", "page_id",
-    "parent_image_sha256", "source_image_sha256", "image_sha256", "wikisource_page",
+SCAN_IDENTITIES = (
+    "source_id", "scan_id", "batch_id", "source_doc_id", "source_pdf_sha256",
+    "parent_pdf_sha256", "pdf_sha256", "scan_digest", "source_file_digest",
+)
+# Keep the crop and all declared provenance forms used by the gate.
+SOURCE_FIELDS = SCAN_IDENTITIES + (
+    "scan_file", "scan_url", "scan_sha1", "leaf_1based", "scan_page", "source_pdf_ordinal", "page",
+    "entry_id", "item_id", "physical_page_id", "parent_page_id", "page_id",
+    "parent_image_sha256", "parent_raster_sha256", "source_image_sha256", "image_sha256",
+    "media_sha256", "raster_sha256", "crop_sha256", "wikisource_page",
     "wikisource_page_id", "wikisource_url", "wikisource_index", "transcription_id",
     "transcription_sha256", "pby_work_id", "ia_id",
 )
@@ -38,14 +43,21 @@ def unit(row: dict) -> dict:
         source.setdefault("source_id", source["scan_file"])
     if source.get("ia_id"):
         source.setdefault("source_id", source["ia_id"])
-    if type(source.get("scan_page")) is int:
-        source.setdefault("leaf_1based", source["scan_page"])
-    if SHA256.fullmatch(source.get("scan_digest", "")):
-        source.setdefault("source_pdf_sha256", source["scan_digest"])
+    if scan_id := source.get("ia_id") or source.get("scan_file"):
+        source.setdefault("scan_id", scan_id)
+    # The packer's page numbering may be zero-based. The gate tries both
+    # interpretations unless the source supplies an authoritative leaf.
+    leaf = source.get("leaf_1based")
+    if isinstance(leaf, str) and leaf.isascii() and leaf.isdecimal():
+        source["leaf_1based"] = int(leaf)
+    for field in ("scan_digest", "source_file_digest", "parent_pdf_sha256", "pdf_sha256"):
+        digest = source.get(field)
+        if isinstance(digest, str) and SHA256.fullmatch(digest):
+            source.setdefault("source_pdf_sha256", digest)
     if "wikisource_page" in source:
         source.setdefault("page_id", source["wikisource_page"])
-    digest = source.get("image_sha256", "")
-    if not SHA256.fullmatch(digest) or not (source.get("source_id") or source.get("scan_url")):
+    digest = source.get("image_sha256") or source.get("crop_sha256") or ""
+    if not SHA256.fullmatch(digest) or not any(source.get(name) for name in (*SCAN_IDENTITIES, "scan_url")):
         raise ValueError("line pair lacks a crop SHA-256 or source identity")
     return {"id": row["id"], "source": source, "pins": {"image_sha256": digest},
             "lines": [{"id": "label", "text": row["text"]}]}

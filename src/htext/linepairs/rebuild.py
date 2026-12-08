@@ -18,6 +18,12 @@ def sha(path: Path) -> str:
         return hashlib.file_digest(stream, "sha256").hexdigest()
 
 
+def training_units(source):
+    fields = [name for name in ("id", "text", *SOURCE_FIELDS) if name in source.schema_arrow.names]
+    for batch in source.iter_batches(batch_size=1024, columns=fields):
+        yield from (unit(row) for row in batch.to_pylist())
+
+
 def rebuild_shard(src: Path, dst: Path, pin: str, gate: TrainingGate) -> dict:
     import pyarrow as pa
     import pyarrow.parquet as pq
@@ -25,8 +31,7 @@ def rebuild_shard(src: Path, dst: Path, pin: str, gate: TrainingGate) -> dict:
     if sha(src) != pin:
         raise ValueError("line-pair source shard digest mismatch")
     source = pq.ParquetFile(src)
-    fields = [name for name in ("id", "text", *SOURCE_FIELDS) if name in source.schema_arrow.names]
-    result = gate.run(unit(row) for batch in source.iter_batches(batch_size=1024, columns=fields) for row in batch.to_pylist())
+    result = gate.run(training_units(source))
     before: Counter[str] = Counter()
     after: Counter[str] = Counter()
     changes: Counter[str] = Counter()

@@ -206,6 +206,7 @@ def main() -> int:
                 "image": {"bytes": img, "path": crop.name},
                 "text": k["label"], "ocr_text": k["ocr"], "cer_nomarks": float(k["cer_nomarks"]), "bbox": list(map(int, k["bbox"])),
                 "scan_file": index, "scan_sha1": scans[index]["sha1"], "scan_url": scans[index]["url"], "scan_page": pg["n"],
+                "leaf_1based": pg["n"],  # same one-based ordinal that page_image renders
                 "image_sha256": hashlib.sha256(img).hexdigest(),
                 "wikisource_page": f"עמוד:{title}", "wikisource_page_id": m["page_id"], "wikisource_revid": m["rev"],
                 "wikisource_url": f"https://he.wikisource.org/w/index.php?oldid={m['rev']}", "quality": m["quality"],

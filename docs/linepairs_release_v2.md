@@ -41,9 +41,11 @@ v2/parts/<part_id>/            part_id: p1-ops707, p2-ops708-709, ...
 
 ## Evaluation hygiene
 - Pass `--train-gate-repo` and `--train-gate-private` to the release writers.
-  Use restricted-eval at `d0db027be6e368738895e87ec21e6e47a175d34f`. The gate
+  Use restricted-eval at `12d8b9ecec5eaa1af8e0fc7b2990537760a986a3`. The gate
   checks crop, source and page identity and drops exact kept test inputs and
-  rights holds. Whole-source exposure contributes a generic row tag.
+  rights holds. The writers preserve the scan identity and file digest when
+  both are available. A verified one-based leaf takes precedence over page
+  fields of unknown base. Whole-source exposure contributes a generic row tag.
 - Keep gate ledgers outside the staged release. Ask eval to verify each
   staged manifest and its shards before publication.
 - To recheck existing public shards, run `python -m htext.linepairs.rebuild`

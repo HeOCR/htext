@@ -62,6 +62,7 @@ for p in man["pairs"]:
             rows.append({"id": (f"{a.part_id}/" if a.part_id else "") + f"{sid}/p{r['n']:04d}/l{k['line']:03d}", "image": {"bytes": img, "path": crop.name}, "text": label,
                          "ocr_text": k["ocr"], "cer_nomarks": float(k["cer_nomarks"]), "bbox": list(map(int, k["bbox"])),
                          "source_id": p["id"], "scan_url": s["url"], "scan_digest": s.get("sha256") or s.get("sha1"), "scan_page": r["n"],
+                         "leaf_1based": None if p.get("scope", {}).get("bound_native_pages") else r["n"],
                          "transcription_id": t.get("id") or t["url"], "transcription_sha256": t["sha256"], "image_sha256": hashlib.sha256(img).hexdigest(),
                          "tags": ["book_level", a.source_tag], "image_licence_basis": a.basis, "text_licence": a.text_licence or a.basis,
                          "privacy_gate": gid, "public": a.public})

@@ -1,5 +1,7 @@
 import hashlib
 import json
+import os
+import runpy
 from pathlib import Path
 
 import pytest
@@ -87,8 +89,10 @@ def test_line_pair_carries_identity_without_exporting_private_tags():
            "tags": ["book_level", "region:rashi", "model:heb_rashi", "eval_reservation:pby:private"]}
     item = unit(row)
     assert item["source"]["source_id"] == "example"
+    assert item["source"]["scan_id"] == "example"
     assert item["source"]["source_pdf_sha256"] == "a" * 64
-    assert item["source"]["leaf_1based"] == 8
+    assert item["source"]["scan_page"] == 8
+    assert "leaf_1based" not in item["source"]
     assert item["pins"]["image_sha256"] == "b" * 64
     result = GateResult({"invented-1": ("eval_reservation",)}, {})
     counts = Counter()
@@ -109,7 +113,7 @@ def test_rebuild_writes_only_kept_rows_and_preserves_public_tags(tmp_path):
 
     class Gate:
         def run(self, units):
-            assert [u["source"]["leaf_1based"] for u in units] == [1, 2]
+            assert [u["source"]["scan_page"] for u in units] == [1, 2]
             return GateResult({"printed-line-a": ("eval_reservation",)}, {"kept": 1})
 
     summary = rebuild_shard(src, dst, sha(src), Gate())
@@ -119,3 +123,66 @@ def test_rebuild_writes_only_kept_rows_and_preserves_public_tags(tmp_path):
     assert summary["sha256"] == sha(dst)
     assert summary["tag_diff"] == {"book_level": -1, "eval_reservation": 1}
     assert summary["nonpublic_tags_removed"] == 1
+
+
+@pytest.mark.parametrize("page", [{"scan_page": 6}, {"scan_page": "7"}, {"source_pdf_ordinal": 6}, {"page": "7"}])
+def test_line_pair_preserves_page_fields_without_guessing_their_base(page):
+    row = {"id": "invented", "text": "דוגמה", "scan_id": "scanx",
+           "source_file_digest": "d" * 64, "image_sha256": "c" * 64, **page}
+    source = unit(row)["source"]
+    assert source["scan_id"] == "scanx"
+    assert source["source_pdf_sha256"] == "d" * 64
+    assert {k: source[k] for k in page} == page
+    assert "leaf_1based" not in source
+
+
+@pytest.fixture(scope="module")
+def eval_gate_code():
+    """Restrict integration tests to the pinned code and invented input rows."""
+    root = os.environ.get("HTEXT_EVAL_GATE_SCRIPTS")
+    if not root:
+        pytest.skip("HTEXT_EVAL_GATE_SCRIPTS requires the pinned eval gate scripts")
+    script = Path(root) / "train_clean.py"
+    assert sha(script) == "b660e53d1132484df372ced70687f3f015368a09172498d309a2c566960468eb"
+    return runpy.run_path(str(script))
+
+
+def read_gate_unit(eval_gate_code, path, row):
+    path.write_text(json.dumps(row, ensure_ascii=False) + "\n", encoding="utf-8")
+    _, rows = eval_gate_code["read_units"](path, sha(path), "train")["train"]
+    result, = rows
+    return result
+
+
+@pytest.mark.parametrize(("identity", "match"), [
+    ({"page_id": "invented-page"}, "registered_item"),
+    ({"image_sha256": "c" * 64}, "image_sha256"),
+    ({"source_id": "scanx", "leaf_1based": 7}, "physical_page"),
+])
+def test_raw_unit_top_level_identities_reach_the_pinned_gate(eval_gate_code, tmp_path, identity, match):
+    protected = eval_gate_code["ProtectedSources"](items=["invented-page"], images=["c" * 64], pages=[("scanx", 7)])
+    raw = {"id": "invented", "lines": [{"id": "label", "text": "דוגמה"}], **identity}
+    assert protected.pixel_hits(read_gate_unit(eval_gate_code, tmp_path / "units.jsonl", raw)) == [match]
+
+
+@pytest.mark.parametrize(("identity", "match"), [
+    ({"page_id": "invented-page", "scan_id": "other"}, "registered_item"),
+    ({"scan_id": "other", "parent_raster_sha256": "b" * 64}, "image_sha256"),
+    ({"scan_id": "scanx", "scan_page": 6}, "physical_page"),
+    ({"scan_id": "scanx:section", "scan_page": "7"}, "physical_page"),
+    ({"scan_digest": "d" * 64, "scan_page": "7"}, "physical_page"),
+    ({"source_file_digest": "d" * 64, "page": "7"}, "physical_page"),
+    ({"source_pdf_sha256": "d" * 64, "source_pdf_ordinal": 6}, "physical_page"),
+    ({"scan_id": "scanx", "leaf_1based": "7", "scan_page": 8}, "physical_page"),
+    ({"scan_id": "scanx", "scan_page": 8}, None),
+    ({"scan_id": "scanx", "leaf_1based": 6, "scan_page": "7"}, None),
+    ({"scan_id": "other", "scan_page": "7"}, None),
+    ({"scan_id": "other", "scan_page": "7", "parent_pdf_sha256": "d" * 64}, "physical_page"),
+])
+def test_line_pair_adapter_reaches_the_pinned_gate(eval_gate_code, tmp_path, identity, match):
+    protected = eval_gate_code["ProtectedSources"](items=["invented-page"], images=["b" * 64],
+                                                    pages=[("scanx", 7), ("d" * 64, 7)])
+    packer_row = {"id": "invented", "text": "דוגמה", "image_sha256": "a" * 64, **identity}
+    assert protected.pixel_hits(read_gate_unit(eval_gate_code, tmp_path / "units.jsonl", unit(packer_row))) == (
+        [match] if match else []
+    )

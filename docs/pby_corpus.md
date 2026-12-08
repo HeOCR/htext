@@ -37,7 +37,7 @@ htext pby build --dump dumps/pby --output out/pby-v3.3 --corpus-version v3.3 \
 ```
 
 The build reads no network. Use a restricted-eval checkout whose HEAD and
-`origin/main` are at `d0db027be6e368738895e87ec21e6e47a175d34f`. The gate reads
+`origin/main` are at `12d8b9ecec5eaa1af8e0fc7b2990537760a986a3`. The gate reads
 the rights hold list at that revision and writes its ledgers in the private
 directory. Give eval the staged build for independent verification before publication.
 

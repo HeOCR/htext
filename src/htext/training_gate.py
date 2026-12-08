@@ -12,7 +12,7 @@ from dataclasses import dataclass
 from pathlib import Path
 from typing import Iterable
 
-EVAL_COMMIT = "d0db027be6e368738895e87ec21e6e47a175d34f"
+EVAL_COMMIT = "12d8b9ecec5eaa1af8e0fc7b2990537760a986a3"
 PUBLIC_TAGS = frozenset({"eval_reservation", "reservation_retired", "eval_source_overlap", "eval_text_overlap"})
 
 
