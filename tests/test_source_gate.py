@@ -167,12 +167,22 @@ def test_a_build_command_stops_before_writing_output(private, tmp_path):
 
 
 @pytest.mark.parametrize("mode", ["unchecked", "checked"])
-def test_a_built_card_carries_the_mode(mode, mini_dump, mini_creators, mini_leakage, tmp_path, request):
+def test_a_built_card_carries_the_mode(mode, mini_dump, mini_creators, mini_leakage, tmp_path, request, monkeypatch):
+    from htext.training_gate import EVAL_COMMIT, GateResult, TrainingGate
+
+    options = []
     if mode == "checked":
         request.getfixturevalue("private")
+        options = ["--train-gate-repo", str(tmp_path / "eval"), "--train-gate-private", str(tmp_path / "custody")]
+
+        def keep(_self, units):
+            ids = [row["id"] for row in units]
+            return GateResult({id_: () for id_ in ids}, {"commit": EVAL_COMMIT, "input": len(ids), "kept": len(ids), "dropped": 0})
+
+        monkeypatch.setattr(TrainingGate, "run", keep)
     out = tmp_path / "corpus"
     assert main(["pby", "build", "--dump", str(mini_dump), "--creators", str(mini_creators), "--leakage", str(mini_leakage),
-                 "--output", str(out), "--no-reservations", "--no-fit-check", "--length-profile", str(mini_leakage)]) == 0
+                 "--output", str(out), "--no-reservations", "--no-fit-check", "--length-profile", str(mini_leakage), *options]) == 0
     expected = "checked" if mode == "checked" else "not run"
     assert json.loads((out / "corpus_card.json").read_text(encoding="utf-8"))["reservation_check"] == expected
     assert (source_gate.main(["verify", str(out)]) == 0) is (mode == "checked")

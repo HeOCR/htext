@@ -1,10 +1,9 @@
-"""Whole-unit eval reservations.
+"""Identify whole-unit eval reservations for generic exposure tags.
 
-HeOCR's evaluation reserves whole source units: PBY works, Reshumot booklets,
-Knesset sittings and protocols, Wikisource Indexes and others. A reserved unit
-contributes no line to any htext build, in any release, whatever its rights.
-Line and word 3-gram leakage checks catch the printed passages; the reservation
-removes the rest of the unit too.
+HeOCR's evaluation tracks whole source units such as PBY works, Reshumot
+booklets, Knesset sittings and protocols, and Wikisource Indexes. Gate-backed
+releases label that exposure as `eval_reservation`. The training gate supplies
+the admission decision for exact held-out inputs and rights holds.
 
 Two file schemas are read:
 
@@ -44,9 +43,8 @@ top-up) adds ``reserves`` and ``conditional``. Schemas ``v5`` to ``v7`` (the
 pointed-print test set and its swaps, 2026-11-19) add verse ranges, withdrawn
 works that stay reserved, and PBY editions of reserved books (``maps``).
 ``Reservations.verse_reserved`` tells a builder whether a verse falls in a
-reserved range. Their rule holds out every other edition, scan or text of a
-reserved work too. A builder matches its own ids; other editions are listed
-in a reviewed ``htext_reservations.v1`` file.
+reserved range. A builder matches its own ids. A reviewed
+``htext_reservations.v1`` file can identify other editions.
 
 A set with ``"status": "retired_<date>"`` (v14 file, 2026-11-27) reserves nothing: eval retired it and its units
 are TRAIN-eligible with tags. The card lists it as retired. Any other status value is refused.
@@ -54,10 +52,9 @@ are TRAIN-eligible with tags. The card lists it as retired. Any other status val
 A Reshumot booklet is one document whether eval uses its scan or its born-digital
 PDF, so ``reshumot_scanned:<booklet>`` is read as ``reshumot``.
 
-Item ids are cut to the unit they belong to, because units are held out whole:
-a Wikisource page ``ws_index_<n>__p0003`` (or a line on it, ``...#L005``) reserves
-Index ``ws_index_<n>``, and a
-line ``nli_<record>__c0014#L017`` reserves the record ``nli_<record>``.
+For exposure tags, item ids are grouped by source unit. A Wikisource page
+``ws_index_<n>__p0003`` or its line belongs to Index ``ws_index_<n>``, and
+``nli_<record>__c0014#L017`` belongs to record ``nli_<record>``.
 
 The loader fails closed: a field it does not know raises, so a new kind of eval
 set is never silently ignored. Reservation files may live outside this
@@ -263,6 +260,10 @@ class Reservations:
 
     def reserved(self, source: str, unit: object) -> bool:
         return str(unit) in self.units.get(source, ())
+
+    def tags(self, source: str, unit: object) -> tuple[str, ...]:
+        """Public tags carry the category only, never a reserved identifier."""
+        return ("eval_reservation",) if self.reserved(source, unit) else ()
 
     def verse_reserved(self, ref: object) -> bool:
         """Whether an OSIS verse ``Book.c.v`` falls in a reserved verse range."""

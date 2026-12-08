@@ -154,27 +154,23 @@ def test_malformed_files_are_refused(tmp_path, overrides, works):
         Reservations.load([_write(tmp_path / "r.json", works, **overrides)])
 
 
-def test_a_reserved_work_is_left_out_whole(mini_dump, mini_creators, mini_leakage, tmp_path):
+def test_a_reserved_work_is_kept_with_a_generic_tag(mini_dump, mini_creators, mini_leakage, tmp_path):
     reserved = _eval_file(tmp_path / "eval.json", [{"set": "print_scan", "pby_work_ids": [2]}])
     output = tmp_path / "out"
     card = build(_config(mini_dump, mini_creators, mini_leakage, output, reservations=[reserved]))
     index = [json.loads(line) for line in gzip.decompress((output / "pby_line_index.v1.jsonl.gz").read_bytes()).decode("utf-8").splitlines()]
-    assert {row["pby_work_id"] for row in index} == {1, 8}
-    assert card["pipeline"]["works_skipped:eval_reserved"] == 1
-    excluded = json.loads((output / "pby_excluded_works.v1.json").read_text(encoding="utf-8"))
-    assert 2 not in {row["pby_work_id"] for row in excluded["works"]}
-    # The card names the set and the file, never the reserved ids.
-    (row,) = card["inputs"]["eval_reservations"]
-    assert row["units"] == {"pby": 1} and row["set"] == "print_scan"
+    assert {row["pby_work_id"] for row in index} == {1, 2, 8}
+    assert {tuple(row["tags"]) for row in index if row["pby_work_id"] == 2} == {("eval_reservation",)}
+    assert all(row["tags"] == [] for row in index if row["pby_work_id"] != 2)
+    assert any(row["tags"].get("eval_reservation") for row in card["files"].values())
     assert "pby_work_ids" not in (output / "corpus_card.json").read_text(encoding="utf-8")
-    assert "set `print_scan`: 1 pby units" in (output / "CORPUS_CARD.md").read_text(encoding="utf-8")
 
 
 def test_no_reservations_is_recorded(mini_dump, mini_creators, mini_leakage, tmp_path):
     output = tmp_path / "out"
     card = build(_config(mini_dump, mini_creators, mini_leakage, output))
     assert card["inputs"]["eval_reservations"] == []
-    assert "none loaded." in (output / "CORPUS_CARD.md").read_text(encoding="utf-8")
+    assert "training gate did not run" in (output / "CORPUS_CARD.md").read_text(encoding="utf-8")
 
 
 # Shaped like eval's v5-v7 pointed-print set and its PBY-editions set, with made-up ids and ranges.

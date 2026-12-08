@@ -9,7 +9,6 @@ parts merge into **one** release with one card. Every part follows this layout s
 v2/parts/<part_id>/            part_id: p1-ops707, p2-ops708-709, ...
   public/train-00000.parquet   rows that may be published (see Licences)
   internal/train-00000.parquet training-only rows (never published)
-  private-tags.jsonl.gz        {"id", "tags"} for every row, eval-derived tags included (never published)
   manifest.json                {"part", "version": "v2", "rows": {"public", "internal"}, "shards": {path: {rows, sha256}},
                                 "by_licence_basis", "builder": {"htext_commit", "driver"},
                                 "inputs": {"manifest", "manifest_sha256"}, "report": <editions report.json>}
@@ -29,7 +28,7 @@ v2/parts/<part_id>/            part_id: p1-ops707, p2-ops708-709, ...
 | scan_url, scan_digest, scan_page | str, str, int | `scan_digest`: the pinned sha256 (else sha1); page = PDF ordinal or IA leaf |
 | transcription_id, transcription_sha256 | str, str | e.g. `pby:6383`, `Sefaria:<title>|<versionTitle>` |
 | image_sha256 | str | sha256 of the crop bytes |
-| tags | list[str] | public rows: only `book_level`, `source:<pby|sefaria|wikisource>`, `columns_rtl2` |
+| tags | list[str] | provenance tags such as `book_level`, `source:pby`, `columns_rtl2`, and generic exposure tags such as `eval_reservation` |
 | image_licence_basis | str | `pd_il`, `pd_us_only`, `cc0`, `cc_by`, `cc_by_sa`, `il_s6`, `unclear` |
 | text_licence | str | the transcription's own licence: `PD`, `CC0`, `CC-BY`, `CC-BY-SA` |
 | privacy_gate | str or null | gate id when the source needs one (Knesset plenary) |
@@ -41,11 +40,17 @@ v2/parts/<part_id>/            part_id: p1-ops707, p2-ops708-709, ...
   strategy). NC and ND are refused and never built.
 
 ## Evaluation hygiene
-- **Page-only exclusion:** exact test pages (restricted-eval #1727 and later lists) and DEV pages are excluded by
-  (scan identity, page). Nothing is excluded by book.
-- **Private tags:** eval-derived tags go only to `private-tags.jsonl.gz`.
-- **CLEAN:** each part gets its own CLEAN request (via lead to heocr-clean) on its manifest sha256. The merge needs every
-  part signed.
+- Pass `--train-gate-repo` and `--train-gate-private` to the release writers.
+  Use restricted-eval at `d0db027be6e368738895e87ec21e6e47a175d34f`. The gate
+  checks crop, source and page identity and drops exact kept test inputs and
+  rights holds. Whole-source exposure contributes a generic row tag.
+- Keep gate ledgers outside the staged release. Ask eval to verify each
+  staged manifest and its shards before publication.
+- To recheck existing public shards, run `python -m htext.linepairs.rebuild`
+  with `--input`, `--tree` (the pinned Hugging Face file inventory), `--output`,
+  `--version` and the gate flags. Its manifest gives before and after counts
+  and digests by shard. To restore rows removed upstream, run the release
+  writers on the original eligible crop inventories.
 
 ## Merge (htext, one step)
 1. Concatenate the public rows of all signed parts, and separately the internal rows.

@@ -44,7 +44,8 @@ from typing import Iterable
 from htext import source_gate
 
 FORBIDDEN_NAME = re.compile(
-    r"exclusion|reservation|roster|custody|denylist|deny_list|hold[-_]?out|dev[-_]?panel|test[-_]?ids|eval[-_]?refs|drop[-_]?ids|row[-_]?ids|dropped[-_]?rows",
+    r"exclusion|reservation|roster|custody|denylist|deny_list|hold[-_]?out|dev[-_]?panel|test[-_]?ids|eval[-_]?refs|drop[-_]?ids|row[-_]?ids|dropped[-_]?rows"
+    r"|(?:^|[/\\])(?:keep|drop|exposure-tags|private-tags)\.jsonl(?:\.gz)?$",
     re.I,
 )
 FORBIDDEN_KEYS = frozenset({

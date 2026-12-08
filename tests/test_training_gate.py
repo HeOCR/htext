@@ -1,0 +1,121 @@
+import hashlib
+import json
+from pathlib import Path
+
+import pytest
+
+from htext.linepairs.rebuild import rebuild_shard, sha
+from htext.linepairs.train_release import row_with_tags, unit
+from htext.pby.build import build
+from htext.public_guard import FORBIDDEN_NAME
+from htext.training_gate import EVAL_COMMIT, GateResult, TrainingGateError, _read_ledgers
+from tests.test_build import _config
+
+
+def _receipt(root: Path):
+    units = ["retained-a", "dropped-b"]
+    files = {
+        "keep": [{"id": units[0], "ordinal": 1}],
+        "drop": [{"id": units[1], "ordinal": 2, "reservation_hits": ["rights_hold:invented"]}],
+        "exposure_tags": [
+            {"id": units[0], "ordinal": 1, "exposure_tags": ["eval_reservation:invented-item", "text_hit:invented-item/window"]},
+            {"id": units[1], "ordinal": 2, "exposure_tags": ["eval_reservation:another-invented-item"]},
+        ],
+    }
+    sums = {}
+    for key, rows in files.items():
+        raw = "".join(json.dumps(row) + "\n" for row in rows).encode()
+        (root / (key.replace("_", "-") + ".jsonl")).write_bytes(raw)
+        sums[key] = hashlib.sha256(raw).hexdigest()
+    record = {
+        "schema": "heocr.clean.exact_clean.v1", "split": "train", "mode": "lines", "units_sha256": "pin",
+        "retained": 1, "dropped": 1, "units": 2, "heldout_images_opened": 0, "verdict": "HOLD",
+        "rights_hold": {"restricted_eval_commit": EVAL_COMMIT, "git_blob": "a" * 40},
+        "ordered_ledgers": sums,
+    }
+    (root / "clean.json").write_text(json.dumps(record))
+    return units
+
+
+def test_only_verified_keep_ids_and_generic_tags_leave_the_gate(tmp_path):
+    ids = _receipt(tmp_path)
+    result = _read_ledgers(tmp_path, ids, "pin")
+    assert result.kept == {"retained-a": ("eval_reservation", "eval_text_overlap")}
+    assert result.summary["dropped"] == 1
+    assert "invented" not in json.dumps(result.summary)
+    with pytest.raises(TrainingGateError, match="submitted"):
+        _read_ledgers(tmp_path, list(reversed(ids)), "pin")
+    (tmp_path / "drop.jsonl").write_text("")
+    with pytest.raises(TrainingGateError, match="digest"):
+        _read_ledgers(tmp_path, ids, "pin")
+
+
+def test_release_guards_refuse_private_ledgers():
+    for name in ("keep.jsonl", "drop.jsonl", "exposure-tags.jsonl", "private-tags.jsonl.gz"):
+        assert FORBIDDEN_NAME.search(name)
+
+
+def test_pby_uses_gate_for_admission_and_keeps_only_generic_tags(mini_dump, mini_creators, mini_leakage, tmp_path):
+    class Gate:
+        def run(self, units):
+            units = {row["id"]: row for row in units}
+            assert units["pby:2"]["source"]["pby_work_id"] == 2
+            assert units["pby:2"]["pins"]["txt_sha256"]
+            kept = {item: () for item in units if item != "pby:8"}
+            kept["pby:2"] = ("eval_reservation",)
+            return GateResult(kept, {"commit": EVAL_COMMIT, "input": len(units), "kept": len(kept), "dropped": 1})
+
+    out = tmp_path / "candidate"
+    card = build(_config(mini_dump, mini_creators, mini_leakage, out, training_gate=Gate()))
+    assert card["training_gate"]["dropped"] == 1
+    assert card["reservation_check"] == "checked"
+    assert card["pipeline"]["works_skipped:train_gate"] == 1
+    assert not (out / "pby_excluded_works.v1.json").exists()
+    import gzip
+
+    with gzip.open(out / "pby_line_index.v1.jsonl.gz", "rt") as stream:
+        rows = list(map(json.loads, stream))
+    assert rows and all(row["pby_work_id"] != 8 for row in rows)
+    assert {tuple(row["tags"]) for row in rows if row["pby_work_id"] == 2} == {("eval_reservation",)}
+
+
+def test_line_pair_carries_identity_without_exporting_private_tags():
+    from collections import Counter
+
+    row = {"id": "invented-1", "text": "דוגמה", "scan_url": "https://archive.org/download/example/file.pdf",
+           "scan_page": 8, "scan_digest": "a" * 64, "image_sha256": "b" * 64, "transcription_id": "pby:123",
+           "tags": ["book_level", "region:rashi", "model:heb_rashi", "eval_reservation:pby:private"]}
+    item = unit(row)
+    assert item["source"]["source_id"] == "example"
+    assert item["source"]["source_pdf_sha256"] == "a" * 64
+    assert item["source"]["leaf_1based"] == 8
+    assert item["pins"]["image_sha256"] == "b" * 64
+    result = GateResult({"invented-1": ("eval_reservation",)}, {})
+    counts = Counter()
+    retained = row_with_tags(row, result, counts)
+    assert retained["tags"] == ["book_level", "eval_reservation", "model:heb_rashi", "region:rashi"]
+    assert counts == {"removed:nonpublic": 1, "added:eval_reservation": 1}
+    assert row_with_tags(row, GateResult({}, {}), counts) is None
+
+
+def test_rebuild_writes_only_kept_rows_and_preserves_public_tags(tmp_path):
+    pa = pytest.importorskip("pyarrow")
+    pq = pytest.importorskip("pyarrow.parquet")
+    src, dst = tmp_path / "before.parquet", tmp_path / "after.parquet"
+    first = {"id": "printed-line-a", "text": "שורה", "image_sha256": "a" * 64,
+             "scan_file": "invented.pdf", "scan_page": 1, "tags": ["region:gemara", "eval_reservation:private"]}
+    second = {**first, "id": "printed-line-b", "scan_page": 2, "tags": ["book_level"]}
+    pq.write_table(pa.Table.from_pylist([first, second]), src)
+
+    class Gate:
+        def run(self, units):
+            assert [u["source"]["leaf_1based"] for u in units] == [1, 2]
+            return GateResult({"printed-line-a": ("eval_reservation",)}, {"kept": 1})
+
+    summary = rebuild_shard(src, dst, sha(src), Gate())
+    assert pq.read_table(dst).to_pylist() == [{**first, "tags": ["eval_reservation", "region:gemara"]}]
+    assert summary["before"] == 2
+    assert summary["after"] == 1
+    assert summary["sha256"] == sha(dst)
+    assert summary["tag_diff"] == {"book_level": -1, "eval_reservation": 1}
+    assert summary["nonpublic_tags_removed"] == 1
