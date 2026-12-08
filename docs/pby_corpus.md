@@ -32,12 +32,18 @@ git -C dumps/pby checkout 5e4277fead7b565f32cc4b352abd3565023a77d8
 ```bash
 python -m pip install --no-binary Pillow -C raqm=enable "Pillow>=10"
 python -m pip install -e ".[fit]"
-htext pby build --dump dumps/pby --output out/pby-v3 --corpus-version v3 \
-  --reserved <eval_reservations_v4.json from HeOCR's evaluation> \
-  --leakage <dir with data/leakage/*.hashes.json and eval's fixtures>
+htext pby build --dump dumps/pby --output out/pby-v3.3 --corpus-version v3.3 \
+  --train-gate-repo "$EVAL_CHECKOUT" --train-gate-private private/pby-v3.3
 ```
 
-The build reads no network. Defaults: `--as-of 2026`, `--seed 15`,
+The build reads no network. Fetch restricted-eval's current `origin/main` and
+check out gate revision `12d8b9ecec5eaa1af8e0fc7b2990537760a986a3` or a
+descendant. The gate reads the latest version of the rights hold list from
+`origin/main`, even if the gate checkout is older. The build verifies the
+list's Git blob and keeps the ledgers in the private directory. Give eval the
+staged build for independent verification before publication.
+
+Defaults include `--as-of 2026`, `--seed 15`,
 `--niqqud-threshold 0.5`, `--corpus-version v2` (the published `v3` passes `v3`), no per-work cap
 (`--max-lines-per-work 0`), the v2 genre allowlist, and the S10b training text in `hocrsyngen` as the length profile.
 `--no-fit-check` skips the wrap check (for experiments only). The card records
@@ -174,7 +180,16 @@ The rights fields are the project's reading of the law, not legal advice.
      term. By maintainer decision no list ships and a default build screens
      nothing: HeOCR has to read real historical text as written. The card says
      so.
-6. **Leakage.**
+6. **Evaluation exposure.** Official builds apply the pinned training gate to
+   each work's catalogue identity and text file digests. The gate drops exact
+   kept test inputs and rights holds. Eligible works with a whole-work match
+   carry `eval_reservation` in the rights and line indexes. The card gives tag
+   counts by output file and a gate receipt hash. Gate ledgers stay in private
+   custody.
+
+   Historical builds through v3.2 used whole-work exclusions and a separate
+   text filter. Local experiments without the training gate can still use the
+   following hash-only text filter:
    - No line may share its NFC text, or any word 3-gram, with protected
      evaluation text. Both the pointed and the stripped forms are checked.
    - The protected text is the `hocrsyngen` packaged evaluation files at
@@ -184,20 +199,8 @@ The rights fields are the project's reading of the law, not legal advice.
    - The fixtures are hash-only, so tests stay offline. They also hash each
      protected line's niqqud-stripped form. The `hocrgen` hashes are a superset
      of `hocrsyngen`'s S13a fixture.
-   - **Eval reservations.** `--reserved FILE` (repeatable) loads eval's
-     `reservations/eval_reservations_v1.json` from heocr-restricted-eval
-     (schema `heocr_eval_reservations.v1`), or an `htext_reservations.v1`
-     file (`htext.reservations`). Every reserved PBY work is left out whole,
-     whatever its rights or genre, and counted as `works_skipped:eval_reserved`.
-     A CLI build refuses to run without `--reserved`, unless `--no-reservations`
-     is given; that is for experiments only, and the card then records that no
-     reservations were loaded. The card records each set's name, the file's
-     sha256 and per-source counts, but never the reserved ids.
-   - **Scope of the exclusion list.** `pby_excluded_works` lists the works
-     with lines in *this* corpus. Other HeOCR training lists also draw on PBY
-     works, for example lines aligned to NLI scans of the same books. So a set
-     meant to be safe for evaluation must also be checked against those
-     training lists, not only against htext.
+   - `--reserved FILE` can add generic tags for local experiments. Official
+     builds derive exposure from the pinned gate.
 
 ## Open items
 

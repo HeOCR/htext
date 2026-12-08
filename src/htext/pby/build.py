@@ -18,6 +18,7 @@ from htext.leakage import Protected, sha256_text
 from htext import source_gate
 from htext.release import Credit, ReleaseGuard, release_fields
 from htext.reservations import Reservations
+from htext.training_gate import TrainingGate, record_source_check
 from htext.pby import PBY_ATTRIBUTION, PBY_CREDIT, PBY_DUMP_COMMIT, PBY_DUMP_VERSION, PBY_LICENCE, PBY_REPOSITORY, PBY_URL
 from htext.pby.catalogue import Work, read_catalogue
 from htext.pby.rights import RIGHTS_SCHEMA, Creators, rights_record
@@ -70,8 +71,9 @@ class BuildConfig:
     output: Path
     length_profile: Sequence[int]
     length_profile_source: str
-    # Whole-work eval reservations (htext.reservations); each file may live outside the repo.
+    # Optional local exposure tags. An official build uses training_gate.
     reservations: Sequence[Path] = ()
+    training_gate: TrainingGate | None = None
     as_of: int = 2026
     seed: int = 15
     niqqud_threshold: float = DEFAULT_NIQQUD_THRESHOLD
@@ -218,7 +220,7 @@ def _segments(
             continue
         if pointed is not None:
             stats[f"density_bin:{min(int(segment.density * 10), 9)}"] += 1
-        leak = protected.leak(segment.text, segment.plain_form)
+        leak = protected.leak(segment.text, segment.plain_form) if config.training_gate is None else None
         if leak:
             stats[f"segments_dropped:leak_{leak}"] += 1
             continue
@@ -283,11 +285,23 @@ def corpus_file_name(variant: str, subset: str, version: str = "v1") -> str:
     return f"pby_lines_{variant}_{subset}_{version}.txt"
 
 
+def training_units(dump: Path, works: Iterable[Work]) -> Iterable[dict]:
+    for work in works:
+        yield {
+            "id": f"pby:{work.work_id}",
+            "lines": [],
+            "source": {"pby_work_id": work.work_id, "source_address": f"{PBY_URL}/read/{work.work_id}"},
+            "pins": {f"{folder}_sha256": _sha256_file(path)
+                     for folder in ("txt", "txt_stripped")
+                     if (path := dump / folder / f"{work.stem}.txt").is_file()},
+        }
+
+
 def build(config: BuildConfig, *, progress: Callable[[str], None] | None = None) -> dict[str, Any]:
     config.output.mkdir(parents=True, exist_ok=True)
     works = read_catalogue(config.dump / "pseudocatalogue.csv")
     creators = Creators.load(config.creators)
-    protected = Protected.load(config.leakage_fixtures)
+    protected = Protected.load(config.leakage_fixtures) if config.training_gate is None else Protected()
     reservations = Reservations.load(config.reservations)
     records = {work.work_id: rights_record(work, creators, as_of=config.as_of) for work in works}
     # Decision 0022: every entry carries its licence, release and credit; the
@@ -297,14 +311,23 @@ def build(config: BuildConfig, *, progress: Callable[[str], None] | None = None)
         record.update(fields)
     guard = ReleaseGuard(fields["htext_release"])
     stats: Counter = Counter()
+    if config.training_gate is not None:
+        source_gate.receipt_beside(config.output).unlink(missing_ok=True)
     seen: set[str] = set()
     corpus: list[CorpusLine] = []
     genres = set(config.genres)
+    gate = config.training_gate.run(training_units(config.dump, works)) if config.training_gate else None
+    tags_by_work: dict[int, tuple[str, ...]] = {}
     for number, work in enumerate(works, 1):
         record = records[work.work_id]
-        if reservations.reserved("pby", work.work_id):
-            stats["works_skipped:eval_reserved"] += 1
+        if gate is not None and f"pby:{work.work_id}" not in gate.kept:
+            stats["works_skipped:train_gate"] += 1
             continue
+        tags = set(reservations.tags("pby", work.work_id))
+        if gate is not None:
+            tags.update(gate.kept[f"pby:{work.work_id}"])
+        tags_by_work[work.work_id] = tuple(sorted(tags))
+        record["tags"] = list(tags_by_work[work.work_id])
         if work.genre not in genres:
             stats["works_skipped:genre"] += 1
             continue
@@ -326,6 +349,7 @@ def build(config: BuildConfig, *, progress: Callable[[str], None] | None = None)
             selected = [line for line in corpus if line.subset == subset and (variant == "il" or line.pd_us)]
             name = corpus_file_name(variant, subset, config.corpus_version)
             _write_lines(output / name, (line.text for line in selected))
+            tags = Counter(tag for line in selected for tag in tags_by_work[line.work_id])
             lengths = [len(line.text) if subset == "plain" else len(strip_marks(line.text)) for line in selected]
             profile = length_profile(lengths)
             files[name] = {
@@ -338,6 +362,7 @@ def build(config: BuildConfig, *, progress: Callable[[str], None] | None = None)
                 "length_profile": profile,
                 "length_profile_passes": profile_passes(profile),
                 "genres": dict(sorted(Counter(line.genre for line in selected).items())),
+                "tags": dict(sorted(tags.items())),
             }
 
     _write_jsonl_gz(
@@ -350,6 +375,7 @@ def build(config: BuildConfig, *, progress: Callable[[str], None] | None = None)
                 "genre": line.genre,
                 "period": line.period,
                 "il_us": line.pd_us,
+                "tags": list(tags_by_work[line.work_id]),
             }
             for line in corpus
         ),
@@ -364,27 +390,33 @@ def build(config: BuildConfig, *, progress: Callable[[str], None] | None = None)
     for work_id, record in records.items():
         if work_id not in in_corpus:
             record["htext_release"] = None
-    _write_jsonl_gz(output / RIGHTS_INDEX_FILE, (records[work.work_id] for work in works))
-    exclusion = {
-        "schema": EXCLUSION_SCHEMA,
-        "note": "Every PBY work with at least one line in any variant of this build. Exclude these works from real-scan evaluation sets.",
-        "as_of": config.as_of,
-        "pby_dump_commit": PBY_DUMP_COMMIT,
-        "corpus_sha256": {name: info["sha256"] for name, info in files.items()},
-        "works": [
-            {
-                "pby_work_id": work_id,
-                "title": records[work_id]["title"],
-                "author_qids": [row["wikidata_qid"] for row in records[work_id]["authors"]],
-                "translator_qids": [row["wikidata_qid"] for row in records[work_id]["translators"]],
-            }
-            for work_id in corpus_work_ids
-        ],
-    }
-    (output / "pby_excluded_works.v1.json").write_text(json.dumps(exclusion, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    _write_jsonl_gz(output / RIGHTS_INDEX_FILE, (records[work.work_id] for work in works if work.work_id in tags_by_work))
+    if gate is None:  # historical local output only; never place a list in a gate-built release
+        exclusion = {
+            "schema": EXCLUSION_SCHEMA,
+            "note": "Every PBY work with at least one line in any variant of this build. Exclude these works from real-scan evaluation sets.",
+            "as_of": config.as_of,
+            "pby_dump_commit": PBY_DUMP_COMMIT,
+            "corpus_sha256": {name: info["sha256"] for name, info in files.items()},
+            "works": [
+                {
+                    "pby_work_id": work_id,
+                    "title": records[work_id]["title"],
+                    "author_qids": [row["wikidata_qid"] for row in records[work_id]["authors"]],
+                    "translator_qids": [row["wikidata_qid"] for row in records[work_id]["translators"]],
+                }
+                for work_id in corpus_work_ids
+            ],
+        }
+        (output / "pby_excluded_works.v1.json").write_text(json.dumps(exclusion, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 
     card = _card(config, records, files, stats, corpus_work_ids, guard)
     card[source_gate.FIELD] = source_gate.status()
+    if gate is not None:
+        card["training_gate"] = gate.summary
+        card[source_gate.FIELD] = record_source_check(output, gate.summary)
+        card["schemas"].pop("excluded_works")
+        card["inputs"]["leakage_fixtures"] = []
     (output / "corpus_card.json").write_text(json.dumps(card, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     (output / "CORPUS_CARD.md").write_text(render_card(card), encoding="utf-8")
 
@@ -430,7 +462,7 @@ def _card(
         },
         "inputs": {
             "creators_json_sha256": _sha256_file(config.creators),
-            "leakage_fixtures": Protected.load(config.leakage_fixtures).sources,
+            "leakage_fixtures": Protected.load(config.leakage_fixtures).sources if config.training_gate is None else [],
             "eval_reservations": Reservations.load(config.reservations).card(),
             "length_profile_source": config.length_profile_source,
             "fit_check": config.fit_provenance if config.fit is not None else {"ran": False},
@@ -588,20 +620,18 @@ def render_card(card: dict[str, Any]) -> str:
         ),
         f"- No-loss wrap check: {json.dumps(card['inputs']['fit_check'], ensure_ascii=False)}.",
         f"- Length profile source: {card['inputs']['length_profile_source']}.",
-        "- Leakage: no line, and no word 3-gram, is shared with these protected texts (pointed and stripped forms):",
+        ("- Eval disposition uses work and source identities from the pinned training gate."
+         if "training_gate" in card else
+         "- Leakage: no line, and no word 3-gram, is shared with these protected texts (pointed and stripped forms):"),
         *(
             f"  - `{fixture['repository']}` `{fixture['path']}` @ `{fixture['commit'][:12]}`"
             + (f", file sha256 `{fixture['sha256'][:12]}`" if fixture.get("sha256") else "")
             for fixture in card["inputs"]["leakage_fixtures"]
         ),
-        "- Eval reservations: works reserved by HeOCR's evaluation are left out whole. "
-        + (
-            "; ".join(
-                f"set `{row['set']}`: {', '.join(f'{n} {src}' for src, n in row['units'].items())} units, file sha256 `{row['sha256'][:12]}`"
-                for row in card["inputs"]["eval_reservations"]
-            )
-            or "none loaded."
-        ),
+        "- Evaluation exposure is recorded as generic row tags.",
+        *([f"- The pinned training gate kept {card['training_gate']['kept']:,} catalogue works and dropped "
+           f"{card['training_gate']['dropped']:,} by test identity or rights hold."]
+          if "training_gate" in card else ["- The training gate did not run. This build is local only."]),
         "",
         "## Pipeline counts",
         "",

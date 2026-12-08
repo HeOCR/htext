@@ -6,7 +6,7 @@ import argparse
 import sys
 from pathlib import Path
 
-from htext import source_gate
+from htext import source_gate, training_gate
 from htext.pby.build import DEFAULT_CORPUS_VERSION, DEFAULT_GENRES, DEFAULT_MAX_LINES_PER_WORK, BuildConfig, build
 from htext.pby.text import DEFAULT_NIQQUD_THRESHOLD
 
@@ -29,12 +29,17 @@ def _length_profile(path: Path | None) -> tuple[list[int], str]:
 
 
 def _build(args: argparse.Namespace) -> int:
-    if not args.reserved and not args.no_reservations:
+    gate = training_gate.from_args(args, args.output, required=source_gate.required())
+    if gate is not None and args.reserved:
+        raise SystemExit("the training gate supplies reservation tags for this build")
+    if gate is None and not args.reserved and not args.no_reservations:
         raise SystemExit(
             "pass eval's reservations with --reserved (heocr-restricted-eval reservations/eval_reservations_v1.json), "
             "or --no-reservations for an experiment that will not be published"
         )
-    source_gate.check([args.creators], receipt=source_gate.receipt_beside(args.output), unmatchable=["PBY dump: works are known by PBY id only"])
+    if gate is None:
+        source_gate.check([args.creators], receipt=source_gate.receipt_beside(args.output),
+                          unmatchable=["PBY dump: works are known by PBY id only"])
     lengths, profile_source = _length_profile(args.length_profile)
     fit = None
     allow_maqaf = False
@@ -66,6 +71,7 @@ def _build(args: argparse.Namespace) -> int:
         creators=args.creators,
         leakage_fixtures=leakage,
         reservations=args.reserved,
+        training_gate=gate,
         output=args.output,
         length_profile=lengths,
         length_profile_source=profile_source,
@@ -305,11 +311,12 @@ def main(argv: list[str] | None = None) -> int:
     build_parser = pby_commands.add_parser("build", help="build the PBY corpus from a local dump checkout")
     build_parser.add_argument("--dump", type=Path, required=True, help="local public_domain_dump checkout at the pinned commit")
     build_parser.add_argument("--output", type=Path, required=True)
+    training_gate.cli_options(build_parser)
     build_parser.add_argument("--creators", type=Path, default=DEFAULT_CREATORS)
     build_parser.add_argument("--leakage", type=Path, default=DEFAULT_LEAKAGE, help="a fixture file, or a directory of *.hashes.json")
     build_parser.add_argument(
         "--reserved", type=Path, action="append", default=[],
-        help="an htext_reservations.v1 file of eval-reserved works (repeatable); reserved works are left out whole",
+        help="add generic reservation tags from an htext_reservations.v1 file (repeatable)",
     )
     build_parser.add_argument(
         "--no-reservations", action="store_true",

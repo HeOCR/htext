@@ -25,11 +25,11 @@ from collections import Counter
 from pathlib import Path
 from typing import Any
 
-from htext import source_gate
+from htext import source_gate, training_gate
+from htext.linepairs import train_release
 
 PUBLIC_DEFAULT = ("pd_il", "cc0", "cc_by", "cc_by_sa")
-# Tags that may appear in public rows; eval-derived tags would name private eval sources, so they go to a private
-# sidecar (private-tags.jsonl.gz, never published) instead (lead decision 2026-11-26).
+# Historical local builds use this subset. Gate builds use the shared release vocabulary.
 PUBLIC_TAGS = frozenset({"validated_page", "transclusion_resolved", "book_level", "pinned_sections", "print_form_rule"})
 SHARD_ROWS = 20000
 
@@ -112,10 +112,7 @@ They are built by HeOCR from Hebrew Wikisource's proofread pages and their scans
 `text_licence`.
 
 ## Evaluation hygiene
-- **Exclusion:** HeOCR's exact evaluation test pages and development pages are excluded, page by page; no crop comes
-  from them (checked by HeOCR's independent CLEAN). Other pages of the same books may be included.
-- **Tags kept private:** which rows share a book with an evaluation set is kept in a private sidecar, so evaluations
-  can report results both ways without naming the private sets here.
+{evaluation_notes}
 
 ## Quality
 - **Label noise:** a manual check of 120 random lines after the final rules found about 3% label defects. Most are
@@ -137,8 +134,14 @@ Built by HeOCR (https://github.com/HeOCR). Code: https://github.com/HeOCR/htext 
 
 
 def write_card(out: Path, manifest: dict) -> None:
+    if "training_gate" in manifest:
+        evaluation_notes = ("The pinned HeOCR training gate drops exact kept evaluation inputs and rights holds. "
+                            "Rows with whole-source exposure carry generic tags in `tags`. "
+                            "Eval verifies the release separately.")
+    else:
+        evaluation_notes = "This build did not run the pinned HeOCR training gate."
     text = CARD.format(version=manifest["version"], public=manifest["rows"]["public"], books=len(manifest["books"]["public"]),
-                       extra_notes=manifest.get("card_notes", ""))
+                       extra_notes=manifest.get("card_notes", ""), evaluation_notes=evaluation_notes)
     _atomic(out / "README.md", text.encode("utf-8"))
 
 
@@ -159,9 +162,17 @@ def main() -> int:
     ap.add_argument("--licence-override", action="append", default=[], help="INDEX=BASIS from a reviewed file-page reading")
     ap.add_argument("--card-notes", type=Path, default=None, help="extra card paragraphs (markdown)")
     ap.add_argument("--public-index", action="append", default=[], help="INDEX=BASIS: public by an explicit owner decision (e.g. pd_us_not_renewed)")
+    training_gate.cli_options(ap)
     a = ap.parse_args()
-    source_gate.check([a.pages, a.scan_ledger], receipt=source_gate.receipt_beside(a.out))
-    checked = source_gate.inherit(a.pilot / "summary.json")
+    gate = training_gate.from_args(a, a.out, required=source_gate.required())
+    if gate and a.exclude:
+        ap.error("drop decisions for a training-gated release come from the gate")
+    if gate is None:
+        source_gate.check([a.pages, a.scan_ledger], receipt=source_gate.receipt_beside(a.out))
+        checked = source_gate.inherit(a.pilot / "summary.json")
+    else:
+        source_gate.receipt_beside(a.out).unlink(missing_ok=True)
+        checked = source_gate.NOT_RUN
     excluded = set()
     for p in a.exclude:
         excluded |= {r["wikisource_page"].split(":", 1)[-1] for r in json.loads(p.read_text(encoding="utf-8"))["pages"]}
@@ -195,6 +206,7 @@ def main() -> int:
                 "image": {"bytes": img, "path": crop.name},
                 "text": k["label"], "ocr_text": k["ocr"], "cer_nomarks": float(k["cer_nomarks"]), "bbox": list(map(int, k["bbox"])),
                 "scan_file": index, "scan_sha1": scans[index]["sha1"], "scan_url": scans[index]["url"], "scan_page": pg["n"],
+                "leaf_1based": pg["n"],  # same one-based ordinal that page_image renders
                 "image_sha256": hashlib.sha256(img).hexdigest(),
                 "wikisource_page": f"עמוד:{title}", "wikisource_page_id": m["page_id"], "wikisource_revid": m["rev"],
                 "wikisource_url": f"https://he.wikisource.org/w/index.php?oldid={m['rev']}", "quality": m["quality"],
@@ -203,14 +215,19 @@ def main() -> int:
                 "public": (basis in a.public_bases or index in public_decided) and index not in a.hold_index,
             })
     rows.sort(key=lambda r: r["id"])
-    side = "".join(json.dumps({"id": r["id"], "tags": r["tags"]}, ensure_ascii=False) + "\n" for r in rows)
-    import gzip as _gz
-    _atomic(a.out / "private-tags.jsonl.gz", _gz.compress(side.encode("utf-8"), mtime=0))
-    for r in rows:
-        if r["public"]:
-            r["tags"] = [x for x in r["tags"] if x in PUBLIC_TAGS]
+    rows, gate_summary = train_release.apply(rows, gate)
+    if gate is None:
+        side = "".join(json.dumps({"id": r["id"], "tags": r["tags"]}, ensure_ascii=False) + "\n" for r in rows)
+        import gzip as _gz
+        _atomic(a.out / "private-tags.jsonl.gz", _gz.compress(side.encode("utf-8"), mtime=0))
+        for r in rows:
+            if r["public"]:
+                r["tags"] = [x for x in r["tags"] if x in PUBLIC_TAGS]
     counts: Counter = Counter()
     manifest: dict[str, Any] = {source_gate.FIELD: checked, "version": a.version, "shards": {}, "rows": {}}
+    if gate_summary is not None:
+        manifest["training_gate"] = gate_summary
+        manifest[source_gate.FIELD] = training_gate.record_source_check(a.out, gate_summary)
     for part in ("public", "internal"):
         sel = [r for r in rows if r["public"] == (part == "public")]
         manifest["rows"][part] = len(sel)
