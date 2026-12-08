@@ -2,6 +2,7 @@ import hashlib
 import json
 import os
 import runpy
+import subprocess
 from pathlib import Path
 
 import pytest
@@ -10,7 +11,7 @@ from htext.linepairs.rebuild import rebuild_shard, sha
 from htext.linepairs.train_release import row_with_tags, unit
 from htext.pby.build import build
 from htext.public_guard import FORBIDDEN_NAME
-from htext.training_gate import EVAL_COMMIT, GateResult, TrainingGateError, _read_ledgers
+from htext.training_gate import EVAL_COMMIT, GateResult, TrainingGateError, _read_ledgers, current_rights_blob
 from tests.test_build import _config
 
 
@@ -32,7 +33,7 @@ def _receipt(root: Path):
     record = {
         "schema": "heocr.clean.exact_clean.v1", "split": "train", "mode": "lines", "units_sha256": "pin",
         "retained": 1, "dropped": 1, "units": 2, "heldout_images_opened": 0, "verdict": "HOLD",
-        "rights_hold": {"restricted_eval_commit": EVAL_COMMIT, "git_blob": "a" * 40},
+        "rights_hold": {"restricted_eval_commit": "b" * 40, "git_blob": "a" * 40},
         "ordered_ledgers": sums,
     }
     (root / "clean.json").write_text(json.dumps(record))
@@ -41,15 +42,41 @@ def _receipt(root: Path):
 
 def test_only_verified_keep_ids_and_generic_tags_leave_the_gate(tmp_path):
     ids = _receipt(tmp_path)
-    result = _read_ledgers(tmp_path, ids, "pin")
+    result = _read_ledgers(tmp_path, ids, "pin", "a" * 40)
     assert result.kept == {"retained-a": ("eval_reservation", "eval_text_overlap")}
     assert result.summary["dropped"] == 1
     assert "invented" not in json.dumps(result.summary)
+    with pytest.raises(TrainingGateError, match="rights hold"):
+        _read_ledgers(tmp_path, ids, "pin", "c" * 40)
     with pytest.raises(TrainingGateError, match="submitted"):
-        _read_ledgers(tmp_path, list(reversed(ids)), "pin")
+        _read_ledgers(tmp_path, list(reversed(ids)), "pin", "a" * 40)
     (tmp_path / "drop.jsonl").write_text("")
     with pytest.raises(TrainingGateError, match="digest"):
-        _read_ledgers(tmp_path, ids, "pin")
+        _read_ledgers(tmp_path, ids, "pin", "a" * 40)
+
+
+def test_rights_blob_comes_from_the_latest_list_on_main(tmp_path):
+    def git(*args):
+        return subprocess.check_output(
+            ["git", "-C", str(tmp_path), "-c", "user.name=Test", "-c", "user.email=test@example.org", *args],
+            text=True,
+        ).strip()
+
+    git("init", "--quiet")
+    directory = tmp_path / "rights_holds"
+    directory.mkdir()
+    (directory / "rights_hold_v2.json").write_text("[]")
+    (directory / "rights_hold_v10.json").write_text("[1]")
+    git("add", "rights_holds")
+    git("commit", "--quiet", "-m", "invented rights lists")
+    git("update-ref", "refs/remotes/origin/main", "HEAD")
+    expected = git("rev-parse", "HEAD:rights_holds/rights_hold_v10.json")
+    (directory / "rights_hold_v20.json").write_text("[2]")
+    git("add", "rights_holds")
+    git("commit", "--quiet", "-m", "local list only")
+    assert current_rights_blob(tmp_path) == expected
+    git("update-ref", "refs/remotes/origin/main", "HEAD")
+    assert current_rights_blob(tmp_path) == git("rev-parse", "HEAD:rights_holds/rights_hold_v20.json")
 
 
 def test_release_guards_refuse_private_ledgers():
@@ -86,7 +113,8 @@ def test_line_pair_carries_identity_without_exporting_private_tags():
 
     row = {"id": "invented-1", "text": "דוגמה", "scan_url": "https://archive.org/download/example/file.pdf",
            "scan_page": 8, "scan_digest": "a" * 64, "image_sha256": "b" * 64, "transcription_id": "pby:123",
-           "tags": ["book_level", "region:rashi", "model:heb_rashi", "eval_reservation:pby:private"]}
+           "tags": ["book_level", "region:rashi", "model:heb_rashi", "eval_reservation:pby:private",
+                    "eval_source_overlap"]}
     item = unit(row)
     assert item["source"]["source_id"] == "example"
     assert item["source"]["scan_id"] == "example"

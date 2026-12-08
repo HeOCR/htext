@@ -36,10 +36,11 @@ htext pby build --dump dumps/pby --output out/pby-v3.3 --corpus-version v3.3 \
   --train-gate-repo "$EVAL_CHECKOUT" --train-gate-private private/pby-v3.3
 ```
 
-The build reads no network. Use a restricted-eval checkout whose HEAD and
-`origin/main` are at `12d8b9ecec5eaa1af8e0fc7b2990537760a986a3`. The gate reads
-the rights hold list at that revision and writes its ledgers in the private
-directory. Give eval the staged build for independent verification before publication.
+The build reads no network. Fetch restricted-eval's current `origin/main` and
+check out gate revision `12d8b9ecec5eaa1af8e0fc7b2990537760a986a3`. The gate
+reads the rights hold list from `origin/main`. The build verifies the list's
+Git blob and keeps the ledgers in the private directory. Give eval the staged
+build for independent verification before publication.
 
 Defaults include `--as-of 2026`, `--seed 15`,
 `--niqqud-threshold 0.5`, `--corpus-version v2` (the published `v3` passes `v3`), no per-work cap
