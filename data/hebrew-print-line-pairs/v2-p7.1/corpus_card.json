@@ -3,11 +3,19 @@
   "name": "Hebrew print line pairs",
   "corpus": "hebrew-print-line-pairs",
   "corpus_version": "v2-p7.1",
+  "withdrawn": {
+    "date": "2026-12-08",
+    "reason": "The training gate found 859 matching test inputs.",
+    "superseded_by": "v2-p7.2",
+    "assets": "Hugging Face tag and Parquet objects removed; Zenodo files restricted.",
+    "huggingface": "https://huggingface.co/datasets/HeOCR/hebrew-print-line-pairs/tree/v2-p7.2",
+    "zenodo_doi": "10.5281/zenodo.24981992"
+  },
   "htext_release": "by-sa",
   "source_licence": "CC BY-SA 4.0",
   "credit": {
     "text": "Project Ben-Yehuda volunteers (text); Internet Archive and holding libraries (scans); line-pairing method by Rivok Labs; HeOCR book-level aligner",
-    "url": "https://huggingface.co/datasets/HeOCR/hebrew-print-line-pairs/blob/70ebb7114c3513e162559a674485cc0a0a0a12b5/README.md"
+    "url": "https://huggingface.co/datasets/HeOCR/hebrew-print-line-pairs/blob/v2-p7.2/README.md"
   },
   "text_quality": "transcription",
   "kind": "image_text_line_pairs",

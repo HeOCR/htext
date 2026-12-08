@@ -80,10 +80,16 @@ HeOCR keeps a private, checksum-verified backup.
 
 **Withdrawal after a rights re-check, 2026-12-03.** A few works from Project
 Ben-Yehuda did not belong in an open release, or their rights could not be shown.
-PBY v3.2, the merged CC0 release v1.1 and the line pairs v2-p7.1 leave them out.
 PBY v1.1, v2.1 and v3.1, the merged CC0 release v1 and the line pairs v2-p1 to
-v2-p7 are withdrawn, and their Zenodo records are tombstones. Their cards stay
-here as a historical record. Please use the new versions.
+v2-p7 were withdrawn. Their Zenodo records are tombstones, and their cards stay
+here as a historical record. The downloads above link to the current releases.
+
+**Line-pair withdrawal, 2026-12-08.** Hebrew print line pairs v2-p7.1 was
+withdrawn after the training gate found 859 matching test inputs. Hugging
+Face removed the old tag and its data objects. Zenodo restricted the files
+and retained the citation. Use
+[v2-p7.2 on Hugging Face](https://huggingface.co/datasets/HeOCR/hebrew-print-line-pairs/tree/v2-p7.2)
+or [Zenodo](https://doi.org/10.5281/zenodo.24981992).
 
 ## Plan
 
