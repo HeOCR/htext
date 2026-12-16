@@ -112,6 +112,16 @@ Rights are computed per work against `as_of`:
   (`anonymous_published_after:<cutoff>`, `death_year_unknown_published_after:<cutoff>`).
   Builds before v3.4 used `anonymous_unresolved` and `creator_death_year_unknown`
   as exclusions; the code keeps them only for rows without PBY's flag or a year.
+- **Later editions (owner ruling, since v3.5):** a work held out only by the
+  year of a later edition is released when it is listed in
+  [`data/pby/rights_rulings/later_edition_release_v1.json`](../data/pby/rights_rulings/later_edition_release_v1.json)
+  (`anonymous_later_edition_released`, `death_year_unknown_later_edition_released`;
+  the rights row carries `later_edition_released: true`). heocr-lead ruled on
+  2026-12-16 (Shay) that a later edition's editorial or pointing layer creates
+  no rights htext honours; each listed work was checked by hand: every author
+  and translator died before 1956, and no later translator or editor added text
+  that ends up in the lines. A creator in term still keeps the work out, and a
+  sourced first-publication year after the cutoff is never released this way.
 - **Rights holds:** htext applies one hold list, the current version only, from
   [`data/rights_hold/`](../data/rights_hold/) (v12: 7 PBY works, copied by id
   from HeOCR's evaluation). Older versions are never unioned in. The PBY build

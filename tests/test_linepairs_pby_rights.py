@@ -34,6 +34,9 @@ def index_path(tmp_path):
          "source_edition_year": 1959},
         {"pby_work_id": 10, "authors": [_person("I", 1900)], "translators": [_person("J", None)], "pby_public_domain": True},
         {"pby_work_id": 11, "authors": [_person("אלמוני/ת", None)], "translators": [_person("K", 1962)], "pby_public_domain": True},
+        # Lead ruling 2026-12-16: a later edition's year alone no longer keeps a checked work out.
+        {"pby_work_id": 12, "authors": [_person("אלמוני/ת", None)], "translators": [_person("M", 1943)],
+         "pby_public_domain": True, "source_edition_year": 1968, "later_edition_released": True},
         {"pby_work_id": 60226, "authors": [_person("L", 1900)], "translators": [], "pby_public_domain": True},
     ]
     path = tmp_path / "index.jsonl.gz"
@@ -46,7 +49,7 @@ def _pair(work, **transcription):
     return {"id": f"scan:pby:{work}", "transcription": {"id": f"pby:{work}", "url": DUMP.format(work), **transcription}}
 
 
-@pytest.mark.parametrize("work", [1, 6, 7, 8, 10])
+@pytest.mark.parametrize("work", [1, 6, 7, 8, 10, 12])
 def test_a_work_whose_creators_are_all_out_of_term_passes(index_path, work):
     pby_rights.check([_pair(work)], index_path=index_path, as_of=2026)
 

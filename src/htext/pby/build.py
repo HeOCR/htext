@@ -21,6 +21,7 @@ from htext.reservations import Reservations
 from htext import rights_hold
 from htext.training_gate import TrainingGate, record_source_check
 from htext.pby import PBY_ATTRIBUTION, PBY_CREDIT, PBY_DUMP_COMMIT, PBY_DUMP_VERSION, PBY_LICENCE, PBY_REPOSITORY, PBY_URL
+from htext.pby import rulings
 from htext.pby.catalogue import Work, read_catalogue
 from htext.pby.rights import RIGHTS_SCHEMA, Creators, rights_record
 from htext.pby.text import (
@@ -77,6 +78,12 @@ class BuildConfig:
     training_gate: TrainingGate | None = None
     # htext's copy of the current rights hold list (htext.rights_hold); None applies none (tests only).
     rights_hold: Path | None = rights_hold.DEFAULT_PATH
+    # Owner rulings: works whose only bar was a later edition's year (htext.pby.rulings); None applies none.
+    rulings: Path | None = rulings.DEFAULT_PATH
+    # A delta build: only these catalogue works are read and gated; None reads them all.
+    only_works: frozenset[int] | None = None
+    # Lines files of earlier releases: a line whose plain form is in one of them is dropped.
+    dedup_against: Sequence[Path] = ()
     as_of: int = 2026
     seed: int = 15
     niqqud_threshold: float = DEFAULT_NIQQUD_THRESHOLD
@@ -284,6 +291,25 @@ def _write_jsonl_gz(path: Path, rows: Iterable[dict[str, Any]], *, compact: bool
             handle.write((json.dumps(row, ensure_ascii=False, sort_keys=True, separators=separators) + "\n").encode("utf-8"))
 
 
+def _line_key(text: str) -> str:
+    return nfc(strip_marks(text))
+
+
+def _drop_released(corpus: list["CorpusLine"], paths: Sequence[Path], stats: Counter) -> list["CorpusLine"]:
+    """Drop lines already released: the files are streamed against this build's (small) set of keys."""
+    keys = {_line_key(line.text) for line in corpus}
+    found: set[str] = set()
+    for path in paths:
+        with Path(path).open(encoding="utf-8") as stream:
+            for raw in stream:
+                key = _line_key(raw.rstrip("\n"))
+                if key in keys:
+                    found.add(key)
+    kept = [line for line in corpus if _line_key(line.text) not in found]
+    stats["segments_dropped:in_other_htext_release"] += len(corpus) - len(kept)
+    return kept
+
+
 def corpus_file_name(variant: str, subset: str, version: str = "v1") -> str:
     return f"pby_lines_{variant}_{subset}_{version}.txt"
 
@@ -303,10 +329,17 @@ def training_units(dump: Path, works: Iterable[Work]) -> Iterable[dict]:
 def build(config: BuildConfig, *, progress: Callable[[str], None] | None = None) -> dict[str, Any]:
     config.output.mkdir(parents=True, exist_ok=True)
     works = read_catalogue(config.dump / "pseudocatalogue.csv")
+    if config.only_works is not None:
+        missing = config.only_works - {work.work_id for work in works}
+        if missing:
+            raise ValueError(f"only_works not in the catalogue: {sorted(missing)}")
+        works = [work for work in works if work.work_id in config.only_works]
     creators = Creators.load(config.creators)
+    released = rulings.later_edition_works(config.rulings) if config.rulings is not None else frozenset()
     protected = Protected.load(config.leakage_fixtures) if config.training_gate is None else Protected()
     reservations = Reservations.load(config.reservations)
-    records = {work.work_id: rights_record(work, creators, as_of=config.as_of) for work in works}
+    records = {work.work_id: rights_record(work, creators, as_of=config.as_of, later_edition_released=released)
+               for work in works}
     # Decision 0022: every entry carries its licence, release and credit; the
     # guard admits only htext-cc0 entries into this build.
     fields = release_fields(source_licence=PBY_LICENCE, credit=Credit(PBY_CREDIT, PBY_URL))
@@ -348,6 +381,9 @@ def build(config: BuildConfig, *, progress: Callable[[str], None] | None = None)
         corpus.extend(lines)
         if progress and number % 2000 == 0:
             progress(f"{number}/{len(works)} works, {len(corpus)} lines")
+
+    if config.dedup_against:
+        corpus = _drop_released(corpus, config.dedup_against, stats)
 
     output = config.output
     files: dict[str, dict[str, Any]] = {}
@@ -477,6 +513,13 @@ def _card(
                  "works": len(rights_hold.held_pby_works(config.rights_hold))}
                 if config.rights_hold is not None else None
             ),
+            "rulings": (
+                {"file": config.rulings.name, "sha256": _sha256_file(config.rulings),
+                 "later_edition_released": sorted(rulings.later_edition_works(config.rulings))}
+                if config.rulings is not None else None
+            ),
+            "only_works": sorted(config.only_works) if config.only_works is not None else None,
+            "dedup_against": [{"file": Path(path).name, "sha256": _sha256_file(Path(path))} for path in config.dedup_against],
             "fit_check": config.fit_provenance if config.fit is not None else {"ran": False},
         },
         "corpus_version": config.corpus_version,

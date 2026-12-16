@@ -165,3 +165,32 @@ def test_manual_row_fills_a_wikidata_item_without_a_death_year():
     assert creators.resolve(Creator("סופר", "Q3"))["death_year"] == 1956
     # Without a manual row, Q4 stays unknown.
     assert _creators().resolve(Creator("סופר", "Q4"))["death_year"] is None
+
+
+def test_a_later_edition_ruling_releases_only_a_later_edition_year():
+    # heocr-lead 2026-12-16 (Shay): a later edition's editorial or pointing layer creates no rights htext honours.
+    assert israel_status(_rows(None, 1943), ["אלמוני/ת", "t"], as_of=2026, publication_year=1968,
+                         pby_public_domain=True, later_edition_released=True) == (True, "anonymous_later_edition_released")
+    assert israel_status(_rows(None), ["x"], as_of=2026, publication_year=1956, later_edition_released=True) == (
+        True, "death_year_unknown_later_edition_released")
+    # The death-year rule still comes first: a creator in term keeps the work out whatever the ruling says.
+    assert israel_status(_rows(None, 1956), ["אלמוני/ת", "t"], as_of=2026, publication_year=1968,
+                         later_edition_released=True) == (False, "creator_in_term")
+    # A work not under the ruling is unchanged.
+    assert israel_status(_rows(None), ["אלמוני/ת"], as_of=2026, publication_year=1968, pby_public_domain=True) == (
+        False, "anonymous_published_after:1955")
+
+
+def test_rights_record_applies_the_ruling_to_listed_works_only():
+    work = _work([Creator("אלמוני/ת", None)], [Creator("t", "Q1")], edition='תל אביב: דביר, תשכ"ח')
+    record = rights_record(work, _creators(), as_of=2026)
+    assert (record["pd_israel"], record["pd_israel_basis"]) == (False, "anonymous_published_after:1955")
+    assert "later_edition_released" not in record
+    record = rights_record(work, _creators(), as_of=2026, later_edition_released=frozenset({1}))
+    assert (record["pd_israel"], record["pd_israel_basis"]) == (True, "anonymous_later_edition_released")
+    assert record["later_edition_released"] is True
+    assert rights_record(work, _creators(), as_of=2026, later_edition_released=frozenset({2}))["pd_israel"] is False
+    # A translator in term is never released by the ruling.
+    in_term = _work([Creator("אלמוני/ת", None)], [Creator("t", "Q3")], edition='תשכ"ח')
+    record = rights_record(in_term, _creators(), as_of=2026, later_edition_released=frozenset({1}))
+    assert (record["pd_israel"], record["pd_israel_basis"]) == (False, "creator_in_term")

@@ -167,6 +167,7 @@ def israel_status(
     as_of: int,
     publication_year: int | None = None,
     pby_public_domain: bool = False,
+    later_edition_released: bool = False,
 ) -> tuple[bool, str]:
     """``(pd_israel, basis)`` for one work.
 
@@ -184,6 +185,10 @@ def israel_status(
         return True, f"all_creators_died_by:{cutoff}"
     kind = "anonymous" if anonymous else "death_year_unknown"
     if publication_year is not None and publication_year > cutoff:
+        if later_edition_released:
+            # Lead ruling 2026-12-16 (Shay): the year is only a later edition's, whose editorial or pointing layer
+            # creates no rights htext honours; the work was checked by hand (data/pby/rights_rulings/).
+            return True, f"{kind}_later_edition_released"
         return False, f"{kind}_published_after:{cutoff}"
     if pby_public_domain:
         return True, f"{kind}_pby_public_domain"
@@ -211,7 +216,9 @@ def us_status(
     return "unknown", "unknown"
 
 
-def rights_record(work: Work, creators: Creators, *, as_of: int) -> dict[str, Any]:
+def rights_record(
+    work: Work, creators: Creators, *, as_of: int, later_edition_released: frozenset[int] = frozenset()
+) -> dict[str, Any]:
     authors = [creators.resolve(creator) for creator in work.authors]
     translators = [creators.resolve(creator) for creator in work.translators]
     everyone = authors + translators
@@ -224,6 +231,8 @@ def rights_record(work: Work, creators: Creators, *, as_of: int) -> dict[str, An
         as_of=as_of,
         publication_year=first_publication_year if first_publication_year is not None else edition_year,
         pby_public_domain=True,  # every catalogue row is in the public_domain_dump
+        # Only a later edition's year can be released this way, never a sourced first publication.
+        later_edition_released=first_publication_year is None and work.work_id in later_edition_released,
     )
     pd_us, pd_us_basis = us_status(
         first_publication_year=first_publication_year, edition_year=edition_year, creators=everyone, as_of=as_of
@@ -243,6 +252,7 @@ def rights_record(work: Work, creators: Creators, *, as_of: int) -> dict[str, An
         "first_publication_year_source": None,
         "pd_israel": pd_israel,
         "pd_israel_basis": pd_israel_basis,
+        **({"later_edition_released": True} if pd_israel_basis.endswith("_later_edition_released") else {}),
         "pd_us": pd_us,
         "pd_us_basis": pd_us_basis,
         "pby_public_domain": True,

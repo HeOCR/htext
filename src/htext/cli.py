@@ -7,6 +7,7 @@ import sys
 from pathlib import Path
 
 from htext import source_gate, training_gate
+from htext.pby import rulings as pby_rulings
 from htext.pby.build import DEFAULT_CORPUS_VERSION, DEFAULT_GENRES, DEFAULT_MAX_LINES_PER_WORK, BuildConfig, build
 from htext.pby.text import DEFAULT_NIQQUD_THRESHOLD
 
@@ -86,6 +87,9 @@ def _build(args: argparse.Namespace) -> int:
         fit=fit,
         allow_maqaf=allow_maqaf,
         fit_provenance=provenance,
+        rulings=args.rulings,
+        only_works=frozenset(int(value) for value in args.only_works.split(",")) if args.only_works else None,
+        dedup_against=tuple(args.dedup_against),
     )
     card = build(config, progress=lambda message: print(message, file=sys.stderr))
     for name, info in card["files"].items():
@@ -333,6 +337,16 @@ def main(argv: list[str] | None = None) -> int:
     build_parser.add_argument("--length-profile", type=Path, default=None, help="text file whose line lengths are the target profile (default: hocrsyngen S10b train)")
     build_parser.add_argument("--hocrsyngen-commit", default=None, help="record this hocrsyngen commit when pip did not record one")
     build_parser.add_argument("--no-fit-check", action="store_true", help="skip the hocrsyngen no-loss wrap check (the card records it)")
+    build_parser.add_argument(
+        "--only-works", default=None,
+        help="comma-separated PBY work ids: a delta build reads and gates only these works",
+    )
+    build_parser.add_argument(
+        "--dedup-against", type=Path, action="append", default=[],
+        help="lines file of an earlier release; its lines are dropped from this build (repeatable)",
+    )
+    build_parser.add_argument("--rulings", type=Path, default=pby_rulings.DEFAULT_PATH,
+                              help="owner rulings on single works (default %(default)s)")
     build_parser.set_defaults(handler=_build)
 
     laws = commands.add_parser("knesset-laws", help="Knesset laws as published (K1-8)")
