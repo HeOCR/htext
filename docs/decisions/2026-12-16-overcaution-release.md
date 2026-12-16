@@ -37,14 +37,13 @@ pby-v3.2 removed 26 works. Now:
 
 - **Restored:** the 8 Midnik works that eval lifted in rights hold v12 (3826, 4145, 4469, 4793, 5169, 5489, 5811,
   6133). Eliyahu Midnik died in 1904.
-- **Restored:** the 15 works whose Ben-Yehuda pages "could not be opened" (466, 4823, 4913, 23747-23752, 41704, 42097,
-  58780-58782, 59338).
+- **Already back:** the 15 works whose Ben-Yehuda pages "could not be opened" (466, 4823, 4913, 23747-23752, 41704,
+  42097, 58780-58782, 59338). pby-v3.3 had already restored them, and they stay in pby-v3.4.
   - Re-fetched 2026-12-16: all 15 pages now return HTTP 404 at benyehuda.org. Known works (6525, 3826, 61511) return
     200 from the same client.
   - They are in PBY's 2026-03 `public_domain_dump`, and every creator died by 1955: Immanuel of Rome 1336, Shalom
     Streit 1946, Menachem Ussishkin 1944, Shemaryah Ikriti 1352, Immanuel Frances 1710, Castiglioni 1911, Aharon
-    Libushitzky 1942.
-  - They pass the normal rule and are admitted.
+    Libushitzky 1942. They pass the normal rule.
 - **Still out:** 3 works (6525, 61319, 61511), which rights hold v12 keeps.
 
 ## 3. Rights holds: v12 only
@@ -97,6 +96,22 @@ These rules are fixed before any run; see the corpus card when staged.
 - **QA:** 30 random lines per tier, fresh seed, by eye against the image, passing at no more than 1 wrong in 30. If B
   fails, only A ships. Every row gets a `label_tier`.
 - **Parked:** outputs stay staged and unmerged until Shay reviews them.
+
+Result, 2026-12-16 (reader v1.0, 2,522 marked rows from p1, p3 and p4):
+
+- **Tiers:** A has 122 rows (113 rafe/meteg-only rows plus 9 pointed ones), B v2 has 13, and 2,387 were dropped. Most
+  drops are omissions: on sparsely pointed lines the reader writes no marks at all, so 1,942 reference marks could be
+  neither confirmed nor refuted.
+- **QA, tier A** (seed f973f9b15ab97612): fails. At least 5 of 30 rows lack marks that the print has, mostly Yiddish
+  komets- and pasekh-alef and one pointed word. The reader's agreement on "no mark" is no evidence.
+- **QA, tier B v2** (all 13): fails. One row lacks a patah the print has, and two are too blurred to confirm.
+- **Original by-eye check** (30 random rows with marks, seed 453df939bef8fb4e, pass at no more than 1 wrong in 30):
+  fails, with at least 5 rows carrying marks the print lacks. The causes:
+  - The PBY label follows a more fully pointed edition, adding dagesh, holam and shuruk.
+  - The label's wording or spelling differs from the scanned printing.
+  - Some marks the print has are missing from the label.
+- **Outcome:** no pointed line-pair release is staged, and these rows stay out of the pointed set.
+- **p5:** its 1,320 held rows were not checked. Their crops were never kept, and R2 holds boxes and texts only.
 
 ## Other findings
 

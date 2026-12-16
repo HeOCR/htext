@@ -685,6 +685,25 @@
       "zenodo": {
         "doi": "10.5281/zenodo.24981932"
       }
+    },
+    {
+      "corpus": "pby",
+      "version": "v3.4",
+      "card": "data/pby/v3.4/corpus_card.json",
+      "release_tag": "pby-v3.4",
+      "supersedes": "pby-v3.3",
+      "htext_release": "cc0",
+      "source_licence": "Public Domain",
+      "text_quality": "transcription",
+      "credit": {
+        "text": "Project Ben-Yehuda volunteers",
+        "url": "https://benyehuda.org"
+      },
+      "huggingface": "HeOCR/htext-pby",
+      "huggingface_revision": "f29f243b9d75d882f7155aa782d1f953e726743c",
+      "zenodo": {
+        "doi": "10.5281/zenodo.25306795"
+      }
     }
   ]
 }
