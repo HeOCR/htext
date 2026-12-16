@@ -18,6 +18,7 @@ from htext.leakage import Protected, sha256_text
 from htext import source_gate
 from htext.release import Credit, ReleaseGuard, release_fields
 from htext.reservations import Reservations
+from htext import rights_hold
 from htext.training_gate import TrainingGate, record_source_check
 from htext.pby import PBY_ATTRIBUTION, PBY_CREDIT, PBY_DUMP_COMMIT, PBY_DUMP_VERSION, PBY_LICENCE, PBY_REPOSITORY, PBY_URL
 from htext.pby.catalogue import Work, read_catalogue
@@ -74,6 +75,8 @@ class BuildConfig:
     # Optional local exposure tags. An official build uses training_gate.
     reservations: Sequence[Path] = ()
     training_gate: TrainingGate | None = None
+    # htext's copy of the current rights hold list (htext.rights_hold); None applies none (tests only).
+    rights_hold: Path | None = rights_hold.DEFAULT_PATH
     as_of: int = 2026
     seed: int = 15
     niqqud_threshold: float = DEFAULT_NIQQUD_THRESHOLD
@@ -317,11 +320,15 @@ def build(config: BuildConfig, *, progress: Callable[[str], None] | None = None)
     corpus: list[CorpusLine] = []
     genres = set(config.genres)
     gate = config.training_gate.run(training_units(config.dump, works)) if config.training_gate else None
+    held = rights_hold.held_pby_works(config.rights_hold) if config.rights_hold is not None else frozenset()
     tags_by_work: dict[int, tuple[str, ...]] = {}
     for number, work in enumerate(works, 1):
         record = records[work.work_id]
         if gate is not None and f"pby:{work.work_id}" not in gate.kept:
             stats["works_skipped:train_gate"] += 1
+            continue
+        if work.work_id in held:
+            stats["works_skipped:rights_hold"] += 1
             continue
         tags = set(reservations.tags("pby", work.work_id))
         if gate is not None:
@@ -465,6 +472,11 @@ def _card(
             "leakage_fixtures": Protected.load(config.leakage_fixtures).sources if config.training_gate is None else [],
             "eval_reservations": Reservations.load(config.reservations).card(),
             "length_profile_source": config.length_profile_source,
+            "rights_hold": (
+                {"version": rights_hold.version(config.rights_hold), "sha256": _sha256_file(config.rights_hold),
+                 "works": len(rights_hold.held_pby_works(config.rights_hold))}
+                if config.rights_hold is not None else None
+            ),
             "fit_check": config.fit_provenance if config.fit is not None else {"ran": False},
         },
         "corpus_version": config.corpus_version,

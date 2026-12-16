@@ -37,7 +37,7 @@ htext pby build --dump dumps/pby --output out/pby-v3.3 --corpus-version v3.3 \
 ```
 
 The build reads no network. Fetch restricted-eval's current `origin/main` and
-check out gate revision `12d8b9ecec5eaa1af8e0fc7b2990537760a986a3` or a
+check out gate revision `e4db8d87e2b8340ecbcc2640f31b8dc9dbd21560` or a
 descendant. The gate reads the latest version of the rights hold list from
 `origin/main`, even if the gate checkout is older. The build verifies the
 list's Git blob and keeps the ledgers in the private directory. Give eval the
@@ -96,8 +96,28 @@ filtering. The line index still records `subset` for every line.
 Rights are computed per work against `as_of`:
 
 - **`pd_israel`:** every author and every translator has a sourced death year
-  of `as_of − 71` or earlier. Otherwise the basis is `creator_in_term`,
-  `anonymous_unresolved` (`אלמוני/ת`) or `creator_death_year_unknown`.
+  of `as_of − 71` or earlier (`all_creators_died_by:<cutoff>`). A creator with a
+  known death year after the cutoff always keeps the work out
+  (`creator_in_term`). Since the Shay 2026-12-16 over-caution release
+  (`overcaution-1216.json`, see
+  [the decision note](decisions/2026-12-16-overcaution-release.md)), an
+  anonymous work (`אלמוני/ת`, or no creator) or a work with a creator whose
+  death year is unknown is public domain when it is in PBY's own
+  `public_domain_dump` (`pby_public_domain`, true for every catalogue row) or
+  was published by the cutoff (anonymous works: 70 years from publication).
+  Bases: `anonymous_pby_public_domain`, `death_year_unknown_pby_public_domain`,
+  `anonymous_published_by:<cutoff>`, `death_year_unknown_published_by:<cutoff>`.
+  A known publication year after the cutoff (the first-publication year, or else
+  the year of the edition PBY transcribed) keeps it out
+  (`anonymous_published_after:<cutoff>`, `death_year_unknown_published_after:<cutoff>`).
+  Builds before v3.4 used `anonymous_unresolved` and `creator_death_year_unknown`
+  as exclusions; the code keeps them only for rows without PBY's flag or a year.
+- **Rights holds:** htext applies one hold list, the current version only, from
+  [`data/rights_hold/`](../data/rights_hold/) (v12: 7 PBY works, copied by id
+  from HeOCR's evaluation). Older versions are never unioned in. The PBY build
+  skips held works (`works_skipped:rights_hold`) and line pairs refuse them
+  (`rights_hold`); official builds also run the training gate, which reads the
+  same current version.
 - **`pd_us`:** `true` when the year of the edition PBY transcribed is before
   `as_of − 95`. That year is an upper bound on first publication. Otherwise
   `pd_us` is `"unknown"`. No first-publication years are sourced yet, so
@@ -107,7 +127,8 @@ Rights are computed per work against `as_of`:
   500 and up. `ת"א` (Tel Aviv) and other short abbreviations are not years.
   The latest year in a note is used.
 - **PBY's own flag:** `pby_public_domain` is true for every row, with the
-  dump LICENSE as its basis. It never sets `pd_israel` on its own.
+  dump LICENSE as its basis. Since v3.4 it clears anonymous and unknown-death
+  works (above); it never overrides a creator in term or a later publication.
 
 - **Release fields** (decision 0022, from builds after `v1`): every rights
   row also carries `source_licence: "Public Domain"`, `htext_release: "cc0"`,

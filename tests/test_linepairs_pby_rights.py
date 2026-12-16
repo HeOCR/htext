@@ -26,6 +26,15 @@ def index_path(tmp_path):
         {"pby_work_id": 4, "authors": [_person("E", None)], "translators": []},
         {"pby_work_id": 5, "authors": [], "translators": []},
         {"pby_work_id": 6, "authors": [_person("F", 1955)], "translators": []},
+        # Rows as the committed index writes them: every work is in PBY's public_domain_dump.
+        {"pby_work_id": 7, "authors": [_person("אלמוני/ת", None)], "translators": [], "pby_public_domain": True},
+        {"pby_work_id": 8, "authors": [_person("G", None)], "translators": [], "pby_public_domain": True,
+         "source_edition_year": 1899},
+        {"pby_work_id": 9, "authors": [_person("H", None)], "translators": [], "pby_public_domain": True,
+         "source_edition_year": 1959},
+        {"pby_work_id": 10, "authors": [_person("I", 1900)], "translators": [_person("J", None)], "pby_public_domain": True},
+        {"pby_work_id": 11, "authors": [_person("אלמוני/ת", None)], "translators": [_person("K", 1962)], "pby_public_domain": True},
+        {"pby_work_id": 60226, "authors": [_person("L", 1900)], "translators": [], "pby_public_domain": True},
     ]
     path = tmp_path / "index.jsonl.gz"
     with gzip.open(path, "wt", encoding="utf-8") as handle:
@@ -37,7 +46,7 @@ def _pair(work, **transcription):
     return {"id": f"scan:pby:{work}", "transcription": {"id": f"pby:{work}", "url": DUMP.format(work), **transcription}}
 
 
-@pytest.mark.parametrize("work", [1, 6])
+@pytest.mark.parametrize("work", [1, 6, 7, 8, 10])
 def test_a_work_whose_creators_are_all_out_of_term_passes(index_path, work):
     pby_rights.check([_pair(work)], index_path=index_path, as_of=2026)
 
@@ -49,6 +58,9 @@ def test_a_work_whose_creators_are_all_out_of_term_passes(index_path, work):
         (3, "creator_in_term"),
         (4, "creator_death_year_unknown"),
         (5, "anonymous_unresolved"),
+        (9, "death_year_unknown_published_after:1955"),
+        (11, "creator_in_term"),
+        (60226, "rights_hold"),
         (99, "work_not_in_rights_index"),
     ],
 )
