@@ -1,0 +1,28 @@
+{
+  "schema": "htext_pby_later_edition_release.v1",
+  "ruling": "heocr-lead 2026-12-16 (Shay): release each work held only because its edition is dated after 1955 when every author and translator died before 1956. A later edition's editorial or pointing layer creates no rights htext honours. Keep out any work where a living or post-1955 translator or editor contributed actual text (a translation, added prose, notes that end up in the lines).",
+  "checked": "2026-12-16 against projectbenyehuda/public_domain_dump 5e4277fe (txt/), benyehuda.org and Wikidata. Footnote lines (marked with the footnote return sign) never enter htext lines: htext.pby.text.line_rejection drops them.",
+  "released": [
+    {"pby_work_id": 3803, "title": "מן האדה האיסלנדית", "edition": "שירי שאול טשרניחובסקי, דביר 1968",
+     "creators": "anonymous Old Norse poets (9th-13th c.); translator Shaul Tchernichovsky (d. 1943, Q521410)",
+     "evidence": "Text is Tchernichovsky's translation with his preface on the Edda and its metre; the same preface appears, re-spelled, in the independent Am Oved 1992 edition (work 5590), so it is the translator's, not an editor's. 21 footnotes are dropped by the builder. No editor credit or editor text in the lines."},
+    {"pby_work_id": 5590, "title": "מן האדה האיסלנדית", "edition": "כתבי שאול טשרניחובסקי כרך ה', עם עובד 1992",
+     "creators": "anonymous Old Norse poets; translator Shaul Tchernichovsky (d. 1943)",
+     "evidence": "Same translation and translator's preface as work 3803 (Dvir 1968); the 1992 edition modernised spelling only (an editing layer). No footnotes, no editor text."},
+    {"pby_work_id": 6728, "title": "טרובדור", "edition": "רחל: שירים מכתבים רשימות, בעריכת אורי מילשטיין, זמורה ביתן 1985",
+     "creators": "anonymous Russian ballad; translator Rachel Bluwstein (d. 1931, Q241180)",
+     "evidence": "The file holds the poem and its subtitle 'בלדה רוסית' only; no editor notes or prose. The editor (Uri Milstein) contributed selection and editing, not text in the lines."},
+    {"pby_work_id": 8062, "title": "עלילות גלגמש", "edition": "כתבי שאול טשרניחובסקי כרך ו', עם עובד 1990",
+     "creators": "anonymous Mesopotamian epic; translator Shaul Tchernichovsky (d. 1943)",
+     "evidence": "Text is Tchernichovsky's translation (first published 1924) and a glossary of names, which PBY's own note says the printed edition places after the epic; no editor credit anywhere in the text. 5 footnotes (word glosses, one PBY note) are dropped by the builder. The glossary's authorship rests on its place in the translated work, not on a second edition: reviewers may want to confirm it against the 1924 printing."}
+  ],
+  "kept_out": [
+    {"pby_work_id": 33319, "title": "אגיד חסדי האל", "edition": "השירה העברית בספרד ובפרובאנס / חיים שירמן, מוסד ביאליק 1956",
+     "creators": "Yehosef HaEzovi (13th c., Q25493679); editor Hayim Schirmann (d. 1981)",
+     "evidence": "The file opens with Schirmann's headnote in prose ('זולת לשבועות. בראשי הטורים חתומים ... המחרוזות מסתיימות כרגיל בפסוק מקראי'), which would end up in the lines. Post-1955 editor text: kept out."}
+  ],
+  "via_creators": [
+    {"pby_work_id": 5821, "title": "האם אין בעולם",
+     "evidence": "Author 'אנרי בטי' (PBY author 319, no dates on PBY) is Henry Bataille (1872-1922, Q733257), the French poet; translator Rachel (d. 1931). The death year is added to data/pby/creators.json manual, so the work passes the ordinary rule (all creators died by 1955). The file holds the poem only."}
+  ]
+}

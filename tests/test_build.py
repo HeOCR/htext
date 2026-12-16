@@ -9,7 +9,7 @@ from pathlib import Path
 
 import pytest
 
-from htext.hebrew import NIQQUD, PLAIN_CHARSET
+from htext.hebrew import NIQQUD, PLAIN_CHARSET, strip_marks
 from htext.pby.build import BuildConfig, build, corpus_file_name
 from tests.conftest import PROTECTED_LINE
 
@@ -238,3 +238,30 @@ def test_the_default_build_applies_the_committed_v12_hold_list_only(built):
     _output, card = built
     assert card["inputs"]["rights_hold"]["version"] == "v12"
     assert card["inputs"]["rights_hold"]["works"] == 7
+
+
+def test_a_delta_build_reads_only_the_named_works(mini_dump, mini_creators, mini_leakage, tmp_path):
+    output = tmp_path / "delta"
+    card = build(_config(mini_dump, mini_creators, mini_leakage, output, only_works=frozenset({2, 8})))
+    index = [json.loads(row) for row in _gz_text(output / "pby_line_index.v1.jsonl.gz").splitlines()]
+    assert {row["pby_work_id"] for row in index} == {2, 8}
+    assert card["inputs"]["only_works"] == [2, 8]
+    with pytest.raises(ValueError, match="not in the catalogue"):
+        build(_config(mini_dump, mini_creators, mini_leakage, tmp_path / "bad", only_works=frozenset({2, 99})))
+
+
+def test_lines_in_an_earlier_release_are_dropped(mini_dump, mini_creators, mini_leakage, tmp_path):
+    full_dir = tmp_path / "full"
+    build(_config(mini_dump, mini_creators, mini_leakage, full_dir, only_works=frozenset({2})))
+    earlier = _lines(full_dir / corpus_file_name("il", "niqqud"))
+    assert len(earlier) >= 2
+    # An earlier release keeps one of these lines in its plain file (marks stripped): it still matches.
+    released = tmp_path / "earlier_plain.txt"
+    released.write_text(strip_marks(earlier[0]) + "\n", encoding="utf-8")
+    output = tmp_path / "delta"
+    card = build(_config(mini_dump, mini_creators, mini_leakage, output, only_works=frozenset({2}),
+                         dedup_against=[released]))
+    kept = _lines(output / corpus_file_name("il", "niqqud"))
+    assert kept == earlier[1:]
+    assert card["pipeline"]["segments_dropped:in_other_htext_release"] == 1
+    assert card["inputs"]["dedup_against"][0]["file"] == "earlier_plain.txt"

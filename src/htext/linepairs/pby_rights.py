@@ -84,6 +84,7 @@ def failures(
             as_of=as_of,
             publication_year=year if year is not None else record.get("source_edition_year"),
             pby_public_domain=record.get("pby_public_domain") is True,
+            later_edition_released=year is None and record.get("later_edition_released") is True,
         )
         if not allowed:
             out.append((pair["id"], basis))

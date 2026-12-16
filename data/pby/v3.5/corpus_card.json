@@ -1,0 +1,291 @@
+{
+  "schema": "pby_corpus_card.v1",
+  "name": "PBY public-domain Hebrew lines",
+  "builder": {
+    "package": "htext",
+    "version": "0.1.0"
+  },
+  "attribution": "Text from Project Ben-Yehuda (https://benyehuda.org), prepared by Project Ben-Yehuda volunteers",
+  "credit": {
+    "text": "Project Ben-Yehuda volunteers",
+    "url": "https://benyehuda.org"
+  },
+  "licence": {
+    "outputs": "CC0-1.0",
+    "source": "Public domain (public_domain_dump LICENSE); PBY requests credit, which this card gives"
+  },
+  "text_rights": "third_party_public_domain",
+  "htext_release": "cc0",
+  "release": {
+    "htext_release": "cc0",
+    "release_name": "htext-cc0",
+    "release_licence": "CC0-1.0",
+    "entries_admitted": 5,
+    "source_licences": {
+      "Public Domain": 5
+    }
+  },
+  "text_quality": "transcription",
+  "schemas": {
+    "rights_index": "pby_rights_index.v1",
+    "line_index": "pby_line_index.v1"
+  },
+  "source": {
+    "repository": "projectbenyehuda/public_domain_dump",
+    "commit": "5e4277fead7b565f32cc4b352abd3565023a77d8",
+    "version": "2026-03",
+    "catalogue_rows": 6
+  },
+  "inputs": {
+    "creators_json_sha256": "1d6d3e69ddb49b0250e475fa5bf4339988d73dcd6d621cc9edf816bd7d840271",
+    "leakage_fixtures": [],
+    "eval_reservations": [],
+    "length_profile_source": "hocrsyngen texts/hebrew_lines_train_v1.txt",
+    "rights_hold": {
+      "version": "v12",
+      "sha256": "5ca4515c57ce72c28c934a36a13eeb5b223cd7b3a1d576b5edd17edc06862dbe",
+      "works": 7
+    },
+    "rulings": {
+      "file": "later_edition_release_v1.json",
+      "sha256": "e058039a7f362199f7a3386603ac5773b595acb7ac532bba8d298eeef2c83238",
+      "later_edition_released": [
+        3803,
+        5590,
+        6728,
+        8062
+      ]
+    },
+    "only_works": [
+      3803,
+      5590,
+      5821,
+      6728,
+      8062,
+      33319
+    ],
+    "dedup_against": [
+      {
+        "file": "pby_lines_il_plain_v3.4.txt",
+        "sha256": "05ac0830ddafd50cfb991d4c335ace1d13d706e501794ba7e969897876c60427"
+      },
+      {
+        "file": "pby_lines_il_niqqud_v3.4.txt",
+        "sha256": "9cbc8c5eee018703bd7773f2b2e2a3e8250b8cd0a17466102a134c4b0b413840"
+      }
+    ],
+    "fit_check": {
+      "ran": true,
+      "hocrsyngen_version": null,
+      "hocrsyngen_commit": "88c61af4c12cc4a462fc1f57a1c4027b3459366d",
+      "bodies": [
+        {
+          "template_id": "printed_letter",
+          "font_file": "Alef-Regular.ttf",
+          "size": 42,
+          "width": 968,
+          "rows_per_line": null
+        },
+        {
+          "template_id": "handwritten_note",
+          "font_file": "GveretLevin-Regular.ttf",
+          "size": 46,
+          "width": 968,
+          "rows_per_line": null
+        },
+        {
+          "template_id": "archive_card",
+          "font_file": "Alef-Regular.ttf",
+          "size": 38,
+          "width": 498,
+          "rows_per_line": 2
+        },
+        {
+          "template_id": "ledger",
+          "font_file": "Alef-Regular.ttf",
+          "size": 30,
+          "width": 206,
+          "rows_per_line": 10
+        }
+      ],
+      "maqaf_glyph_check": true
+    }
+  },
+  "corpus_version": "v3.5",
+  "parameters": {
+    "as_of": 2026,
+    "seed": 15,
+    "niqqud_threshold": 0.5,
+    "genres": [
+      "prose",
+      "article",
+      "memoir",
+      "letters",
+      "fables",
+      "poetry",
+      "reference",
+      "drama"
+    ],
+    "max_lines_per_work": null,
+    "max_line_chars": 55,
+    "maqaf_allowed": true,
+    "content_screen": {
+      "terms": 0,
+      "source": null
+    }
+  },
+  "rights": {
+    "pd_israel": {
+      "all_creators_died_by:1955": 1,
+      "anonymous_later_edition_released": 4,
+      "death_year_unknown_published_after:1955": 1
+    },
+    "pd_us": {
+      "unknown": 6
+    },
+    "source_edition_year_parsed": 6,
+    "works_in_corpus": 5,
+    "works_in_il_us": 0,
+    "creators_in_term": []
+  },
+  "files": {
+    "pby_lines_il_plain_v3.5.txt": {
+      "variant": "il",
+      "subset": "plain",
+      "lines": 110,
+      "works": 4,
+      "sha256": "516dce06dcee35bf7e3fff850469a54c3edb2b0b0b45ab319440705a5dc576de",
+      "bytes": 6168,
+      "length_profile": {
+        "lines": 110,
+        "max_chars": 55,
+        "median": 31.0,
+        "share_31_55": 0.5182,
+        "share_36_47": 0.3
+      },
+      "length_profile_passes": {
+        "max_chars": true,
+        "share_31_55": false,
+        "share_36_47": true,
+        "median": false
+      },
+      "genres": {
+        "poetry": 110
+      },
+      "tags": {}
+    },
+    "pby_lines_il_niqqud_v3.5.txt": {
+      "variant": "il",
+      "subset": "niqqud",
+      "lines": 4361,
+      "works": 5,
+      "sha256": "c804bf3ad6c7bcd5fa2b0790ce707513f1afe338fc00002c1ed4c10f0237f7c1",
+      "bytes": 267854,
+      "length_profile": {
+        "lines": 4361,
+        "max_chars": 52,
+        "median": 18,
+        "share_31_55": 0.0984,
+        "share_36_47": 0.0277
+      },
+      "length_profile_passes": {
+        "max_chars": true,
+        "share_31_55": false,
+        "share_36_47": false,
+        "median": true
+      },
+      "genres": {
+        "poetry": 4361
+      },
+      "tags": {}
+    },
+    "pby_lines_il_us_plain_v3.5.txt": {
+      "variant": "il_us",
+      "subset": "plain",
+      "lines": 0,
+      "works": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0,
+      "length_profile": {
+        "lines": 0
+      },
+      "length_profile_passes": {},
+      "genres": {},
+      "tags": {}
+    },
+    "pby_lines_il_us_niqqud_v3.5.txt": {
+      "variant": "il_us",
+      "subset": "niqqud",
+      "lines": 0,
+      "works": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0,
+      "length_profile": {
+        "lines": 0
+      },
+      "length_profile_passes": {},
+      "genres": {},
+      "tags": {}
+    }
+  },
+  "pipeline": {
+    "density_bin:0": 50,
+    "density_bin:1": 21,
+    "density_bin:2": 22,
+    "density_bin:3": 53,
+    "density_bin:4": 33,
+    "density_bin:5": 705,
+    "density_bin:6": 2201,
+    "density_bin:7": 1668,
+    "density_bin:8": 328,
+    "density_bin:9": 33,
+    "segments": 5144,
+    "segments_dropped:charset": 14,
+    "segments_dropped:duplicate": 559,
+    "segments_dropped:fit:archive_card:too_many_rows": 2,
+    "segments_dropped:fit:ledger:word_too_wide": 12,
+    "segments_dropped:in_other_htext_release": 70,
+    "segments_dropped:too_few_letters": 16,
+    "source_lines": 4025,
+    "source_lines_dropped:latin": 10,
+    "source_lines_split:verse_break_mark": 1097,
+    "works_read": 5,
+    "works_skipped:not_pd_israel": 1,
+    "works_with_lines": 5
+  },
+  "niqqud_density_histogram": {
+    "0.0-0.1": 50,
+    "0.1-0.2": 21,
+    "0.2-0.3": 22,
+    "0.3-0.4": 53,
+    "0.4-0.5": 33,
+    "0.5-0.6": 705,
+    "0.6-0.7": 2201,
+    "0.7-0.8": 1668,
+    "0.8-0.9": 328,
+    "0.9-1.0": 33
+  },
+  "length_profile_targets": {
+    "max_chars": 55,
+    "share_31_55": [
+      0.18,
+      0.35
+    ],
+    "min_share_36_47": 0.1,
+    "median": [
+      18,
+      30
+    ]
+  },
+  "reservation_check": "checked",
+  "training_gate": {
+    "commit": "e4db8d87e2b8340ecbcc2640f31b8dc9dbd21560",
+    "receipt_sha256": "9d918e867e18d3fb0899efbc1b2ada307f373ef43acbd64471aab27f0a786e5b",
+    "rights_hold_git_blob": "967192f79c85012649b441a9c6d9576ed7b1fe2d",
+    "input": 6,
+    "kept": 6,
+    "dropped": 0,
+    "tags": {},
+    "gate_revision": "7d590ec92914cc2705bb9d9a31e97920f76461bc"
+  }
+}
