@@ -5,6 +5,13 @@ This is the S15a plan's reading of the law, not legal advice:
 - Israel (Copyright Act 2007): life plus 70 years to the end of the calendar
   year. A work is public domain on 1 January of ``as_of`` when every author and
   every translator died in ``as_of - 71`` or earlier (decision 4 of ADR 0007).
+- Anonymous works and works with a creator whose death year is unknown (Shay
+  2026-12-16 over-caution release, ``overcaution-1216.json``): public domain
+  when the work is in PBY's own ``public_domain_dump`` or was published in
+  ``as_of - 71`` or earlier (anonymous works: 70 years from publication). A
+  known publication year after the cutoff keeps the work out, and a creator
+  with a known death year after the cutoff (author or translator) always
+  keeps it out.
 - US: publication before ``as_of - 95``. The year of the edition PBY
   transcribed is an upper bound on first publication, so a pre-cutoff edition
   proves pre-cutoff publication. Anything else is ``"unknown"``.
@@ -153,15 +160,36 @@ class Creators:
         return {"name": creator.name, "wikidata_qid": creator.qid, "death_year": None, "death_year_source": None}
 
 
-def israel_status(creators: list[dict[str, Any]], names: list[str], *, as_of: int) -> tuple[bool, str]:
+def israel_status(
+    creators: list[dict[str, Any]],
+    names: list[str],
+    *,
+    as_of: int,
+    publication_year: int | None = None,
+    pby_public_domain: bool = False,
+) -> tuple[bool, str]:
+    """``(pd_israel, basis)`` for one work.
+
+    ``publication_year`` is the first-publication year if sourced, else the
+    year of the edition PBY transcribed. ``pby_public_domain`` is true for a
+    work in PBY's ``public_domain_dump``.
+    """
+
     cutoff = as_of - 71
     if any(row["death_year"] is not None and row["death_year"] > cutoff for row in creators):
         return False, "creator_in_term"
-    if any(name in ANONYMOUS_NAMES for name in names) or not names:
-        return False, "anonymous_unresolved"
-    if any(row["death_year"] is None for row in creators):
-        return False, "creator_death_year_unknown"
-    return True, f"all_creators_died_by:{cutoff}"
+    anonymous = any(name in ANONYMOUS_NAMES for name in names) or not names
+    unknown = any(row["death_year"] is None for row in creators)
+    if not anonymous and not unknown:
+        return True, f"all_creators_died_by:{cutoff}"
+    kind = "anonymous" if anonymous else "death_year_unknown"
+    if publication_year is not None and publication_year > cutoff:
+        return False, f"{kind}_published_after:{cutoff}"
+    if pby_public_domain:
+        return True, f"{kind}_pby_public_domain"
+    if publication_year is not None:
+        return True, f"{kind}_published_by:{cutoff}"
+    return False, "anonymous_unresolved" if anonymous else "creator_death_year_unknown"
 
 
 def us_status(
@@ -188,9 +216,15 @@ def rights_record(work: Work, creators: Creators, *, as_of: int) -> dict[str, An
     translators = [creators.resolve(creator) for creator in work.translators]
     everyone = authors + translators
     names = [creator.name for creator in (*work.authors, *work.translators)]
-    pd_israel, pd_israel_basis = israel_status(everyone, names, as_of=as_of)
     edition_year = source_edition_year(work.source_edition, max_year=as_of)
     first_publication_year = None  # no reviewed source yet (S15a §2)
+    pd_israel, pd_israel_basis = israel_status(
+        everyone,
+        names,
+        as_of=as_of,
+        publication_year=first_publication_year if first_publication_year is not None else edition_year,
+        pby_public_domain=True,  # every catalogue row is in the public_domain_dump
+    )
     pd_us, pd_us_basis = us_status(
         first_publication_year=first_publication_year, edition_year=edition_year, creators=everyone, as_of=as_of
     )

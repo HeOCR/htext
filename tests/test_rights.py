@@ -78,6 +78,36 @@ def test_israel_status_rules():
     assert israel_status(_rows(1956), ["a"], as_of=2027) == (True, "all_creators_died_by:1956")
 
 
+# Shay 2026-12-16 over-caution release (overcaution-1216.json): anonymous and unknown-death works are public domain
+# when PBY's public_domain_dump has them or they were published by the cutoff; a later publication keeps them out.
+def test_anonymous_and_unknown_death_works_in_the_pby_dump_are_public_domain():
+    assert israel_status(_rows(None), ["אלמוני/ת"], as_of=2026, pby_public_domain=True) == (True, "anonymous_pby_public_domain")
+    assert israel_status([], [], as_of=2026, pby_public_domain=True) == (True, "anonymous_pby_public_domain")
+    assert israel_status(_rows(1900, None), ["a", "b"], as_of=2026, pby_public_domain=True) == (
+        True, "death_year_unknown_pby_public_domain")
+
+
+def test_anonymous_and_unknown_death_works_published_by_the_cutoff_are_public_domain():
+    assert israel_status(_rows(None), ["אלמוני/ת"], as_of=2026, publication_year=1955) == (True, "anonymous_published_by:1955")
+    assert israel_status(_rows(None), ["a"], as_of=2026, publication_year=1893) == (True, "death_year_unknown_published_by:1955")
+
+
+def test_a_publication_after_the_cutoff_keeps_the_work_out_even_in_the_pby_dump():
+    assert israel_status(_rows(None), ["אלמוני/ת"], as_of=2026, publication_year=1956, pby_public_domain=True) == (
+        False, "anonymous_published_after:1955")
+    assert israel_status(_rows(1900, None), ["a", "b"], as_of=2026, publication_year=1961, pby_public_domain=True) == (
+        False, "death_year_unknown_published_after:1955")
+
+
+def test_a_creator_in_term_always_keeps_the_work_out():
+    # A translator (or any creator) with a known death year after the cutoff, whatever else is known.
+    for kwargs in ({}, {"pby_public_domain": True}, {"publication_year": 1900, "pby_public_domain": True}):
+        assert israel_status(_rows(1900, 1956), ["a", "t"], as_of=2026, **kwargs) == (False, "creator_in_term")
+        assert israel_status(_rows(None, 1973), ["אלמוני/ת", "t"], as_of=2026, **kwargs) == (False, "creator_in_term")
+    # A known publication year alone never clears named creators whose death years are all known and in term.
+    assert israel_status(_rows(1960), ["a"], as_of=2026, publication_year=1900) == (False, "creator_in_term")
+
+
 def test_us_status_rules():
     assert us_status(first_publication_year=None, edition_year=1930, creators=_rows(1900), as_of=2026) == (True, "published_before:1931")
     assert us_status(first_publication_year=None, edition_year=1931, creators=_rows(1900), as_of=2026) == ("unknown", "unknown")
@@ -106,8 +136,14 @@ def test_rights_record_sources_and_flags():
 
 
 def test_missing_qid_and_manual_rows():
-    assert rights_record(_work([Creator("x", None)]), _creators(), as_of=2026)["pd_israel_basis"] == "creator_death_year_unknown"
-    assert rights_record(_work([Creator("y", "Q4")]), _creators(), as_of=2026)["pd_israel_basis"] == "creator_death_year_unknown"
+    # Every catalogue row is in PBY's public_domain_dump, so an unknown death year alone no longer keeps a work out.
+    assert rights_record(_work([Creator("x", None)]), _creators(), as_of=2026)["pd_israel_basis"] == "death_year_unknown_pby_public_domain"
+    assert rights_record(_work([Creator("y", "Q4")]), _creators(), as_of=2026)["pd_israel_basis"] == "death_year_unknown_pby_public_domain"
+    # ...unless its edition was published after the cutoff.
+    record = rights_record(_work([Creator("y", "Q4")], edition='תל אביב: דביר, תשי"ט'), _creators(), as_of=2026)
+    assert (record["pd_israel"], record["pd_israel_basis"]) == (False, "death_year_unknown_published_after:1955")
+    record = rights_record(_work([Creator("אלמוני/ת", None)], edition="ווארשא 1899"), _creators(), as_of=2026)
+    assert (record["pd_israel"], record["pd_israel_basis"]) == (True, "anonymous_pby_public_domain")
     manual = [{"name": "x", "death_year": 1890, "source": "a cited biography"}]
     record = rights_record(_work([Creator("x", None)]), _creators(manual), as_of=2026)
     assert record["pd_israel"] is True

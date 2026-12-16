@@ -13,7 +13,9 @@ from dataclasses import dataclass
 from pathlib import Path
 from typing import Iterable
 
-EVAL_COMMIT = "12d8b9ecec5eaa1af8e0fc7b2990537760a986a3"
+# restricted-eval rewrote its history on 2026-12-12; 12d8b9ec (#3127) is no longer on main. Re-pinned 2026-12-16 to the
+# commit that last changed scripts/decontam (rights hold v12, #3474).
+EVAL_COMMIT = "e4db8d87e2b8340ecbcc2640f31b8dc9dbd21560"
 PUBLIC_TAGS = frozenset({"eval_reservation", "reservation_retired", "eval_source_overlap", "eval_text_overlap"})
 RIGHTS_HOLD = re.compile(r"rights_holds/rights_hold_v(\d+)\.json", re.ASCII)
 

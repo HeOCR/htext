@@ -1,0 +1,8 @@
+{
+  "schema": "htext_rights_hold.v1",
+  "version": "v12",
+  "pby_work_ids": [6525, 40977, 57776, 60164, 60226, 61319, 61511],
+  "source": "HeOCR restricted-eval rights hold v12 (eval audit records/rights_exclusions_audit_2026-12-16, restricted-eval #3484), as quoted in the lead's brief of 2026-12-16. Copied by id only; htext did not read restricted-eval's rights_holds/ directory.",
+  "rule": "htext applies this list only. Earlier hold lists (v1-v11) are not applied and are not unioned in: a later version replaces an earlier one. A work leaves the list only when eval lifts it in a later version.",
+  "decision": "Shay 2026-12-16 over-caution release (overcaution-1216.json)"
+}

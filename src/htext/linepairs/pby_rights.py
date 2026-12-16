@@ -15,6 +15,7 @@ import re
 from pathlib import Path
 from typing import Any, Iterable
 
+from htext import rights_hold
 from htext.pby.rights import israel_status
 
 #: The latest committed rights index. A newer index version replaces this path.
@@ -53,9 +54,11 @@ def load_index(path: Path = DEFAULT_INDEX) -> dict[int, dict[str, Any]]:
 
 
 def failures(
-    pairs: Iterable[dict[str, Any]], index: dict[int, dict[str, Any]], *, as_of: int
+    pairs: Iterable[dict[str, Any]], index: dict[int, dict[str, Any]], *, as_of: int,
+    held: frozenset[int] | None = None,
 ) -> list[tuple[str, str]]:
     """``(pair id, reason)`` for every Ben-Yehuda pair that may not be used."""
+    held = rights_hold.held_pby_works() if held is None else held
     out = []
     for pair in pairs:
         transcription = pair.get("transcription") or {}
@@ -65,12 +68,23 @@ def failures(
         if len(ids) != 1:
             out.append((pair["id"], "work_id_missing_or_conflicting"))
             continue
-        record = index.get(ids.pop())
+        work_id = ids.pop()
+        if work_id in held:
+            out.append((pair["id"], "rights_hold"))
+            continue
+        record = index.get(work_id)
         if record is None:
             out.append((pair["id"], "work_not_in_rights_index"))
             continue
         creators = [*record["authors"], *record["translators"]]
-        allowed, basis = israel_status(creators, [row["name"] for row in creators], as_of=as_of)
+        year = record.get("first_publication_year")
+        allowed, basis = israel_status(
+            creators,
+            [row["name"] for row in creators],
+            as_of=as_of,
+            publication_year=year if year is not None else record.get("source_edition_year"),
+            pby_public_domain=record.get("pby_public_domain") is True,
+        )
         if not allowed:
             out.append((pair["id"], basis))
     return out

@@ -41,7 +41,7 @@ v2/parts/<part_id>/            part_id: p1-ops707, p2-ops708-709, ...
 
 ## Evaluation hygiene
 - Pass `--train-gate-repo` and `--train-gate-private` to the release writers.
-  Use restricted-eval at `12d8b9ecec5eaa1af8e0fc7b2990537760a986a3` or a
+  Use restricted-eval at `e4db8d87e2b8340ecbcc2640f31b8dc9dbd21560` or a
   descendant, with a current `origin/main` for the latest rights hold list. The gate
   checks crop, source and page identity and drops exact kept test inputs and
   rights holds. The writers preserve the scan identity and file digest when

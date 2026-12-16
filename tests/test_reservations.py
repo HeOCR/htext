@@ -159,7 +159,7 @@ def test_a_reserved_work_is_kept_with_a_generic_tag(mini_dump, mini_creators, mi
     output = tmp_path / "out"
     card = build(_config(mini_dump, mini_creators, mini_leakage, output, reservations=[reserved]))
     index = [json.loads(line) for line in gzip.decompress((output / "pby_line_index.v1.jsonl.gz").read_bytes()).decode("utf-8").splitlines()]
-    assert {row["pby_work_id"] for row in index} == {1, 2, 8}
+    assert {row["pby_work_id"] for row in index} == {1, 2, 4, 5, 8}
     assert {tuple(row["tags"]) for row in index if row["pby_work_id"] == 2} == {("eval_reservation",)}
     assert all(row["tags"] == [] for row in index if row["pby_work_id"] != 2)
     assert any(row["tags"].get("eval_reservation") for row in card["files"].values())

@@ -75,11 +75,11 @@ def test_only_pd_israel_allowlisted_works_contribute(built):
     output, card = built
     index = [json.loads(row) for row in _gz_text(output / "pby_line_index.v1.jsonl.gz").splitlines()]
     # 1 (prose, PD), 2 (poetry, PD and pre-1931 edition), 8 (poetry, PD).
-    # 3: translator in term; 4: anonymous; 5: no QID; 6: lexicon genre;
-    # 7: misaligned files.
-    assert {row["pby_work_id"] for row in index} == {1, 2, 8}
+    # 4 (anonymous) and 5 (no QID) are in PBY's public_domain_dump (Shay 2026-12-16 over-caution release).
+    # 3: translator in term; 6: lexicon genre; 7: misaligned files.
+    assert {row["pby_work_id"] for row in index} == {1, 2, 4, 5, 8}
     assert card["pipeline"]["works_skipped:genre"] == 1
-    assert card["pipeline"]["works_skipped:not_pd_israel"] == 3
+    assert card["pipeline"]["works_skipped:not_pd_israel"] == 1
     assert card["pipeline"]["works_dropped:misaligned"] == 1
 
 
@@ -99,8 +99,8 @@ def test_rights_index_covers_the_whole_catalogue(built):
     assert [row["pby_work_id"] for row in rows] == list(range(1, 9))
     by_id = {row["pby_work_id"]: row for row in rows}
     assert by_id[3]["pd_israel_basis"] == "creator_in_term"
-    assert by_id[4]["pd_israel_basis"] == "anonymous_unresolved"
-    assert by_id[5]["pd_israel_basis"] == "creator_death_year_unknown"
+    assert by_id[4]["pd_israel_basis"] == "anonymous_pby_public_domain"
+    assert by_id[5]["pd_israel_basis"] == "death_year_unknown_pby_public_domain"
     assert by_id[1]["pd_israel_basis"] == "all_creators_died_by:1955"
 
 
@@ -134,7 +134,7 @@ def test_protected_text_is_dropped(built):
 def test_exclusion_list_and_card(built):
     output, card = built
     exclusion = json.loads((output / "pby_excluded_works.v1.json").read_text(encoding="utf-8"))
-    assert [work["pby_work_id"] for work in exclusion["works"]] == [1, 2, 8]
+    assert [work["pby_work_id"] for work in exclusion["works"]] == [1, 2, 4, 5, 8]
     assert exclusion["corpus_sha256"] == {name: info["sha256"] for name, info in card["files"].items()}
     assert card["attribution"].startswith("Text from Project Ben-Yehuda")
     assert card["licence"]["outputs"] == "CC0-1.0"
@@ -220,3 +220,21 @@ def test_a_verse_break_mark_ends_a_line(built):
     assert not any("/" in line.split() for line in lines)
     assert "הַכּוֹכָבִים זוֹרְחִים בַּלַּיְלָה" in lines and "וְהַיָּרֵחַ עוֹלֶה מֵעַל הֶהָרִים" in lines
     assert card["pipeline"]["source_lines_split:verse_break_mark"] == 1
+
+
+def test_the_rights_hold_list_keeps_works_out(mini_dump, mini_creators, mini_leakage, tmp_path):
+    hold = tmp_path / "rights_hold_v99.json"
+    hold.write_text(json.dumps({"schema": "htext_rights_hold.v1", "version": "v99", "pby_work_ids": [1, 8],
+                                "source": "test"}), encoding="utf-8")
+    output = tmp_path / "held"
+    card = build(_config(mini_dump, mini_creators, mini_leakage, output, rights_hold=hold))
+    index = [json.loads(row) for row in _gz_text(output / "pby_line_index.v1.jsonl.gz").splitlines()]
+    assert {row["pby_work_id"] for row in index} == {2, 4, 5}
+    assert card["pipeline"]["works_skipped:rights_hold"] == 2
+    assert card["inputs"]["rights_hold"]["version"] == "v99" and card["inputs"]["rights_hold"]["works"] == 2
+
+
+def test_the_default_build_applies_the_committed_v12_hold_list_only(built):
+    _output, card = built
+    assert card["inputs"]["rights_hold"]["version"] == "v12"
+    assert card["inputs"]["rights_hold"]["works"] == 7
