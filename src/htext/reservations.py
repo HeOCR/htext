@@ -83,6 +83,8 @@ _EVAL_METADATA = {
     "scope", "binds", "s16c_sampling_corpus_files", "fonts", "htext_status", "pby_all_editions",
     # v8 (v14 file, 2026-11-27): a retired set's status and note; see Reservations.load.
     "status", "retired_note",
+    # v18 (2026-12-16): a description of eval's hashed text windows for a set; eval's train gate applies them by text.
+    "wiki_text_projection",
 }
 # A retired eval set (``"status": "retired_<date>"``) no longer holds anything out: eval retired it and its units are
 # TRAIN-eligible (with tags). Any other status value is unknown and refused.
@@ -185,6 +187,17 @@ def _eval_set_ids(row: dict[str, Any], where: str) -> list[tuple[str, str]]:
                 ids.append(("wikisource", str(index)))
         elif key == "ia_identifiers":
             ids += [("ia", str(identifier)) for identifier in value]
+        elif key == "ia_aliases":
+            # v18 (2026-12-16): {IA identifier: note} for other copies or printings of a reserved book; reserved too.
+            if not isinstance(value, dict):
+                raise ValueError(f"{where}: ia_aliases must map IA identifiers to notes")
+            ids += [("ia", str(identifier)) for identifier in value]
+        elif key == "wiki_works":
+            # v18 (2026-12-16): [{wiki, work, page_ids}] reserves those pages of a wiki (e.g. hewikibooks).
+            for work in value:
+                if not isinstance(work, dict) or not work.get("wiki") or not work.get("page_ids"):
+                    raise ValueError(f"{where}: a wiki work needs wiki and page_ids: {work!r}")
+                ids += [("wiki", f"{work['wiki']}:{int(page)}") for page in work["page_ids"]]
         elif key == "sefaria_works":
             ids += [("sefaria", str(title)) for title in value]
         elif key in ("books", "reserves"):

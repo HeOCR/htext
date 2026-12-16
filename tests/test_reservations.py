@@ -118,6 +118,30 @@ def test_eval_schema_v4_reads_the_topup(tmp_path):
     assert reservations.card()[-1]["units"] == {"ia": 3, "pby": 1}
 
 
+def test_ia_aliases_reserve_the_other_copies(tmp_path):
+    aliased = {**TOPUP_SET, "set": "aliased", "ia_aliases": {"othercopy00test": "another printing of topupbook00test"}}
+    reservations = Reservations.load([_eval_file(tmp_path / "v18.json", [*EVAL_SETS, aliased])])
+    assert reservations.units["ia"] >= {"topupbook00test", "othercopy00test"}
+
+
+def test_wiki_works_reserve_their_pages(tmp_path):
+    wiki = {"set": "wiki", "wiki_works": [{"wiki": "hewikibooks", "work": "Made Up Book", "page_ids": [7, 9]}],
+            "wiki_text_projection": {"kind": "hashed windows", "count": 2}}
+    reservations = Reservations.load([_eval_file(tmp_path / "v18.json", [*EVAL_SETS, wiki])])
+    assert reservations.units["wiki"] == {"hewikibooks:7", "hewikibooks:9"}
+
+
+@pytest.mark.parametrize("work", [{"wiki": "hewikibooks"}, {"page_ids": [1]}, "hewikibooks:1"])
+def test_wiki_works_fail_closed(tmp_path, work):
+    with pytest.raises(ValueError):
+        Reservations.load([_eval_file(tmp_path / "eval.json", [{"set": "x", "wiki_works": [work]}])])
+
+
+def test_ia_aliases_must_be_a_mapping(tmp_path):
+    with pytest.raises(ValueError):
+        Reservations.load([_eval_file(tmp_path / "eval.json", [{"set": "x", "ia_aliases": ["othercopy00test"]}])])
+
+
 @pytest.mark.parametrize(
     "sets",
     [

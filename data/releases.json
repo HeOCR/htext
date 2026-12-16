@@ -685,6 +685,27 @@
       "zenodo": {
         "doi": "10.5281/zenodo.24981932"
       }
+    },
+    {
+      "corpus": "sefaria",
+      "version": "v3.2-cc0",
+      "card": "data/sefaria/v3.2-cc0/corpus_card.json",
+      "release_tag": "sefaria-v3.2-cc0",
+      "adds_to": "sefaria-v3.1-cc0",
+      "htext_release": "cc0",
+      "source_licence": "Public Domain",
+      "text_quality": "transcription",
+      "credit": {
+        "text": "Sefaria",
+        "url": "https://www.sefaria.org"
+      },
+      "huggingface": "HeOCR/htext-sefaria",
+      "huggingface_revision": "b1103266aeb5e72281d67ab5c0bfd5632eac428a",
+      "huggingface_path": "releases/sefaria-v3.2-cc0",
+      "zenodo": {
+        "doi": "10.5281/zenodo.25307034",
+        "concept_doi": "10.5281/zenodo.24521422"
+      }
     }
   ]
 }
