@@ -231,3 +231,52 @@ def test_a_bad_drop_file_is_refused(inputs: Path):
     (inputs / "drop.json").write_text(json.dumps({"schema": pl.DROP_SCHEMA, "corpus": "laws", "line_sha256": [], "units": []}), encoding="utf-8")
     with pytest.raises(ValueError):
         pl.build(_config(inputs, eval_overlap_drop=inputs / "drop.json"))
+
+
+# --- training-only part (Shay 2026-12-16 over-caution release) ------------------------------------------------------
+
+
+def test_gate_drops_go_to_a_separate_training_only_part_that_no_release_can_publish(inputs: Path):
+    from htext.public_guard import TRAINING_ONLY_MARKER, check_public_files
+
+    _candidates(inputs)
+    _spans(inputs, skip={"K20_6"})
+    private = inputs / "private-training"
+    card = pl.build(_config(inputs, training_only_output=private))
+    public = _lines(inputs, "ocr_layer") + _lines(inputs, "transcription")
+    held = (private / pl.training_only_file()).read_text(encoding="utf-8").splitlines()
+    assert held[0] == TRAINING_ONLY_MARKER
+    assert any(PRIVATE.split()[0] in line for line in held[1:]), "the private-name lines are kept for training"
+    assert not set(held[1:]) & set(public)
+    assert not any(PRIVATE.split()[0] in line for line in public), "the public files are unchanged"
+    summary = json.loads((private / "TRAINING_ONLY.json").read_text(encoding="utf-8"))
+    assert summary["training_only"] is True and summary["never_publish"] is True and summary["lines"] == len(held) - 1
+    # The public card gives counts only, and stays publishable.
+    assert card["privacy"]["withheld_part"] == {"lines": summary["lines"], "sittings": summary["sittings"], "published": False,
+                                                "use": "model training only, including training-time language data; never in any released dataset"}
+    assert not any(PRIVATE.split()[0] in value for value in json.dumps(card, ensure_ascii=False).split('"'))
+    # Every training-only file is refused by the publication guard, by name, marker or flag.
+    for path in private.iterdir():
+        assert check_public_files([path], tokens=set()), path.name
+    renamed = inputs / "lines.txt"
+    renamed.write_bytes((private / pl.training_only_file()).read_bytes())
+    assert check_public_files([renamed], tokens=set())
+    flagged = inputs / "manifest.json.copy.json"
+    flagged.write_text(json.dumps({"files": [{"training_only": True}]}), encoding="utf-8")
+    assert check_public_files([flagged], tokens=set())
+
+
+def test_without_the_option_no_training_only_part_is_written(inputs: Path):
+    _candidates(inputs)
+    _spans(inputs)
+    card = pl.build(_config(inputs))
+    assert card["privacy"]["withheld_part"] is None
+    assert not any("training_only" in path.name for path in (inputs / "out").iterdir())
+
+
+@pytest.mark.parametrize("where", ["out/inner", "."])
+def test_the_training_only_part_must_live_outside_the_release_output(inputs: Path, where: str):
+    _candidates(inputs)
+    _spans(inputs)
+    with pytest.raises(ValueError, match="outside the release output"):
+        pl.build(_config(inputs, training_only_output=inputs / where))

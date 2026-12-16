@@ -198,6 +198,7 @@ def _plenary_build(args: argparse.Namespace) -> int:
             reservations=args.reserved, lexicon_corpora=args.lexicon_corpus, leakage_fixtures=leakage, seed=args.seed,
             corpus_version=args.corpus_version, eye_sample_size=args.eye_sample, eye_check=args.eye_check,
             eval_overlap_drop=args.eval_overlap_drop, fit=fit, fit_provenance=provenance,
+            training_only_output=args.training_only_output,
         ),
         progress=lambda message: print(message, file=sys.stderr),
     )
@@ -404,6 +405,8 @@ def main(argv: list[str] | None = None) -> int:
     p_build.add_argument("--eval-overlap-drop", type=Path, default=None)
     p_build.add_argument("--hocrsyngen-commit", default=None)
     p_build.add_argument("--no-fit-check", action="store_true")
+    p_build.add_argument("--training-only-output", type=Path, default=None,
+                         help="separate directory for the privacy gate's drops: training only, never published")
     p_build.set_defaults(handler=_plenary_build)
 
     gutenberg = commands.add_parser("gutenberg", help="Project Gutenberg public-domain Hebrew texts")

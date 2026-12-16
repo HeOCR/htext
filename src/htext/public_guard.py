@@ -19,7 +19,12 @@ Checks, per staged file:
    for identifiers that are legitimately public, such as a part's own published
    source scans.
 
-4. **Source check.** A ``.json`` or ``.jsonl`` file marked ``reservation_check`` with anything but ``checked`` is
+4. **Training only.** A path or target naming ``training_only`` / ``training-only``, a file whose JSON carries
+   ``"training_only": true`` or ``"never_publish": true`` at any depth, and a file whose first line is the
+   training-only marker (:data:`TRAINING_ONLY_MARKER`) is refused: training-only parts (for example the
+   Knesset plenary lines that name private individuals, Shay 2026-12-16) are never published, in any release.
+
+5. **Source check.** A ``.json`` or ``.jsonl`` file marked ``reservation_check`` with anything but ``checked`` is
    refused. Files published before the mark existed have none; a new build is verified with
    ``python -m htext.source_gate verify`` (:mod:`htext.source_gate`).
 
@@ -53,6 +58,10 @@ FORBIDDEN_KEYS = frozenset({
     "exclusions", "reservations", "reserved_ids", "roster", "heldout_ids", "holdout_ids", "test_ids",
     "dev_ids", "dev_panel",
 })
+TRAINING_ONLY_NAME = re.compile(r"training[-_ ]?only", re.I)
+TRAINING_ONLY_KEYS = frozenset({"training_only", "never_publish"})
+#: The first line of every training-only text part. A training reader skips it; any publisher refuses the file.
+TRAINING_ONLY_MARKER = "# HTEXT TRAINING-ONLY: never publish, never release (Shay 2026-12-16)"
 TEXT_SUFFIXES = frozenset({".json", ".jsonl", ".md", ".txt", ".csv", ".tsv", ".py", ".yaml", ".yml", ".html"})
 SKIP_TOKEN_FIELDS = frozenset({"note", "rules"})
 MIN_TOKEN = 5
@@ -120,6 +129,14 @@ def _unchecked(path: Path, text: str) -> bool:
         return False  # reported as unparseable above
 
 
+def _training_only(obj) -> bool:
+    if isinstance(obj, dict):
+        return any((k in TRAINING_ONLY_KEYS and v is True) or _training_only(v) for k, v in obj.items())
+    if isinstance(obj, list):
+        return any(_training_only(v) for v in obj)
+    return False
+
+
 def check_public_files(
     paths: Iterable[str | os.PathLike],
     targets: Iterable[str] | None = None,
@@ -137,6 +154,12 @@ def check_public_files(
         for label, name in (("local name", str(path)), ("target name", str(target))):
             if FORBIDDEN_NAME.search(name):
                 findings.append(f"{target}: {label} looks like custody material")
+            if TRAINING_ONLY_NAME.search(name):
+                findings.append(f"{target}: {label} names a training-only part (never published)")
+        if path.is_file():
+            with path.open("rb") as handle:
+                if handle.readline().rstrip(b"\r\n") == TRAINING_ONLY_MARKER.encode("utf-8"):
+                    findings.append(f"{target}: training-only marker (never published)")
         if path.suffix.lower() not in TEXT_SUFFIXES:
             continue
         text = path.read_text(encoding="utf-8", errors="replace")
@@ -150,6 +173,11 @@ def check_public_files(
                 findings.append(f"{target}: built without the source check ({source_gate.FIELD} is not '{source_gate.CHECKED}')")
             if bad:
                 findings.append(f"{target}: private-list keys present ({len(bad)})")
+            try:
+                if any(_training_only(o) for o in _json_objects(path, text)):
+                    findings.append(f"{target}: marked training-only (never published)")
+            except json.JSONDecodeError:
+                pass
         if toks:
             n = sum(1 for t in toks if t in text)
             if n:

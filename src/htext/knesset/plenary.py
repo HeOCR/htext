@@ -25,6 +25,14 @@ Steps (each its own command, so the expensive ones run once and the private mate
    - eval reservations: no kept sitting may be reserved (reserved sittings were never fetched; this checks it);
    - exact duplicates dropped across the corpus;
    - the eye-check sample: K1-8 lines from the sittings whose PDF was fetched for it.
+5. **training-only part** (Shay 2026-12-16 over-caution release, ``overcaution-1216.json``): with
+   ``training_only_output``, the lines the privacy gate drops go to a SEPARATE directory, never inside the release
+   output, after the same eval-overlap, leakage, reservation, duplicate (against the public lines too) and fit filters
+   (and, for K1-8, the lexicon rules). Every file there is named ``*training_only*``, the text file's first line is
+   :data:`htext.public_guard.TRAINING_ONLY_MARKER`, and its manifest says ``"training_only": true`` and
+   ``"never_publish": true``; :mod:`htext.public_guard` refuses all three, so no public release can include them.
+   The lines may train models, and may feed training-time language data (word lists, lexicons), but are never
+   published in any form. The public card gives counts only.
 """
 
 from __future__ import annotations
@@ -306,6 +314,15 @@ class PlenaryConfig:
     roster: Any = None  # hocrgen Roster; None = the packaged public_roster_v1
     fit: Callable[[str], str | None] | None = None
     fit_provenance: dict[str, Any] = field(default_factory=dict)
+    # A separate directory for the training-only part (the privacy gate's drops); None writes none.
+    training_only_output: Path | None = None
+
+
+TRAINING_ONLY_SCHEMA = "knesset_plenary_training_only.v1"
+
+
+def training_only_file(version: str = DEFAULT_CORPUS_VERSION) -> str:
+    return f"knesset_plenary_lines_private_names_training_only_{version}.txt"
 
 
 def _sha256_file(path: Path) -> str:
@@ -363,10 +380,83 @@ def gate_sitting(row: dict[str, Any], spans: list[dict[str, Any]] | None, roster
     return gate_stream_lines(lines, spans, roster, structural_headings=row["knesset"] not in OCR_KNESSETS)
 
 
+def _training_only_part(config: PlenaryConfig, gate_dropped, drop_units, drop_lines, protected, lexicon, ocr_local,
+                        public_seen: set[str], reservations) -> dict[str, Any] | None:
+    """Write the privacy gate's drops to the separate training-only directory. Returns counts, or None."""
+    from htext.public_guard import TRAINING_ONLY_MARKER
+
+    if config.training_only_output is None:
+        return None
+    target = config.training_only_output
+    target.mkdir(parents=True, exist_ok=True, mode=0o700)
+    stats: Counter = Counter()
+    seen: set[str] = set()
+    lines: list[dict[str, Any]] = []
+    for row, dropped in gate_dropped:
+        unit, quality = row["unit"], text_quality(row["knesset"])
+        if unit in drop_units:
+            stats["lines_dropped:eval_overlap_sitting"] += len(dropped)
+            continue
+        if reservations.reserved("plenary", unit):
+            raise ValueError(f"{unit}: eval-reserved sitting among the training-only lines; refusing")
+        for line in dropped:
+            text = line["text"]
+            digest = sha256_text(text)
+            if quality == "ocr_layer":
+                if lexicon.unknown(text):
+                    stats["lines_dropped:lexicon"] += 1
+                    continue
+                if any(not rescued for _w, _v, rescued in lexicon.look_alikes(text, ocr_local)):
+                    stats["lines_dropped:lexicon_suspect"] += 1
+                    continue
+            if digest in protected.lines:
+                stats["lines_dropped:leak_line"] += 1
+                continue
+            if digest in drop_lines:
+                stats["lines_dropped:eval_overlap"] += 1
+                continue
+            if text in seen or text in public_seen:
+                stats["lines_dropped:duplicate"] += 1
+                continue
+            if config.fit is not None and (failure := config.fit(text)):
+                stats[f"lines_dropped:fit:{failure}"] += 1
+                continue
+            seen.add(text)
+            lines.append({"text": text, "unit_id": unit, "knesset": row["knesset"], "kind": line.get("kind"), "sha256": digest,
+                          "text_quality": quality, "privacy_drop": line.get("privacy_drop", []), "training_only": True})
+    name = training_only_file(config.corpus_version)
+    with (target / name).open("w", encoding="utf-8", newline="\n") as handle:
+        handle.write(TRAINING_ONLY_MARKER + "\n")
+        for line in lines:
+            handle.write(line["text"] + "\n")
+    _write_jsonl_gz(target / f"knesset_plenary_line_index_training_only.{config.corpus_version}.jsonl.gz", lines)
+    summary = {
+        "schema": TRAINING_ONLY_SCHEMA,
+        "training_only": True,
+        "never_publish": True,
+        "decision": "Shay 2026-12-16 over-caution release (overcaution-1216.json): plenary lines that name private "
+                    "individuals go into TRAIN, training-only; never public, never in any released dataset",
+        "use": "model training, including training-time language data (word lists, lexicons); never published in any form",
+        "gate": GATE_ID,
+        "file": {"name": name, "lines": len(lines), "sha256": _sha256_file(target / name), "first_line_is_marker": True},
+        "lines": len(lines),
+        "sittings": len({line["unit_id"] for line in lines}),
+        "per_knesset": {str(k): v for k, v in sorted(Counter(line["knesset"] for line in lines).items())},
+        "per_text_quality": dict(sorted(Counter(line["text_quality"] for line in lines).items())),
+        "pipeline": dict(sorted(stats.items())),
+    }
+    (target / "TRAINING_ONLY.json").write_text(json.dumps(summary, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    return summary
+
+
 def build(config: PlenaryConfig, *, progress: Callable[[str], None] | None = None) -> dict[str, Any]:
     from hocrgen.privacy.plenary_names import packaged_roster, refuse_ungated_plenary_lines
 
     output = config.output
+    if config.training_only_output is not None:
+        private, public = config.training_only_output.resolve(), output.resolve()
+        if private.is_relative_to(public) or public.is_relative_to(private):
+            raise ValueError("the training-only part must be written outside the release output, and vice versa")
     output.mkdir(parents=True, exist_ok=True)
     manifest = json.loads(config.manifest.read_text(encoding="utf-8"))
     if manifest.get("schema") != MANIFEST_SCHEMA:
@@ -392,6 +482,7 @@ def build(config: PlenaryConfig, *, progress: Callable[[str], None] | None = Non
 
     # 2. Privacy gate, per sitting, before anything is written.
     gated: list[tuple[dict[str, Any], list[dict[str, Any]]]] = []
+    gate_dropped: list[tuple[dict[str, Any], list[dict[str, Any]]]] = []
     for number, row in enumerate(rows, 1):
         unit = row["unit"]
         if unit not in sessions:
@@ -405,6 +496,8 @@ def build(config: PlenaryConfig, *, progress: Callable[[str], None] | None = Non
             gate_reasons[reason] += count
         refuse_ungated_plenary_lines(result.kept, builder="htext knesset-plenary build")
         gated.append((row, result.kept))
+        if config.training_only_output is not None:
+            gate_dropped.append((row, result.dropped))
         if progress and number % 500 == 0:
             progress(f"{number}/{len(rows)} sittings gated")
 
@@ -469,6 +562,7 @@ def build(config: PlenaryConfig, *, progress: Callable[[str], None] | None = Non
                                        "privacy_gate": line["privacy_gate"]})
         if not n:
             record["skipped"] = "no_line_kept"
+    training_only = _training_only_part(config, gate_dropped, drop_units, drop_lines, protected, lexicon, ocr_local, seen, reservations)
     for unit, record in records.items():
         if record["skipped"] is None and not any(unit == r["unit"] for r, _ in gated):
             record["skipped"] = "no_candidate_lines"
@@ -548,6 +642,10 @@ def build(config: PlenaryConfig, *, progress: Callable[[str], None] | None = Non
             "structural_headings": {"K1-8": False, "K13-25": True},
             "lines_dropped_by_reason": dict(sorted(gate_reasons.items())),
             "per_knesset": {k: dict(v) for k, v in sorted(gate_per_knesset.items(), key=lambda kv: int(kv[0]))},
+            # Counts only. The lines themselves are in a withheld part that is never published (Shay 2026-12-16).
+            "withheld_part": None if training_only is None else {
+                "lines": training_only["lines"], "sittings": training_only["sittings"], "published": False,
+                "use": "model training only, including training-time language data; never in any released dataset"},
         },
         "inputs": {
             "lexicon": {**lexicon.card(), "built_from": "transcription only: " + ", ".join(p.name for p in config.lexicon_corpora)
