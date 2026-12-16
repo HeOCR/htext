@@ -121,7 +121,9 @@ def lexicon_eligible(entry: Mapping[str, Any]) -> bool:
     """Whether an entry's lines may feed word lists, lexicons or dawgs.
 
     OCR text layers never do (heocr-lead, 2026-11-18): their errors would become
-    vocabulary.
+    vocabulary. Training-only text is eligible: Shay lifted the "no language data
+    from training-only text" guardrail on 2026-12-16 (``overcaution-1216.json``).
+    Such data is used in training only and, like the text, never published.
     """
     return entry.get("text_quality", "transcription") == "transcription"
 

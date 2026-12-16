@@ -92,3 +92,20 @@ def test_composite_row_ids_match_bare_ids(tmp_path):
 
 def test_drop_id_file_names_are_refused():
     assert FORBIDDEN_NAME.search("release-drop-ids.jsonl")
+
+
+def test_training_only_material_is_refused(tmp_path_factory):
+    tmp_path = tmp_path_factory.mktemp("staged")
+    from htext.public_guard import TRAINING_ONLY_MARKER, check_public_files
+
+    by_name = tmp_path / "knesset_plenary_lines_private_names_training_only_v1.txt"
+    by_name.write_text("שורה\n", encoding="utf-8")
+    by_marker = tmp_path / "lines.txt"
+    by_marker.write_text(TRAINING_ONLY_MARKER + "\nשורה\n", encoding="utf-8")
+    by_flag = tmp_path / "card.json"
+    by_flag.write_text(json.dumps({"parts": {"x": {"never_publish": True}}}), encoding="utf-8")
+    for path in (by_name, by_marker, by_flag):
+        assert any("training-only" in finding for finding in check_public_files([path], tokens=set())), path.name
+    ok = tmp_path / "public.json"
+    ok.write_text(json.dumps({"training_only": False, "withheld_part": {"lines": 3, "published": False}}), encoding="utf-8")
+    assert check_public_files([ok], tokens=set()) == []

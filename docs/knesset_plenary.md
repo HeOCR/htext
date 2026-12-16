@@ -136,6 +136,13 @@ htext knesset-plenary build --manifest data/knesset_plenary/sources.v1.json --wo
 4. **Build.**
    - **Privacy:** the gate `plenary_private_names_v1` runs per sitting before anything is written. A line that
      names a private person is dropped whole. A sitting the tagger never saw is dropped whole too.
+   - **Training-only part (Shay 2026-12-16 over-caution release):** with `--training-only-output DIR`, the gate's
+     drops (848,303 distinct lines in v1) go to `DIR`, outside the release output, after the same overlap,
+     reservation, leakage, duplicate and fit filters. They are TRAIN material only, may feed training-time language
+     data, and are never published: every file there is named `*training_only*`, the text file starts with the
+     training-only marker line, and `TRAINING_ONLY.json` says `"training_only": true, "never_publish": true`.
+     `htext.public_guard` refuses all three. The public card gives the count only (`privacy.withheld_part`). See
+     [the decision note](decisions/2026-12-16-plenary-training-only.md).
      - In K13–25, the markers prove speaker headings. K1–8 has only the roster shapes.
      - `refuse_ungated_plenary_lines` checks every kept row.
    - **K1–8 filters:** the lexicon filter and the look-alike rule, as for the laws. The lexicon is built from
