@@ -447,6 +447,27 @@
       "zenodo": {"doi": "10.5281/zenodo.24583313", "concept_doi": "10.5281/zenodo.24521422"}
     },
     {
+      "corpus": "sefaria",
+      "version": "v3.2-cc0",
+      "card": "data/sefaria/v3.2-cc0/corpus_card.json",
+      "release_tag": "sefaria-v3.2-cc0",
+      "adds_to": "sefaria-v3.1-cc0",
+      "htext_release": "cc0",
+      "source_licence": "Public Domain",
+      "text_quality": "transcription",
+      "credit": {
+        "text": "Sefaria",
+        "url": "https://www.sefaria.org"
+      },
+      "huggingface": "HeOCR/htext-sefaria",
+      "huggingface_revision": "b1103266aeb5e72281d67ab5c0bfd5632eac428a",
+      "huggingface_path": "releases/sefaria-v3.2-cc0",
+      "zenodo": {
+        "doi": "10.5281/zenodo.25307034",
+        "concept_doi": "10.5281/zenodo.24521422"
+      }
+    },
+    {
       "corpus": "htext-cc0",
       "withdrawn": {"date": "2026-12-03", "reason": "rights re-check: works that HeOCR may not share, or whose rights could not be shown", "superseded_by": "htext-cc0-v1.1", "assets": "tags and data files removed from Hugging Face; Zenodo record deleted; private backup kept by HeOCR"},
       "version": "v1",
@@ -684,27 +705,6 @@
       "huggingface_revision": "dd2b84061c50dba037ac33739385487b52e31e2e",
       "zenodo": {
         "doi": "10.5281/zenodo.24981932"
-      }
-    },
-    {
-      "corpus": "sefaria",
-      "version": "v3.2-cc0",
-      "card": "data/sefaria/v3.2-cc0/corpus_card.json",
-      "release_tag": "sefaria-v3.2-cc0",
-      "adds_to": "sefaria-v3.1-cc0",
-      "htext_release": "cc0",
-      "source_licence": "Public Domain",
-      "text_quality": "transcription",
-      "credit": {
-        "text": "Sefaria",
-        "url": "https://www.sefaria.org"
-      },
-      "huggingface": "HeOCR/htext-sefaria",
-      "huggingface_revision": "b1103266aeb5e72281d67ab5c0bfd5632eac428a",
-      "huggingface_path": "releases/sefaria-v3.2-cc0",
-      "zenodo": {
-        "doi": "10.5281/zenodo.25307034",
-        "concept_doi": "10.5281/zenodo.24521422"
       }
     }
   ]
