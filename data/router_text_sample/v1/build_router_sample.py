@@ -1,8 +1,8 @@
-"""Labelled text sample for a print-kind signal (Bible / rabbinic / modern): lines from htext-cc0 v1.2, random row groups,
+"""Labelled text sample for a print-kind signal (Bible / rabbinic / modern): lines from htext-cc0 (v1 of the sample: v1.2), random row groups,
 eval's reserved works and ranges left out. Usage: build_router_sample.py OUT.jsonl [LINES_PER_CLASS]"""
 import json, random, re, sys, collections
 import pyarrow.parquet as pq, fsspec
-R, REV = 'HeOCR/htext-cc0', 'e7aee62785f66f86a03113f3e537f141885c2fe6'
+R, REV = 'HeOCR/htext-cc0', 'v1.3'
 RES = json.load(open('reserved_rabbinic.json')); RES_SEF = {'sefaria:' + w for w in RES['sefaria']}
 RES_PBY = {'pby:' + w for w in json.load(open('reserved_pby.json'))}; RES_PLEN = set(json.load(open('reserved_plenary.json')))
 RES_TAN = re.compile(r'^tanakh:(?:Ezek\.40|Ezra\.2|Neh\.3|Neh\.7)\.')   # reserved ranges and the parallel, whole chapters

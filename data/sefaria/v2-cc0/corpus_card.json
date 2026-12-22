@@ -3,7 +3,7 @@
   "corpus_version": "sefaria-v2-cc0",
   "credit": {
     "text": "Sefaria and the credited editions",
-    "url": "https://huggingface.co/datasets/HeOCR/htext-sefaria/blob/a92766c9fb4955b1f9fcb3766430cd5522af7614/releases/sefaria-v2-cc0/source_editions.json"
+    "url": "https://huggingface.co/datasets/HeOCR/htext-sefaria/blob/main/releases/sefaria-v2-cc0/source_editions.json"
   },
   "files": {
     "niqqud.txt": {
@@ -107,7 +107,7 @@
     "plain": 15076
   },
   "published_card": {
-    "url": "https://huggingface.co/datasets/HeOCR/htext-sefaria/blob/a92766c9fb4955b1f9fcb3766430cd5522af7614/releases/sefaria-v2-cc0/corpus_card.json",
+    "url": "https://huggingface.co/datasets/HeOCR/htext-sefaria/blob/main/releases/sefaria-v2-cc0/corpus_card.json",
     "sha256": "48f54ed59b00b1e7d1f9a04b2b4433f006ec1e46cc7cad48cf9e3d08e8a45b6c"
   },
   "source_credits": [

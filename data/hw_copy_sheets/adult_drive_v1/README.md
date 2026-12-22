@@ -19,7 +19,7 @@
 
 300 prompts of 6 to 12 words for adults to copy by hand: `adult_drive_v1.pdf` (38 A4 sheets, 8 prompts each, two ruled lines under each prompt, a field for the writer's code) and `adult_drive_v1.jsonl` (one line per prompt: `id` ad1-001 to ad1-300, `text`, `kind`, `source`, `work_id`, `words`). CC0.
 
-All prompts are real text from `htext-cc0` v1.2 (Hugging Face commit e7aee627), from sources that may be used commercially: Knesset plenary transcriptions and laws (Israel Copyright Act, section 6) and Project Ben-Yehuda prose (public domain). None is invented.
+All prompts are real text from `htext-cc0` (built from v1.2, whose old files are withdrawn; the Ben-Yehuda and Knesset files are byte-identical in v1.3, so the script now reads the `v1.3` tag), from sources that may be used commercially: Knesset plenary transcriptions and laws (Israel Copyright Act, section 6) and Project Ben-Yehuda prose (public domain). None is invented.
 
 | `kind` | Prompts | What |
 |---|---:|---|

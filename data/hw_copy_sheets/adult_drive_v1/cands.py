@@ -1,6 +1,6 @@
 import json, random, re, collections, unicodedata, sys
 import pyarrow.parquet as pq, fsspec
-R, REV = 'HeOCR/htext-cc0', 'e7aee62785f66f86a03113f3e537f141885c2fe6'
+R, REV = 'HeOCR/htext-cc0', 'v1.3'
 RES_PBY = {'pby:'+w for w in json.load(open('../reserved_pby.json'))}; RES_PLEN = set(json.load(open('../reserved_plenary.json')))
 SPLIT = re.compile(r'(?<=[.?!;])\s+(?=[\u05d0-\u05ea"(0-9])')
 OK = re.compile('^[\u05d0-\u05ea A-Za-z0-9 ,.;:?!\'"\\-()\u05f3\u05f4–/%₪]+$')

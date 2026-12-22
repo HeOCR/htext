@@ -1,9 +1,9 @@
-"""Sentence pool for handwriting rounds: real sentences of 6-14 words from htext-cc0 v1.2 (Ben-Yehuda prose, plain; Knesset
+"""Sentence pool for handwriting rounds: real sentences of 6-14 words from htext-cc0 v1.3 (Ben-Yehuda prose, plain; Knesset
 plenary 1949-1975, transcription). Lines of one work are joined in order and split into sentences. Reserved works and units
 (eval's reservations at restricted-eval main) are left out. Usage: build_pool.py OUT.jsonl"""
 import json, random, re, sys, collections, hashlib, unicodedata
 import pyarrow.parquet as pq, fsspec
-R, REV = 'HeOCR/htext-cc0', 'e7aee62785f66f86a03113f3e537f141885c2fe6'
+R, REV = 'HeOCR/htext-cc0', 'v1.3'
 RES_PBY = set(json.load(open('reserved_pby.json'))); RES_PLEN = set(json.load(open('reserved_plenary.json')))
 HEB = re.compile('[\u05d0-\u05ea]'); BAD = re.compile(r'[A-Za-z0-9\u0591-\u05c7\[\]{}<>*#@/\\|_=+~^%$&]|\.\.|--|׳׳')
 OK_CHARS = re.compile('^[\u05d0-\u05ea ,.;:?!\'"\\-()\u05f3\u05f4–]+$')
