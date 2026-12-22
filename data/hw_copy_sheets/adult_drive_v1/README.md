@@ -1,6 +1,12 @@
-# Copy sheets for an adult handwriting drive, v1.1 (22 December 2026)
+# Copy sheets for an adult handwriting drive, v1.2 (22 December 2026)
 
-**Print `adult_drive_v1.1.pdf` (with `adult_drive_v1.1.jsonl`).** v1 stays beside it as the record of the first draft.
+**Print `adult_drive_v1.2.pdf` (with `adult_drive_v1.2.jsonl`).** v1 and v1.1 stay beside it as the record of the earlier drafts.
+
+## v1.2
+
+- The 300 prompts and their ids are exactly those of v1.1 (`adult_drive_v1.2.jsonl` is byte-identical to `adult_drive_v1.1.jsonl`), so the overlap and reservation checks of v1.1 stand.
+- Each writer is now asked for one free page of their own: sheet 1 carries the request ("ובנוסף, דף חופשי משלכם: פתק, מכתב או רשימה, על נייר רגיל, בכתב ידכם") and a new last sheet (39 pages in all) explains it: a separate ordinary unruled page, any pen, at least ten lines, scanned or photographed, with the writer's code on it; nothing sensitive or personal. The free page has no prompt text, so it is read as free-form handwriting in the modern adult DEV (at least a third of its pages).
+- `make_pdf.py` builds the free-page sheet whenever the version is 1.2 or later.
 
 ## v1.1
 
