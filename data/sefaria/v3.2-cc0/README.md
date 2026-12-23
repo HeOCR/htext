@@ -8,6 +8,8 @@ tags:
 - htext
 ---
 
+> **Withdrawn on 2026-12-23** after a rights re-check. Use [v3.2.1-cc0](../v3.2.1-cc0/README.md).
+
 # htext Sefaria v3.2 (cc0): more public-domain Hebrew training lines
 
 Hebrew and Aramaic text lines for OCR training from 324 public-domain and CC0 editions in Sefaria (1,582,594 lines), cut to printed-line lengths. **v3.2 adds to sefaria-v3.1-cc0; it does not replace it. Use both.** It holds the editions v3 left out only because the editor was anonymous or their death year unknown, or because a licence field disagreed (Shay 2026-12-16 over-caution release). Editions dated after 1955 and editors who died after 1955 stay out. Lines already in sefaria-v3.1-cc0 or pby-v3.4 are removed.

@@ -1,0 +1,321 @@
+{
+ "schema": "htext_unified_card.v1",
+ "name": "htext-cc0",
+ "corpus_version": "v1.3",
+ "htext_release": "cc0",
+ "credit": {
+  "text": "the htext component releases listed in NOTICE.md (Sefaria and its editions, Project Ben-Yehuda, Hebrew Wikisource contributors, the Knesset, Project Gutenberg, OSHB/WLC)",
+  "url": "https://huggingface.co/datasets/HeOCR/htext-cc0/blob/v1.3/NOTICE.md"
+ },
+ "source_licences": [
+  "Israel Copyright Act 2007 s.6 (not protected)",
+  "Public Domain"
+ ],
+ "sources": [
+  {
+   "source_licence": "Israel Copyright Act 2007 s.6 (not protected)"
+  },
+  {
+   "source_licence": "Public Domain"
+  }
+ ],
+ "text_quality": {
+  "variant:niqqud": "transcription",
+  "variant:ocr": "ocr_layer",
+  "variant:plain": "transcription",
+  "variant:transcription": "transcription"
+ },
+ "files": {
+  "variant:niqqud": {
+   "rows": 2271844,
+   "text_quality": "transcription"
+  },
+  "variant:ocr": {
+   "rows": 10521382,
+   "text_quality": "ocr_layer"
+  },
+  "variant:plain": {
+   "rows": 38569203,
+   "text_quality": "transcription"
+  },
+  "variant:transcription": {
+   "rows": 20796832,
+   "text_quality": "transcription"
+  }
+ },
+ "shards": {
+  "data/train-00000.parquet": {
+   "rows": 1499093,
+   "sha256": "1b8871fc7142e3ef668c598ab6861b5de516cab94165ae7f9fa81d333920fbda",
+   "bytes": 28329651
+  },
+  "data/train-00001.parquet": {
+   "rows": 1680572,
+   "sha256": "7d8a1b0dd4018aa7d121d19949c4eac83a00c22e1f4e7abd9ad72298a5ce375b",
+   "bytes": 28002886
+  },
+  "data/train-00002.parquet": {
+   "rows": 1882954,
+   "sha256": "d09c5229b5769664cb5544a732a3d54122769645096d47c94784b2bad2ea0ef0",
+   "bytes": 30725289
+  },
+  "data/train-00003.parquet": {
+   "rows": 1938029,
+   "sha256": "e7fa7974df2dcc77342f98914faabe9a147fbf96b0e291a7c70c05753a62f78c",
+   "bytes": 30821398
+  },
+  "data/train-00004.parquet": {
+   "rows": 2000000,
+   "sha256": "7bb45ee2a17ae5282668c3191bab607335e91dcb42abdc2a0f4351d90a84cc43",
+   "bytes": 32099684
+  },
+  "data/train-00005.parquet": {
+   "rows": 2000000,
+   "sha256": "b95d5fdfe89f8634666405b65dc8886fea67cc31a830d498ce9e9e1cbe0102dd",
+   "bytes": 31373722
+  },
+  "data/train-00006.parquet": {
+   "rows": 1808765,
+   "sha256": "04e271a6b6a056be64ea47a302a3104ca6b0799daf80a68b76a10bf1177f001e",
+   "bytes": 28847015
+  },
+  "data/train-00007.parquet": {
+   "rows": 1778313,
+   "sha256": "8be6724ab855ac1321256132dfd44615ba1d1259d009f9409ec1ba1631751db9",
+   "bytes": 28102885
+  },
+  "data/train-00008.parquet": {
+   "rows": 1794251,
+   "sha256": "71923c7134eabcec1a8275f0b3a03513fabd9fc2c1d333261bcdf8fcb8de0361",
+   "bytes": 28754575
+  },
+  "data/train-00009.parquet": {
+   "rows": 1966030,
+   "sha256": "3793d769b8b4dea9113f4a260551c446d38bb885a7feb868be7692218673f91a",
+   "bytes": 31847321
+  },
+  "data/train-00010.parquet": {
+   "rows": 1888952,
+   "sha256": "415e9766c875423524f85991ce125a0acd344149dad3de613c8968823a9a6d56",
+   "bytes": 30632354
+  },
+  "data/train-00011.parquet": {
+   "rows": 1684921,
+   "sha256": "2f818ab4c95681b689536b20d381fb54fe2fda762a803223941ae7b88a4a6719",
+   "bytes": 27496011
+  },
+  "data/train-00012.parquet": {
+   "rows": 1934313,
+   "sha256": "36308fa301bd36d5f81446f6c557ededfdd807942f0ef003fd67f69569d044aa",
+   "bytes": 32048021
+  },
+  "data/train-00013.parquet": {
+   "rows": 2000000,
+   "sha256": "f95451bcfee93627b9e453f3fb8f273bf2e5feb8a4a84b7aaba41eeba48d3dde",
+   "bytes": 32984838
+  },
+  "data/train-00014.parquet": {
+   "rows": 1974080,
+   "sha256": "358d0592f4f5ef4c12bbffc1ad2c4ac992d96b979b53abc885f2f79e195910d1",
+   "bytes": 38788926
+  },
+  "data/train-00015.parquet": {
+   "rows": 1999902,
+   "sha256": "48bbb2d699584776e592dc81b4855c850fde1a031dca447b97f27a84c9dfa692",
+   "bytes": 39941119
+  },
+  "data/train-00016.parquet": {
+   "rows": 1987900,
+   "sha256": "5c5040795e0abd828c9c80b7da12dd895701ec9ba7f53ea98a5f2574a0750ba5",
+   "bytes": 35470356
+  },
+  "data/train-00017.parquet": {
+   "rows": 2000000,
+   "sha256": "05e8f4df44fa07d87ec0fd8ae3fb7b3878e6754876a4b06b7decdceef176ec49",
+   "bytes": 34435996
+  },
+  "data/train-00018.parquet": {
+   "rows": 1998030,
+   "sha256": "80a3983d244f79870856f07ea1e83a0b9a88bcc19b5cd2b73c50299ec694916e",
+   "bytes": 34211408
+  },
+  "data/train-00019.parquet": {
+   "rows": 1999999,
+   "sha256": "dff9a6077736fe51ff34d482ab644280e35187d9a7214d13d53e2ab820974c19",
+   "bytes": 34220014
+  },
+  "data/train-00020.parquet": {
+   "rows": 1999148,
+   "sha256": "16c3de53b1a1342715b4004e4e583d48ac262acda58b2d52100451067f823b1a",
+   "bytes": 34157181
+  },
+  "data/train-00021.parquet": {
+   "rows": 1996985,
+   "sha256": "97d4039af8cd2378118176cbfbc93f84595966457049c3dec491f274c9078bb4",
+   "bytes": 33533409
+  },
+  "data/train-00022.parquet": {
+   "rows": 2000000,
+   "sha256": "0ddaa6232ac05d394c819a1a1bcf903e7c4adc147d3f1fa733cfeab5fa59f881",
+   "bytes": 33306173
+  },
+  "data/train-00023.parquet": {
+   "rows": 2000000,
+   "sha256": "56c3f8f1b1793ab84d18a209a242449b4589dfd4daab90827791e69bc92ee7ed",
+   "bytes": 33520354
+  },
+  "data/train-00024.parquet": {
+   "rows": 2000000,
+   "sha256": "76a21b072282cd785fb851fb8a3b67c38a556ec04961837384c99e62e282b8d7",
+   "bytes": 33673958
+  },
+  "data/train-00025.parquet": {
+   "rows": 2000000,
+   "sha256": "737b3a9488d1901003220307235da21b71f53fe59c0dac36a3014befdb4fd89c",
+   "bytes": 33723329
+  },
+  "data/train-00026.parquet": {
+   "rows": 2000000,
+   "sha256": "c06c722e43a8aec7b05ed0067f978d4ae9f4ca4849d52eacd60a81f6e72d15c2",
+   "bytes": 33598915
+  },
+  "data/train-00027.parquet": {
+   "rows": 2000000,
+   "sha256": "e4b14a51fe4d5cb76a2893aaede8b997b892d4e38d756e8adc2a60a7841589ed",
+   "bytes": 33305148
+  },
+  "data/train-00028.parquet": {
+   "rows": 2000000,
+   "sha256": "0f22e661fee42c86a8466c919f44f1154546b40c756f6e0c9f708641a2622004",
+   "bytes": 33415514
+  },
+  "data/train-00029.parquet": {
+   "rows": 2000000,
+   "sha256": "ae8657d52ca8eb9863bf533e30247c0a1615113852e4a9361919648df84d6c50",
+   "bytes": 33289866
+  },
+  "data/train-00030.parquet": {
+   "rows": 2000000,
+   "sha256": "3191772cbd23df15c4ee9462cd56aa447fc30ac4d46fdb4ba749780794cc7c24",
+   "bytes": 33526722
+  },
+  "data/train-00031.parquet": {
+   "rows": 2000000,
+   "sha256": "0bde208b6dcb45fcc3cce303906039ec68e3b0e7e6c60cbebd07489e2311352e",
+   "bytes": 33693612
+  },
+  "data/train-00032.parquet": {
+   "rows": 2000000,
+   "sha256": "4589a0445eaec8d441c0bb9a8a9e2a43aa9dcc4f5d4234c9593692fe35a7e799",
+   "bytes": 33618100
+  },
+  "data/train-00033.parquet": {
+   "rows": 2000000,
+   "sha256": "717e012f41267c92c28d2edae07c17a15943e271ec25a124e4df6ff974633d10",
+   "bytes": 33656024
+  },
+  "data/train-00034.parquet": {
+   "rows": 2000000,
+   "sha256": "7f4ccb2019d20725bfbd149098772c435fce829d5d78ab6d6941b5eedea9ac34",
+   "bytes": 33604504
+  },
+  "data/train-00035.parquet": {
+   "rows": 2000000,
+   "sha256": "3ff1eb7d972d1c596df6429e3383df33f518bfd4f45183c946e5ea0078fa3742",
+   "bytes": 33716204
+  },
+  "data/train-00036.parquet": {
+   "rows": 2000000,
+   "sha256": "4df3fb857d0200d4a3f5f28f25ab53084f30caa25a0294d84d66db0ba5c435c6",
+   "bytes": 33820069
+  },
+  "data/train-00037.parquet": {
+   "rows": 347024,
+   "sha256": "27fd71ad6d693a779c98fe4925413ada0e0b04f1539a8e0a872f2b8175e5bd4b",
+   "bytes": 5878335
+  }
+ },
+ "rows_in": 90431834,
+ "rows_out": 72159261,
+ "by_source": {
+  "tanakh-v1.1": 115320,
+  "sefaria-v3.1-cc0": 26845401,
+  "sefaria-v2-cc0": 58093,
+  "sefaria-v1": 6328,
+  "pby-v3.1": 13491362,
+  "pby-v1.1": 96964,
+  "tsel-haolam-v1": 2383,
+  "gutenberg-v1": 5292,
+  "knesset-laws-v2": 219904,
+  "knesset-plenary-v1": 31318214
+ },
+ "components": {
+  "tanakh-v1.1": {
+   "repo": "HeOCR/htext-tanakh",
+   "commit": "082a6bc4640922cce77d640aaa4613b43a76e664"
+  },
+  "sefaria-v3.1-cc0": {
+   "repo": "HeOCR/htext-sefaria",
+   "commit": "afcf93c24cda1ccbc80f3fe8fa49599b0ea5708b"
+  },
+  "sefaria-v2-cc0": {
+   "repo": "HeOCR/htext-sefaria",
+   "commit": "a92766c9fb4955b1f9fcb3766430cd5522af7614"
+  },
+  "sefaria-v1": {
+   "repo": "HeOCR/htext-sefaria",
+   "commit": "2572e399c910cbfe6410830cc93360b192c14728"
+  },
+  "pby-v3.1": {
+   "repo": "HeOCR/htext-pby",
+   "commit": "e9743322cffe783f7bad4e65236256baf111b990"
+  },
+  "pby-v2.1": {
+   "repo": "HeOCR/htext-pby",
+   "commit": "2768cf84240a4b9677924f42d6c21da68ebc1c43"
+  },
+  "pby-v1.1": {
+   "repo": "HeOCR/htext-pby",
+   "commit": "6ec05e10a8d3d2a49bf20680a7cc665c6d57170c"
+  },
+  "tsel-haolam-v1": {
+   "repo": "HeOCR/htext-tsel-haolam",
+   "commit": "c95c9a349a1f9a9d1972489c1b1d25b23fc24dbb"
+  },
+  "gutenberg-v1": {
+   "repo": "HeOCR/htext-gutenberg",
+   "commit": "1f7432ee0240c0a23b44347cb1612c454fe78eed"
+  },
+  "knesset-laws-v2": {
+   "repo": "HeOCR/htext-knesset-laws",
+   "commit": "0701927460813ee6935c0e5811a65b731c3b248d"
+  },
+  "knesset-plenary-v1": {
+   "repo": "HeOCR/htext-knesset-plenary",
+   "commit": "daf44afc2737942acd57f77ea3299a6bc1b5e2e1"
+  }
+ },
+ "dedupe": "exact (variant, text); blake2b-64 + length; first row in component order kept, others listed in `sources`",
+ "clean": "no new CLEAN: every component passed CLEAN (records in README); work-level screen vs reservations v14: restricted-eval #1893",
+ "huggingface": "HeOCR/htext-cc0",
+ "huggingface_revision": "v1.3",
+ "filtered_from": {
+  "release": "htext-cc0-v1.2",
+  "rows_removed": 2148941,
+  "removed_by_source_release": {
+   "sefaria-v3.1-cc0": 2148941
+  },
+  "removed_by_variant": {
+   "niqqud": 494317,
+   "plain": 1654624
+  },
+  "removed_by_reason": {
+   "under a non-commercial licence": 744187,
+   "from sources whose terms are unclear or reserved": 464932,
+   "with modern editors' work": 299348,
+   "from Wikisource or its editions (CC BY-SA)": 640474
+  },
+  "editions_removed": 522,
+  "licence_read": "2026-12-22, licence and source of each edition from the Sefaria versions API"
+ }
+}

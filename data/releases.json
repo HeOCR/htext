@@ -200,12 +200,9 @@
       "htext_release": "cc0",
       "source_licence": "Public Domain",
       "text_quality": "transcription",
-      "credit": {
-        "text": "Sefaria, exact historical Hebrew editions",
-        "url": "https://www.sefaria.org"
-      },
+      "credit": {"text": "Sefaria, exact historical Hebrew editions", "url": "https://www.sefaria.org"},
       "huggingface": "HeOCR/htext-sefaria",
-      "huggingface_revision": "2572e399c910cbfe6410830cc93360b192c14728",
+      "huggingface_revision": "main",
       "zenodo": {
         "doi": "10.5281/zenodo.24516961",
         "concept_doi": "10.5281/zenodo.24516960"
@@ -239,12 +236,9 @@
       "htext_release": "cc0",
       "source_licence": "Public Domain or CC0, per edition",
       "text_quality": "transcription",
-      "credit": {
-        "text": "Sefaria and the credited editions",
-        "url": "https://huggingface.co/datasets/HeOCR/htext-sefaria/blob/a92766c9fb4955b1f9fcb3766430cd5522af7614/releases/sefaria-v2-cc0/source_editions.json"
-      },
+      "credit": {"text": "Sefaria and the credited editions", "url": "https://huggingface.co/datasets/HeOCR/htext-sefaria/blob/main/releases/sefaria-v2-cc0/source_editions.json"},
       "huggingface": "HeOCR/htext-sefaria",
-      "huggingface_revision": "a92766c9fb4955b1f9fcb3766430cd5522af7614",
+      "huggingface_revision": "main",
       "zenodo": {
         "doi": "10.5281/zenodo.24521423",
         "concept_doi": "10.5281/zenodo.24521422"
@@ -444,7 +438,30 @@
       "huggingface": "HeOCR/htext-sefaria",
       "huggingface_revision": "afcf93c24cda1ccbc80f3fe8fa49599b0ea5708b",
       "huggingface_path": "releases/sefaria-v3.1-cc0",
-      "zenodo": {"doi": "10.5281/zenodo.24583313", "concept_doi": "10.5281/zenodo.24521422"}
+      "zenodo": {
+        "doi": "10.5281/zenodo.24583313",
+        "concept_doi": "10.5281/zenodo.24521422"
+      },
+      "withdrawn": {
+        "date": "2026-12-23",
+        "reason": "rights re-check: 2,148,941 lines removed that are not clearly CC0 or public domain",
+        "superseded_by": "sefaria-v3.3-cc0",
+        "assets": "tags, old commits and data files removed from Hugging Face (history squashed); private backup kept by HeOCR"
+      }
+    },
+    {
+      "corpus": "sefaria",
+      "version": "v3.3-cc0",
+      "card": "data/sefaria/v3.3-cc0/corpus_card.json",
+      "release_tag": "sefaria-v3.3-cc0",
+      "supersedes": "sefaria-v3.1-cc0",
+      "htext_release": "cc0",
+      "source_licence": "Public Domain",
+      "text_quality": "transcription",
+      "credit": {"text": "Sefaria", "url": "https://www.sefaria.org"},
+      "huggingface": "HeOCR/htext-sefaria",
+      "huggingface_revision": "main",
+      "huggingface_path": "releases/sefaria-v3.3-cc0"
     },
     {
       "corpus": "sefaria",
@@ -455,17 +472,35 @@
       "htext_release": "cc0",
       "source_licence": "Public Domain",
       "text_quality": "transcription",
-      "credit": {
-        "text": "Sefaria",
-        "url": "https://www.sefaria.org"
-      },
+      "credit": {"text": "Sefaria", "url": "https://www.sefaria.org"},
       "huggingface": "HeOCR/htext-sefaria",
       "huggingface_revision": "b1103266aeb5e72281d67ab5c0bfd5632eac428a",
       "huggingface_path": "releases/sefaria-v3.2-cc0",
       "zenodo": {
         "doi": "10.5281/zenodo.25307034",
         "concept_doi": "10.5281/zenodo.24521422"
+      },
+      "withdrawn": {
+        "date": "2026-12-23",
+        "reason": "rights re-check: 2,642 lines removed that are not clearly CC0 or public domain",
+        "superseded_by": "sefaria-v3.2.1-cc0",
+        "assets": "tags, old commits and data files removed from Hugging Face (history squashed); private backup kept by HeOCR"
       }
+    },
+    {
+      "corpus": "sefaria",
+      "version": "v3.2.1-cc0",
+      "card": "data/sefaria/v3.2.1-cc0/corpus_card.json",
+      "release_tag": "sefaria-v3.2.1-cc0",
+      "adds_to": "sefaria-v3.3-cc0",
+      "htext_release": "cc0",
+      "source_licence": "Public Domain",
+      "text_quality": "transcription",
+      "credit": {"text": "Sefaria", "url": "https://www.sefaria.org"},
+      "huggingface": "HeOCR/htext-sefaria",
+      "huggingface_revision": "main",
+      "huggingface_path": "releases/sefaria-v3.2.1-cc0",
+      "supersedes": "sefaria-v3.2-cc0"
     },
     {
       "corpus": "htext-cc0",
@@ -660,14 +695,52 @@
       "card": "data/htext-cc0/v1.2/corpus_card.json",
       "release_tag": "htext-cc0-v1.2",
       "htext_release": "cc0",
-      "source_licences": ["Israel Copyright Act 2007 s.6 (not protected)", "Public Domain"],
+      "source_licences": [
+        "Israel Copyright Act 2007 s.6 (not protected)",
+        "Public Domain"
+      ],
       "source_licence": "Israel Copyright Act 2007 s.6 (not protected)",
-      "text_quality": {"variant:niqqud": "transcription", "variant:ocr": "ocr_layer", "variant:plain": "transcription", "variant:transcription": "transcription"},
+      "text_quality": {
+        "variant:niqqud": "transcription",
+        "variant:ocr": "ocr_layer",
+        "variant:plain": "transcription",
+        "variant:transcription": "transcription"
+      },
       "credit": {"text": "the htext component releases listed in NOTICE.md (Sefaria and its editions, Project Ben-Yehuda, Hebrew Wikisource contributors, the Knesset, Project Gutenberg, OSHB/WLC)", "url": "https://huggingface.co/datasets/HeOCR/htext-cc0/blob/v1.2/NOTICE.md"},
       "huggingface": "HeOCR/htext-cc0",
       "huggingface_revision": "v1.2",
       "supersedes": "htext-cc0-v1.1",
-      "zenodo": {"doi": "10.5281/zenodo.24888533"}
+      "zenodo": {
+        "doi": "10.5281/zenodo.24888533"
+      },
+      "withdrawn": {
+        "date": "2026-12-23",
+        "reason": "rights re-check: 2,148,941 lines removed that are not clearly CC0 or public domain",
+        "superseded_by": "htext-cc0-v1.3",
+        "assets": "tags, old commits and data files removed from Hugging Face (history squashed); private backup kept by HeOCR"
+      }
+    },
+    {
+      "corpus": "htext-cc0",
+      "version": "v1.3",
+      "card": "data/htext-cc0/v1.3/corpus_card.json",
+      "release_tag": "htext-cc0-v1.3",
+      "htext_release": "cc0",
+      "source_licences": [
+        "Israel Copyright Act 2007 s.6 (not protected)",
+        "Public Domain"
+      ],
+      "source_licence": "Israel Copyright Act 2007 s.6 (not protected)",
+      "text_quality": {
+        "variant:niqqud": "transcription",
+        "variant:ocr": "ocr_layer",
+        "variant:plain": "transcription",
+        "variant:transcription": "transcription"
+      },
+      "credit": {"text": "the htext component releases listed in NOTICE.md (Sefaria and its editions, Project Ben-Yehuda, Hebrew Wikisource contributors, the Knesset, Project Gutenberg, OSHB/WLC)", "url": "https://huggingface.co/datasets/HeOCR/htext-cc0/blob/v1.3/NOTICE.md"},
+      "huggingface": "HeOCR/htext-cc0",
+      "huggingface_revision": "v1.3",
+      "supersedes": "htext-cc0-v1.2"
     },
     {
       "corpus": "hebrew-print-line-pairs",

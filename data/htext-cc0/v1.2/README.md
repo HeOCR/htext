@@ -13,6 +13,8 @@ configs:
     path: data/*.parquet
 ---
 
+> **Withdrawn on 2026-12-23** after a rights re-check. Use [v1.3](../v1.3/README.md).
+
 # htext-cc0: all CC0 1.0 htext text releases in one dataset
 
 74,308,202 Hebrew (and some Aramaic) text lines for OCR training: every published htext release under
