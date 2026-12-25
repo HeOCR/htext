@@ -311,10 +311,6 @@
    "niqqud": 218
   },
   "reason": "lines removed after a rights re-check; works not listed",
-  "zenodo_doi": "10.5281/zenodo.24888533",
   "note": "earlier filter (v1.1: 37,104 lines of 26 works) still applies; components and rows_in describe the v1 build"
- },
- "zenodo": {
-  "doi": "10.5281/zenodo.24888533"
  }
 }

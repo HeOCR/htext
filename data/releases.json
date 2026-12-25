@@ -375,15 +375,14 @@
       "version": "v3-cc0",
       "card": "data/sefaria/v3-cc0/corpus_card.json",
       "release_tag": "sefaria-v3-cc0",
-      "withdrawn": {"date": "2026-11-27", "reason": "reserved eval work removed (Arukh HaShulchan, Choshen Mishpat, a P-hist hold-out book, and footnotes on another; restricted-eval #1893)", "superseded_by": "sefaria-v3.1-cc0", "assets": "removed from HF main (commit 5208c76e; history keeps them); the Zenodo version stays as an older version"},
+      "withdrawn": {"date": "2026-11-27", "reason": "reserved eval work removed (Arukh HaShulchan, Choshen Mishpat, a P-hist hold-out book, and footnotes on another; restricted-eval #1893)", "superseded_by": "sefaria-v3.1-cc0", "assets": "removed from HF main (commit 5208c76e; history squashed 2026-12-23); Zenodo record deleted 2026-12-25"},
       "htext_release": "cc0",
       "source_licence": "Public Domain",
       "text_quality": "transcription",
       "credit": {"text": "Sefaria", "url": "https://www.sefaria.org"},
       "huggingface": "HeOCR/htext-sefaria",
       "huggingface_revision": "8da7fb539e9ac8fc40c4f6e4f7073cb9a575bb38",
-      "huggingface_path": "releases/sefaria-v3-cc0",
-      "zenodo": {"doi": "10.5281/zenodo.24581317", "concept_doi": "10.5281/zenodo.24521422"}
+      "huggingface_path": "releases/sefaria-v3-cc0"
     },
     {
       "corpus": "sefaria",
@@ -438,15 +437,11 @@
       "huggingface": "HeOCR/htext-sefaria",
       "huggingface_revision": "afcf93c24cda1ccbc80f3fe8fa49599b0ea5708b",
       "huggingface_path": "releases/sefaria-v3.1-cc0",
-      "zenodo": {
-        "doi": "10.5281/zenodo.24583313",
-        "concept_doi": "10.5281/zenodo.24521422"
-      },
       "withdrawn": {
         "date": "2026-12-23",
         "reason": "rights re-check: 2,148,941 lines removed that are not clearly CC0 or public domain",
         "superseded_by": "sefaria-v3.3-cc0",
-        "assets": "tags, old commits and data files removed from Hugging Face (history squashed); private backup kept by HeOCR"
+        "assets": "tags, old commits and data files removed from Hugging Face (history squashed); Zenodo record deleted 2026-12-25; private backup kept by HeOCR"
       }
     },
     {
@@ -476,15 +471,11 @@
       "huggingface": "HeOCR/htext-sefaria",
       "huggingface_revision": "b1103266aeb5e72281d67ab5c0bfd5632eac428a",
       "huggingface_path": "releases/sefaria-v3.2-cc0",
-      "zenodo": {
-        "doi": "10.5281/zenodo.25307034",
-        "concept_doi": "10.5281/zenodo.24521422"
-      },
       "withdrawn": {
         "date": "2026-12-23",
         "reason": "rights re-check: 2,642 lines removed that are not clearly CC0 or public domain",
         "superseded_by": "sefaria-v3.2.1-cc0",
-        "assets": "tags, old commits and data files removed from Hugging Face (history squashed); private backup kept by HeOCR"
+        "assets": "tags, old commits and data files removed from Hugging Face (history squashed); Zenodo record deleted 2026-12-25; private backup kept by HeOCR"
       }
     },
     {
@@ -675,7 +666,7 @@
     },
     {
       "corpus": "htext-cc0",
-      "withdrawn": {"date": "2026-12-06", "reason": "rights re-check: 1,718 further lines removed", "superseded_by": "htext-cc0-v1.2", "assets": "tag and changed data file removed from Hugging Face (history squashed); Zenodo record to be deleted; private backup kept by HeOCR"},
+      "withdrawn": {"date": "2026-12-06", "reason": "rights re-check: 1,718 further lines removed", "superseded_by": "htext-cc0-v1.2", "assets": "tag and changed data file removed from Hugging Face (history squashed); Zenodo record deleted 2026-12-25; private backup kept by HeOCR"},
       "version": "v1.1",
       "card": "data/htext-cc0/v1.1/corpus_card.json",
       "release_tag": "htext-cc0-v1.1",
@@ -686,8 +677,7 @@
       "credit": {"text": "the htext component releases listed in NOTICE.md (Sefaria and its editions, Project Ben-Yehuda, Hebrew Wikisource contributors, the Knesset, Project Gutenberg, OSHB/WLC)", "url": "https://huggingface.co/datasets/HeOCR/htext-cc0/blob/v1.1/NOTICE.md"},
       "huggingface": "HeOCR/htext-cc0",
       "huggingface_revision": "v1.1",
-      "supersedes": "htext-cc0-v1",
-      "zenodo": {"doi": "10.5281/zenodo.24770908"}
+      "supersedes": "htext-cc0-v1"
     },
     {
       "corpus": "htext-cc0",
@@ -710,14 +700,11 @@
       "huggingface": "HeOCR/htext-cc0",
       "huggingface_revision": "v1.2",
       "supersedes": "htext-cc0-v1.1",
-      "zenodo": {
-        "doi": "10.5281/zenodo.24888533"
-      },
       "withdrawn": {
         "date": "2026-12-23",
         "reason": "rights re-check: 2,148,941 lines removed that are not clearly CC0 or public domain",
         "superseded_by": "htext-cc0-v1.3",
-        "assets": "tags, old commits and data files removed from Hugging Face (history squashed); private backup kept by HeOCR"
+        "assets": "tags, old commits and data files removed from Hugging Face (history squashed); Zenodo record deleted 2026-12-25; private backup kept by HeOCR"
       }
     },
     {
