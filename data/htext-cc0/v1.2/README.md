@@ -91,7 +91,7 @@ Variants: niqqud 2,766,379, ocr 10,521,382, plain 40,225,327, transcription 20,7
 | Release | Hugging Face | DOI | Rows kept here | CLEAN record (HeOCR, private) |
 | --- | --- | --- | ---: | --- |
 | `tanakh-v1.1` | [HeOCR/htext-tanakh@082a6bc4](https://huggingface.co/datasets/HeOCR/htext-tanakh/tree/082a6bc4640922cce77d640aaa4613b43a76e664) | 10.5281/zenodo.24398530 | 115,320 | #164 |
-| `sefaria-v3.1-cc0` | [HeOCR/htext-sefaria@afcf93c2](https://huggingface.co/datasets/HeOCR/htext-sefaria/tree/afcf93c24cda1ccbc80f3fe8fa49599b0ea5708b) | 10.5281/zenodo.24583313 | 28,994,342 | #1873, #1893 |
+| `sefaria-v3.1-cc0` | [HeOCR/htext-sefaria@afcf93c2](https://huggingface.co/datasets/HeOCR/htext-sefaria/tree/afcf93c24cda1ccbc80f3fe8fa49599b0ea5708b) | — | 28,994,342 | #1873, #1893 |
 | `sefaria-v2-cc0` | [HeOCR/htext-sefaria@a92766c9](https://huggingface.co/datasets/HeOCR/htext-sefaria/tree/a92766c9fb4955b1f9fcb3766430cd5522af7614) | 10.5281/zenodo.24521423 | 58,093 | #857 |
 | `sefaria-v1` | [HeOCR/htext-sefaria@2572e399](https://huggingface.co/datasets/HeOCR/htext-sefaria/tree/2572e399c910cbfe6410830cc93360b192c14728) | 10.5281/zenodo.24516961 | 6,328 | #785 |
 | `pby-v3.1` | pby-v3.1 of HeOCR/htext-pby, withdrawn and replaced by [pby-v3.2](https://huggingface.co/datasets/HeOCR/htext-pby/tree/pby-v3.2); the rows here lack the removed works | — | 13,491,362 | #164 |
