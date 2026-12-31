@@ -1,5 +1,7 @@
 # htext
 
+**🌐 Website: [heocr.org](https://heocr.org)**
+
 Open Hebrew text corpora for HeOCR recognizer training. Each corpus entry
 carries its own rights record: `pd_israel` and `pd_us`, each with the
 basis it was computed from and the `as_of` year.
