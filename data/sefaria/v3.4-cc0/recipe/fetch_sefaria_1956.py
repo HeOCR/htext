@@ -1,4 +1,4 @@
-"""Fetch the Sefaria versions held out of htext v3 only because a creator died in 1956 (free as of 2027, rights hold v13)
+"""Fetch the Sefaria versions held out of htext v3 only because a creator died in 1956 (free as of 2027, rights hold v14)
 and write a sources add-file. Based on data/sefaria/v3.2-cc0/recipe/fetch_sefaria_add.py.
 Usage: python -I fetch_sefaria_1956.py SOURCES_V3 OUT_DIR SOURCES_OUT"""
 import hashlib, json, os, sys, time, urllib.parse as u, urllib.request, urllib.error
@@ -36,11 +36,11 @@ for w in d["works"]:
         name = "versions/" + hashlib.sha1(url.encode()).hexdigest() + ".json"
         open(f"{out_dir}/{name}", "wb").write(raw)
         new.append({"versionTitle": v["versionTitle"], "license": doc["license"], "lane": "cc0", "versionSource": v.get("versionSource"), "role": "main", "file": name,
-                    "sha256": hashlib.sha256(raw).hexdigest(), "url": url, "fetched_via": via, "rights": {"pass": True, "basis": f"creator_died_1956_free_as_of_2027:rights_hold_v13:{b}"}})
+                    "sha256": hashlib.sha256(raw).hexdigest(), "url": url, "fetched_via": via, "rights": {"pass": True, "basis": f"creator_died_1956_free_as_of_2027:rights_hold_v14:{b}"}})
         report["released"].append([w["title"], v["versionTitle"], b, via])
     if new: works.append({k: w[k] for k in ("title", "heTitle", "categories", "tags", "aramaic_heavy") if k in w} | {"versions": new})
 out = {"schema": d["schema"], "export": d["export"], "derived_from": {"file": "data/sefaria/v3/sources.v3.json", "sha256": hashlib.sha256(open(src, "rb").read()).hexdigest()},
-       "rights_rule": "Rights hold v13 (restricted-eval 14bf4cf4, 2027-01-01): a creator who died in 1956 is public domain in Israel from 1 January 2027; only versions held out of v3 for that alone are added.",
+       "rights_rule": "Rights hold v14 (restricted-eval c1e8afe5, #4951, 2027-01-01; names J. D. Eisenstein, d. 17 May 1956): a creator who died in 1956 is public domain in Israel from 1 January 2027; only versions held out of v3 for that alone are added.",
        "works": works, "report": report}
 json.dump(out, open(sources_out, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
 print(json.dumps(report, ensure_ascii=False))

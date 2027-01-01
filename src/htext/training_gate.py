@@ -15,8 +15,8 @@ from typing import Iterable
 
 # restricted-eval rewrote its history on 2026-12-12; 12d8b9ec (#3127) is no longer on main. Re-pinned 2026-12-16 to the
 # commit that last changed scripts/decontam (rights hold v12, #3474). Re-pinned 2027-01-01 to the commit that added
-# rights hold v13 (#4948), so no build can run against a restricted-eval that predates it.
-EVAL_COMMIT = "14bf4cf4b83f46d327bf4fab59996a58366f9597"
+# rights hold v14 (#4951), so no build can run against a restricted-eval that predates it.
+EVAL_COMMIT = "c1e8afe52539e55f399768a16059a0f82fc7ae08"
 PUBLIC_TAGS = frozenset({"eval_reservation", "reservation_retired", "eval_source_overlap", "eval_text_overlap"})
 RIGHTS_HOLD = re.compile(r"rights_holds/rights_hold_v(\d+)\.json", re.ASCII)
 
