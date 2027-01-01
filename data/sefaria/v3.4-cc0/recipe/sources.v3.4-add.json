@@ -1,0 +1,56 @@
+{
+ "schema": "htext_sefaria_sources.v3",
+ "export": {
+  "repo": "Sefaria/Sefaria-Export",
+  "commit": "32d7bcf7e82882a854e633d72b9b32e1df286c8f",
+  "books_json_sha256": "e5784fcf2ece785e2137ad4411c101839ada49a6ed1930b1af7b3d4510d20361",
+  "generated_at": "2026-11-02T06:05:26Z"
+ },
+ "derived_from": {
+  "file": "data/sefaria/v3/sources.v3.json",
+  "sha256": "c7e1dc95c47f845350cde53be6a220cdbecaaf871b17c95483129a8aa81d3191"
+ },
+ "rights_rule": "Rights hold v13 (restricted-eval 14bf4cf4, 2027-01-01): a creator who died in 1956 is public domain in Israel from 1 January 2027; only versions held out of v3 for that alone are added.",
+ "works": [
+  {
+   "title": "Otzar Midrashim",
+   "heTitle": "אוצר מדרשים",
+   "categories": [
+    "Midrash",
+    "Aggadah"
+   ],
+   "tags": [
+    "family_shared_with_wikisource:owner=heocr-data (lead ruling 2026-11-25)"
+   ],
+   "aramaic_heavy": false,
+   "versions": [
+    {
+     "versionTitle": "Otzar Midrashim, New York, 1915",
+     "license": "Public Domain",
+     "lane": "cc0",
+     "versionSource": null,
+     "role": "main",
+     "file": "versions/7fdcc1f84f4e038e0b17244b00aa3dcad01339fb.json",
+     "sha256": "e8da3dccf85211b17cf9e1f40d9ba688c5e6aa838886a9f503223c70661ff757",
+     "url": "https://storage.googleapis.com/sefaria-export/json/Midrash/Aggadah/Otzar%20Midrashim/Hebrew/Otzar%20Midrashim%2C%20New%20York%2C%201915.json",
+     "fetched_via": "export",
+     "rights": {
+      "pass": true,
+      "basis": "creator_died_1956_free_as_of_2027:rights_hold_v13:author_died_after_1955:judah-david-eisenstein:1956"
+     }
+    }
+   ]
+  }
+ ],
+ "report": {
+  "released": [
+   [
+    "Otzar Midrashim",
+    "Otzar Midrashim, New York, 1915",
+    "author_died_after_1955:judah-david-eisenstein:1956",
+    "export"
+   ]
+  ],
+  "kept_out": []
+ }
+}

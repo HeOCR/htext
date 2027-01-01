@@ -234,9 +234,9 @@ def test_the_rights_hold_list_keeps_works_out(mini_dump, mini_creators, mini_lea
     assert card["inputs"]["rights_hold"]["version"] == "v99" and card["inputs"]["rights_hold"]["works"] == 2
 
 
-def test_the_default_build_applies_the_committed_v12_hold_list_only(built):
+def test_the_default_build_applies_the_committed_v13_hold_list_only(built):
     _output, card = built
-    assert card["inputs"]["rights_hold"]["version"] == "v12"
+    assert card["inputs"]["rights_hold"]["version"] == "v13"
     assert card["inputs"]["rights_hold"]["works"] == 7
 
 
