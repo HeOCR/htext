@@ -1,0 +1,8 @@
+{
+  "schema": "htext_rights_hold.v1",
+  "version": "v13",
+  "pby_work_ids": [6525, 40977, 57776, 60164, 60226, 61319, 61511],
+  "source": "HeOCR restricted-eval rights hold v13 (restricted-eval 14bf4cf4b83f46d327bf4fab59996a58366f9597, #4948; file sha256 003992a71711104be558345146de897fc6d4a7bf44a9d3ab1df1b8b0e32c0417). Copied by id only.",
+  "rule": "htext applies this list only. Earlier hold lists (v1-v12) are not applied and are not unioned in: a later version replaces an earlier one. A work leaves the list only when eval lifts it in a later version.",
+  "decision": "v13 moves the year of the rule from 1955 to 1956 (as of 2027); the held ids are those of v12. Builds that free works whose creators died in 1956 use --as-of 2027."
+}
