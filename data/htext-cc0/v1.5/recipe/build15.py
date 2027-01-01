@@ -1,5 +1,5 @@
 """htext-cc0 v1.5 = v1.4 + pby-v3.6 (27 dump works) + pby-v3.7 (133 PBY site works) + sefaria-v3.4-cc0 (Otzar Midrashim), minus 20 PBY works whose later editor's parts are not yet marked line by line (left out whole until marked):
-creators who died in 1956, free as of 2027 (rights hold v13). Same dedupe as v1: exact (variant, text), first row in component
+creators who died in 1956, free as of 2027 (rights hold v14). Same dedupe as v1: exact (variant, text), first row in component
 order kept, later components listed in `sources`. Untouched v1.4 shards are hard-linked."""
 import gzip,json,hashlib,os,sys,collections
 import pyarrow as pa, pyarrow.parquet as pq
@@ -74,7 +74,7 @@ for k,v in by_var.items(): st['by_variant'][k]+=v
 M['order']=M['order']+['pby-v3.6','pby-v3.7','sefaria-v3.4-cc0']
 M['files']=files
 per=collections.Counter((r['source_release'],r['work_id'],r['variant']) for r in add)
-M['post_filter_v1_5']=dict(release='v1.5',added_to='htext-cc0 v1.4',rule='creators who died in 1956 are public domain in Israel from 1 January 2027 (HeOCR rights hold v13, restricted-eval 14bf4cf4); builds with as_of 2027',
+M['post_filter_v1_5']=dict(release='v1.5',added_to='htext-cc0 v1.4',rule='creators who died in 1956 are public domain in Israel from 1 January 2027 (HeOCR rights hold v14, restricted-eval c1e8afe5); builds with as_of 2027',
     rows_offered=len(rows),dropped_inner_duplicates=inner,already_in_v1_4=dict(hit),rows_added=len(add),added_by_source_release=dict(by_rel),added_by_variant=dict(by_var),
     left_out_until_marked=dict(rule='PBY works that mix the author\'s text with a later editor\'s text whose boundaries are not yet marked line by line; left out whole, back when marked',rows_removed=sum(held.values()),by_work=dict(held),by_variant=dict(heldv),by_source_release=dict(heldrel)))
 json.dump(M,open(OUT+'/build_manifest.json','w',encoding='utf-8'),ensure_ascii=False,indent=1)
