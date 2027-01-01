@@ -10,7 +10,7 @@
   "file": "data/sefaria/v3/sources.v3.json",
   "sha256": "c7e1dc95c47f845350cde53be6a220cdbecaaf871b17c95483129a8aa81d3191"
  },
- "rights_rule": "Rights hold v13 (restricted-eval 14bf4cf4, 2027-01-01): a creator who died in 1956 is public domain in Israel from 1 January 2027; only versions held out of v3 for that alone are added.",
+ "rights_rule": "Rights hold v14 (restricted-eval c1e8afe5, #4951, 2027-01-01; names J. D. Eisenstein, d. 17 May 1956): a creator who died in 1956 is public domain in Israel from 1 January 2027; only versions held out of v3 for that alone are added.",
  "works": [
   {
    "title": "Otzar Midrashim",
@@ -36,7 +36,7 @@
      "fetched_via": "export",
      "rights": {
       "pass": true,
-      "basis": "creator_died_1956_free_as_of_2027:rights_hold_v13:author_died_after_1955:judah-david-eisenstein:1956"
+      "basis": "creator_died_1956_free_as_of_2027:rights_hold_v14:author_died_after_1955:judah-david-eisenstein:1956"
      }
     }
    ]

@@ -1,0 +1,16 @@
+{
+  "schema": "htext_rights_hold.v1",
+  "version": "v14",
+  "pby_work_ids": [
+    6525,
+    40977,
+    57776,
+    60164,
+    60226,
+    61319,
+    61511
+  ],
+  "source": "HeOCR restricted-eval rights hold v14 (restricted-eval c1e8afe52539e55f399768a16059a0f82fc7ae08, #4951; file sha256 643e4fdb811fe061abda4fe3aa8424a868c2c1892cdb2ea8653269f27b74d21f). Copied by id only.",
+  "rule": "htext applies this list only. Earlier hold lists (v1-v13) are not applied and are not unioned in: a later version replaces an earlier one. A work leaves the list only when eval lifts it in a later version.",
+  "decision": "v13 moved the year of the rule from 1955 to 1956 (as of 2027); v14 names two more creators who died in 1956, J. D. Eisenstein (Otsar Midrashim) and Jacob Levy (Q7063104). The held ids are those of v12 and v13. Builds that free works whose creators died in 1956 use --as-of 2027."
+}
